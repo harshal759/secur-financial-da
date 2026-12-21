@@ -53,6 +53,20 @@ function whatBlockIsThis(element) {
 }
 
 /**
+ * Turns an AEM content path into a site path. DA pages already use site paths, so this only
+ * strips the .html suffix and the /content/<site>/language-masters prefix from older links.
+ * @param {string} path A path or absolute URL
+ * @returns {string} The site path
+ */
+export function normalizeAemPath(path) {
+  if (!path) return path;
+  const match = path.match(/^([^?#]*)([?#].*)?$/);
+  const [, pathname, suffix = ''] = match;
+  if (/^https?:\/\//i.test(path) || !pathname.startsWith('/content/')) return path;
+  return `${pathname.replace(/^\/content\/[^/]+\/language-masters/, '').replace(/\.html$/, '')}${suffix}`;
+}
+
+/**
  * Move instrumentation attributes from a given element to another given element.
  * @param {Element} from the element to copy attributes from
  * @param {Element} to the element to copy attributes to
