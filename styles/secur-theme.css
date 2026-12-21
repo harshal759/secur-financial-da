@@ -764,3 +764,60 @@ main .section.home-getoffer-container > div:nth-child(1) .cards > ul > li img {
     align-self: center;
   }
 }
+
+/* Home page offers: the grid is 1200px wide and centred, and the Get offer form (an AEM Form) sits in the dark block */
+main .section.home-getoffer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+main .section.home-getoffer-container > div:nth-child(2) form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+main .section.home-getoffer-container > div:nth-child(2) form .field-wrapper {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  max-width: none;
+}
+
+main .section.home-getoffer-container > div:nth-child(2) form .field-label {
+  display: none;
+}
+
+main .section.home-getoffer-container > div:nth-child(2) form input {
+  width: 100%;
+  height: auto;
+  box-sizing: border-box;
+  padding: 0.4rem 1.25rem;
+  font-size: 1.05rem;
+  color: #374151;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+main .section.home-getoffer-container > div:nth-child(2) form .button-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+main .section.home-getoffer-container > div:nth-child(2) form button {
+  width: auto;
+  margin: 0;
+  padding: 0.6rem 2rem;
+  background: #cbe6f0;
+  color: #1a232f;
+  font-weight: 700;
+  border: none;
+  border-radius: 30px;
+}
