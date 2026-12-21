@@ -115,30 +115,6 @@ body.securbank-theme main li::marker {
 body.securbank-theme main :is(ul, menu) ul {
   list-style-type: disc;
 }
-.securbank-theme .hero-wrapper .button-container.cta-button a.button:hover {
-    background-color: rgba(255, 255, 255, 0.6) !important;
-    border-color: var(--text-light) !important;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3) !important;
-    transform: translateY(-1px);
-    border-color: var(--main-accent-color) !important;
-    color: var(--main-accent-color)!important;
-}
-.securbank-theme .hero-wrapper .button-container.cta-button a.button::after{
-    display: none;
-}
-
-body.securbank-theme .button-container.cta-link a,
-body.securbank-theme .button-container.default-button-link a {
-  text-decoration: underline;
-  color: #0296a6;
-  border-radius: 0;
-}
-
-body.securbank-theme .button-container.cta-link a::after,
-body.securbank-theme .button-container.default-button-link a::after {
-  content: unset;
-}
-
 body.securbank-theme header .search .search-box .icon {
   mask: unset !important;
 }
@@ -1054,21 +1030,6 @@ main .section.home-getoffer-container > div:nth-child(2) form .button-wrapper bu
 
 .cta-button-dark a.button:active::after {
   transform: translateX(0);
-}
-
-/* Card links styled "cta-link": plain dark text with a chevron, as on the live site */
-body.securbank-theme main .cards .button-container.cta-link a {
-  color: #131313;
-  font-weight: 500;
-  text-decoration: none;
-  background: transparent;
-}
-
-body.securbank-theme main .cards .button-container.cta-link a::after {
-  content: "\f105";
-  font-family: 'Font Awesome 5 Solid';
-  font-weight: 900;
-  margin-left: 8px;
 }
 
 /* Section background image (section metadata "image") */
