@@ -7,9 +7,6 @@ footer {
   width: 100%;
   z-index: 2;
   color: #ffffff;
-  position: relative;
-  -webkit-transform: translateZ(0);
-  transform: translateZ(0);
 }
 
 footer .footer > div {
@@ -18,24 +15,23 @@ footer .footer > div {
   padding: 40px 24px 24px;
 }
 
+body.securbank-theme footer .footer > div {
+   max-width: 1260px;
+}
+
+body.securbank-theme footer .footer .section-horizontal-widths > .default-content-wrapper {
+  text-align: right;
+}
+
+body.securbank-theme footer .footer .section-horizontal-widths > .default-content-wrapper p strong {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
 footer .footer p {
   margin: 0;
-  margin-bottom: 12px;
-}
-
-footer .footer ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px;
-}
-
-footer .footer ul li {
-  display: inline-flex;
-  align-items: center;
 }
 
 footer .footer img {
