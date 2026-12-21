@@ -13,6 +13,8 @@ import {
   getMetadata,
 } from './aem.js';
 import { picture, source, img } from './dom-helpers.js';
+import './datalayer.js';
+import { getAdobeImsUserDetails } from './utils/analytics.js';
 
 import {
   getLanguage,
@@ -301,6 +303,20 @@ function decorateButtons(main) {
 }
 
 /**
+ * Section metadata "sec-item-widths | 70,30" puts the section's children side by side with those
+ * relative widths on wide screens (for example the article text and a narrow product column).
+ * @param {Element} main The main element
+ */
+function decorateSectionWidths(main) {
+  main.querySelectorAll('.section[data-sec-item-widths]').forEach((section) => {
+    const widths = section.dataset.secItemWidths.split(',').map((w) => parseFloat(w));
+    if (!widths.length || widths.some((w) => !(w > 0))) return;
+    section.classList.add('section-horizontal-widths');
+    section.style.setProperty('--sec-item-widths', widths.map((w) => `${w}fr`).join(' '));
+  });
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
@@ -309,6 +325,7 @@ export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
+  decorateSectionWidths(main);
   decorateBlocks(main);
   decorateDMImages(main);
   decorateButtons(main);
