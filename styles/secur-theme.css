@@ -1061,3 +1061,18 @@ main .section.home-getoffer-container > div:nth-child(2) form .button-wrapper bu
 .cta-button-dark a.button:active::after {
   transform: translateX(0);
 }
+
+/* Card links styled "cta-link": plain dark text with a chevron, as on the live site */
+body.securbank-theme main .cards .button-container.cta-link a {
+  color: #131313;
+  font-weight: 500;
+  text-decoration: none;
+  background: transparent;
+}
+
+body.securbank-theme main .cards .button-container.cta-link a::after {
+  content: "\f105";
+  font-family: 'Font Awesome 5 Solid';
+  font-weight: 900;
+  margin-left: 8px;
+}
