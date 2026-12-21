@@ -139,7 +139,7 @@ div[data-aue-prop="itemAlignment"] p {
 
 
 /* Responsive Styles */
-@media (width < 900px) {
+@media (width < 1024px) {
   .columns-container .columns-wrapper {
     padding: 0 5%;
   }
@@ -172,3 +172,4 @@ div[data-aue-prop="itemAlignment"] p {
   }
 
 }
+

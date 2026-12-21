@@ -71,6 +71,9 @@ function normalizeConfig(cfg) {
   const applyNowTextRaw = cfg['apply-now-text'];
   const descriptionRaw = cfg.description;
   const buttonEventTypeRaw = cfg.buttoneventtype;
+  const buttonWebhookUrlRaw = cfg.buttonwebhookurl;
+  const customStylesRaw = cfg.customstyles;
+
   const minPriceValue = parseNumber(minPriceRaw, MIN_PRICE);
   const maxPriceValue = parseNumber(maxPriceRaw, MAX_PRICE);
   const minTermValue = parseNumber(minTermRaw, MIN_TERM);
@@ -90,6 +93,8 @@ function normalizeConfig(cfg) {
     minDownPayment: Math.min(minDownValue, maxDownValue),
     maxDownPayment: Math.max(minDownValue, maxDownValue),
     buttonEventType: (buttonEventTypeRaw ?? '').toString().trim(),
+    buttonWebhookUrl: (buttonWebhookUrlRaw ?? '').toString().trim(),
+    customStyles: (customStylesRaw ?? '').toString().trim(),
   };
 }
 
@@ -101,6 +106,12 @@ function fireButtonCustomEventIfConfigured(eventType) {
 export default async function decorate(block) {
   const config = normalizeConfig(readBlockConfig(block) || {});
   block.classList.add('loan-calculator-block', 'loan-calculator-block--loading');
+  if (config.customStyles) {
+    config.customStyles
+      .split(/\s+/)
+      .filter(Boolean)
+      .forEach((cls) => block.classList.add(cls));
+  }
 
   /** Builds calculator UI using config for rate/CTA/description. Call after UE replaces block content. */
   function buildCalculatorRoot() {
@@ -151,11 +162,12 @@ export default async function decorate(block) {
       if (downPayment > newDownMax) {
         downPayment = newDownMax;
         down.input.value = downPayment;
+        down.valueEl.textContent = formatDownValue(downPayment);
       } else if (downPayment < newDownMin) {
         downPayment = newDownMin;
         down.input.value = downPayment;
+        down.valueEl.textContent = formatDownValue(downPayment);
       }
-      down.valueEl.textContent = formatDownValue(downPayment);
       updatePayment();
     });
     left.append(purchase.wrap);
@@ -192,6 +204,12 @@ export default async function decorate(block) {
     cta.className = 'loan-calculator-apply-button';
     cta.href = config.applyNowLink || '#';
     cta.textContent = config.applyNowText;
+    if (config.buttonWebhookUrl) {
+      cta.dataset.buttonWebhookUrl = config.buttonWebhookUrl;
+    } else {
+      delete cta.dataset.buttonWebhookUrl;
+    }
+
     function pushCalculationFinishEvent() {
       const monthlyPaymentFromDisplay = Math.round(parseNumber(amountEl.textContent, 0));
       const payload = {
@@ -244,5 +262,9 @@ export default async function decorate(block) {
   [...block.children].forEach((row) => row.remove());
   block.innerHTML = '';
   block.appendChild(contentRoot);
+  const wrapperElement = block.closest('.loan-calculator-wrapper');
+  if (wrapperElement) {
+    wrapperElement.classList.add('show');
+  }
   block.classList.remove('loan-calculator-block--loading');
 }

@@ -13,12 +13,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+    overflow: hidden;
 }
 
 body.securbank-theme .hero {
   min-height: 400px;
 }
+
 
 /* --------------------------
    Headings & Paragraphs
@@ -520,12 +521,6 @@ picture {
 .hero.block.overlay div:nth-child(2),.hero.image-background-text-left div:nth-child(2),.hero.image-background-text-right div:nth-child(2) {
   padding: 20px;
   background: rgb(0 0 0 / 50%);
-}
-.hero.image-background-text-left div:nth-child(2){
-   margin-left: 15%; 
-}
-.hero.image-background-text-right div:nth-child(2){
-  margin-right: 15%;
 }
 
 .hero.block.overlay.hero--text-overlay-off div:nth-child(2),

@@ -1,19 +1,7 @@
+import { getMetadata } from '../../scripts/aem.js';
+import { moveInstrumentation } from '../../scripts/scripts.js';
+import { isAuthorEnvironment } from '../../scripts/utils.js';
 import { readBlockConfig } from '../../scripts/aem.js';
-
-// DA links are plain site paths, so no AEM content-path conversion is needed
-const normalizeAemPath = (path) => path;
-
-/**
- * Reads the link value of an anchor, preferring an absolute URL typed as the link text.
- * @param {Element} anchor Link element
- * @returns {string} The link value
- */
-function resolveAnchorValue(anchor) {
-  const hrefAttr = (anchor.getAttribute('href') || '').trim();
-  const text = (anchor.textContent || '').trim();
-  if (/^https?:\/\//i.test(text) && !/^https?:\/\//i.test(hrefAttr)) return text;
-  return anchor.href;
-}
 
 /**
  *
@@ -21,8 +9,6 @@ function resolveAnchorValue(anchor) {
  */
 export default function decorate(block) {
   const config = readBlockConfig(block) || {};
-  const HORIZONTAL_ALIGNMENT_VALUES = ['left', 'center', 'right'];
-  const VERTICAL_ALIGNMENT_VALUES = ['top', 'middle', 'bottom'];
 
   /* Value from nth row (same approach as lines 39–46): row = :scope > div:nth-child(n), value from first cell */
   const rowVal = (n) => {
@@ -31,20 +17,16 @@ export default function decorate(block) {
     const col = row.children[1] ?? row.children[0];
     if (col?.querySelector?.('a')) {
       const as = [...col.querySelectorAll('a')];
-      return as.length === 1 ? resolveAnchorValue(as[0]) : as.map(resolveAnchorValue);
+      return as.length === 1 ? as[0].href : as.map((a) => a.href);
     }
     return col?.textContent?.trim();
   };
-
-  const pickFirstMatchingValue = (values, allowedValues) => values
-    .map((value) => (value ?? '').toString().trim().toLowerCase())
-    .find((value) => allowedValues.includes(value));
 
   const enableUnderline = (config.enableunderline ?? rowVal(3) ?? 'true').toString();
   const layoutStyle = config.herolayout ?? rowVal(4) ?? 'overlay';
   const ctaStyle = config.ctastyle ?? rowVal(5) ?? 'default';
   const backgroundStyle = config.backgroundstyle ?? rowVal(6) ?? 'default';
-  const textOverlayValue = (config.textoverlay ?? block.querySelector('[data-aue-prop="textoverlay"]')?.textContent?.trim() ?? rowVal(16) ?? 'true').toString().toLowerCase();
+  const textOverlayValue = (config.textoverlay ?? block.querySelector('[data-aue-prop="textoverlay"]')?.textContent?.trim() ?? rowVal(19) ?? 'true').toString().toLowerCase();
   const textOverlayEnabled = textOverlayValue !== 'false';
   const backgroundColor = (config.backgroundcolor ?? block.querySelector('[data-aue-prop="backgroundcolor"]')?.textContent?.trim() ?? '').toString().trim();
   if (backgroundColor) {
@@ -93,20 +75,10 @@ export default function decorate(block) {
   });
 
   /* Banner-like: alignment, vertical alignment, full width – from config, data-aue-prop, or row DOM */
-  const alignment = pickFirstMatchingValue([
-    config.alignment,
-    block.querySelector('[data-aue-prop="alignment"]')?.textContent?.trim(),
-    rowVal(7),
-    rowVal(8),
-  ], HORIZONTAL_ALIGNMENT_VALUES) ?? 'center';
+  const alignment = (config.alignment ?? block.querySelector('[data-aue-prop="alignment"]')?.textContent?.trim() ?? rowVal(7) ?? 'center').toString().toLowerCase();
   if (alignment) block.classList.add(`hero--alignment-${alignment}`);
 
-  const verticalAlignment = pickFirstMatchingValue([
-    config.verticalalignment,
-    block.querySelector('[data-aue-prop="verticalalignment"]')?.textContent?.trim(),
-    rowVal(8),
-    rowVal(9),
-  ], VERTICAL_ALIGNMENT_VALUES) ?? 'middle';
+  const verticalAlignment = (config.verticalalignment ?? rowVal(8) ?? 'middle').toString().toLowerCase();
   block.classList.add(`hero--verticalalignment-${verticalAlignment}`);
 
   const isFullWidth = config.isfullwidth === 'true' || config.isfullwidth === true || rowVal(9) === 'true';
@@ -150,32 +122,27 @@ export default function decorate(block) {
   }
 
   /* Section link: do not use when value is a hex color (UE may put Text Color in Link field) */
-  const sectionLinkRaw = (config.link ?? rowVal(13)) && String(config.link ?? rowVal(13)).trim();
+  const sectionLinkRaw = (config.link ?? rowVal(12)) && String(config.link ?? rowVal(12)).trim();
   if (sectionLinkRaw && isHexColor(sectionLinkRaw)) {
     delete block.dataset.sectionLink;
   } else if (sectionLinkRaw) {
     block.dataset.sectionLink = sectionLinkRaw;
-    block.addEventListener('click', () => {
-      // leave true external links (not pointing at /content/) untouched
-      if (/^https?:\/\//i.test(sectionLinkRaw)) {
-        try {
-          if (!new URL(sectionLinkRaw).pathname.startsWith('/content/')) {
-            window.location.href = sectionLinkRaw;
-            return;
-          }
-        } catch {
-          window.location.href = sectionLinkRaw;
-          return;
-        }
-      }
-      window.location.href = normalizeAemPath(sectionLinkRaw);
-    });
   }
 
   const ctaLink = block.querySelector('p.button-container a, .button-container a');
   if (ctaLink) {
-    const eventType = config.buttoneventtype ?? rowVal(14);
+    const eventType = config.buttoneventtype ?? rowVal(13);
     if (eventType && String(eventType).trim()) ctaLink.dataset.buttonEventType = String(eventType).trim();
+    const webhookUrl = config.buttonwebhookurl ?? rowVal(14);
+    if (webhookUrl && String(webhookUrl).trim()) ctaLink.dataset.buttonWebhookUrl = String(webhookUrl).trim();
+    const formId = config.buttonformid ?? rowVal(15);
+    if (formId && String(formId).trim()) ctaLink.dataset.buttonFormId = String(formId).trim();
+    const buttonData = config.buttondata ?? rowVal(16);
+    if (buttonData && String(buttonData).trim()) ctaLink.dataset.buttonData = String(buttonData).trim();
   }
 
+  const customStyles = (config.customStyles ?? rowVal(17)) && String(config.customStyles ?? rowVal(17)).trim();
+  if (customStyles) {
+    block.classList.add(customStyles);
+  }
 }

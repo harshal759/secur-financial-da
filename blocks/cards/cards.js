@@ -7,7 +7,8 @@ export default async function decorate(block) {
 */
 
 import { createOptimizedPicture, toClassName } from '../../scripts/aem.js';
-import { moveInstrumentation, normalizeAemPath } from '../../scripts/scripts.js';
+import { moveInstrumentation } from '../../scripts/scripts.js';
+import { getSiteName, PATH_PREFIX, isAuthorEnvironment } from '../../scripts/utils.js';
 
 export default function decorate(block) {
   const ul = document.createElement('ul');
@@ -61,6 +62,7 @@ export default function decorate(block) {
     const lastConfigValue = publishConfigCells[publishConfigCells.length - 1] || '';
     const prevConfigValue = publishConfigCells[publishConfigCells.length - 2] || '';
     const lastConfigIsBoolean = /^(true|false)$/i.test(lastConfigValue);
+
     /** True if string looks like a hex color (#xxx, #xxxxxx, or 3/6 hex chars). */
     const isHexColor = (s) => {
       const t = String(s).trim();
@@ -74,17 +76,12 @@ export default function decorate(block) {
       return /^[0-9a-fA-F]{3}$|^[0-9a-fA-F]{6}$/.test(t) ? `#${t}` : t;
     };
 
-    // Background color: model field at index 9 (after buttoneventtype at 8).
-    // Also checked via data-aue-prop on author, and via hex-link/hex-cell fallbacks.
-    let bgColorRaw = getConfigValue('backgroundcolor', 9);
-    if (!bgColorRaw) {
-      bgColorRaw = (row.querySelector('p[data-aue-prop="backgroundcolor"]')
-        || row.querySelector('[data-aue-prop="backgroundcolor"]'))?.textContent?.trim() || '';
-    }
+    // Background color: from data-aue-prop, or from any cell/link that contains only a hex value (UE may store it in link or button field)
+    let bgColorRaw = getConfigValue('backgroundcolor', -1);
     if (!bgColorRaw) {
       const hexLink = row.querySelector('a[href^="#"]');
       if (hexLink && isHexColor(hexLink.getAttribute('href') || '')) bgColorRaw = (hexLink.getAttribute('href') || '').replace(/^#/, '');
-      if (!bgColorRaw && isHexColor(getCell(9))) bgColorRaw = getCell(9).trim();
+      if (!bgColorRaw && isHexColor(getCell(8))) bgColorRaw = getCell(8).trim();
       if (!bgColorRaw && isHexColor(getCell(5))) bgColorRaw = getCell(5).trim().replace(/^#/, '');
     }
     if (bgColorRaw) {
@@ -92,28 +89,20 @@ export default function decorate(block) {
       li.classList.add('cards-card--custom-bg');
     }
 
-    let textColorRaw = getConfigValue('textcolor', 12);
-    if (!textColorRaw) {
-      textColorRaw = (row.querySelector('p[data-aue-prop="textcolor"]')
-        || row.querySelector('[data-aue-prop="textcolor"]'))?.textContent?.trim() || '';
-    }
-    if (textColorRaw && isHexColor(textColorRaw)) {
-      li.style.setProperty('--cards-text-color', toHex(textColorRaw));
-      li.classList.add('cards-card--custom-text-color');
-    }
-
     const link = getCell(5);
     const selectable = getCell(6);
     const alignment = (getCell(7) || 'left').toLowerCase();
     let buttonEventType = getCell(8);
+    const buttonWebhookUrl = getCell(9);
+    const buttonFormId = getCell(10);
+    const buttonData = getCell(11);
     // Read custom styles by data-aue-prop so it works regardless of column order (UE authoring)
-    // customStyles is at index 10 (backgroundcolor occupies index 9)
-    let customStylesRaw = getConfigValue('customstyles', 10) || getCell(10) || '';
+    let customStylesRaw = getConfigValue('customstyles', 12) || getCell(12) || '';
     if (!customStylesRaw) {
       customStylesRaw = lastConfigIsBoolean ? prevConfigValue : lastConfigValue;
     }
 
-    const overlayBackgroundValue = getConfigValue('overlaybackground', 11)
+    const overlayBackgroundValue = getConfigValue('overlaybackground', 14)
       || (lastConfigIsBoolean ? lastConfigValue : '');
 
     if (customStylesRaw) {
@@ -131,20 +120,16 @@ export default function decorate(block) {
     if (selectable.toLowerCase() === 'true') li.classList.add('cards-card--selectable');
     if (link && !isHexColor(link)) {
       li.dataset.sectionLink = link;
-      li.addEventListener('click', () => {
-        // leave true external links (not pointing at /content/) untouched
-        if (/^https?:\/\//i.test(link)) {
-          try {
-            if (!new URL(link).pathname.startsWith('/content/')) {
-              window.location.href = link;
-              return;
-            }
-          } catch {
-            window.location.href = link;
-            return;
-          }
+      li.addEventListener('click', async () => {
+        const siteName = await getSiteName();
+        const isAuthor = isAuthorEnvironment();
+        const defaultPath = `/content/${siteName}${PATH_PREFIX}`;
+        const sectionLink = link.replaceAll(defaultPath, '');
+        if(isAuthor){
+          window.location.href = link + '.html';
+        } else {
+          window.location.href = sectionLink;
         }
-        window.location.href = normalizeAemPath(link);
       });
     }
 
@@ -198,6 +183,9 @@ export default function decorate(block) {
     if (ctaLink) {
       if (ctaLink.dataset.buttonEventType && isHexColor(ctaLink.dataset.buttonEventType)) delete ctaLink.dataset.buttonEventType;
       if (buttonEventType && !isHexColor(buttonEventType)) ctaLink.dataset.buttonEventType = buttonEventType;
+      if (buttonWebhookUrl) ctaLink.dataset.buttonWebhookUrl = buttonWebhookUrl;
+      if (buttonFormId) ctaLink.dataset.buttonFormId = buttonFormId;
+      if (buttonData) ctaLink.dataset.buttonData = buttonData;
     }
 
     // Final cleanup: ensure compact-style is ONLY on the image container
@@ -215,15 +203,8 @@ export default function decorate(block) {
     
     ul.append(li);
   });
-  const cardPictureBreakpoints = document.body.classList.contains('luma-theme')
-    ? [
-      { media: '(min-width: 600px)', width: '600' },
-      { width: '400' },
-    ]
-    : [{ width: '750' }];
-
   ul.querySelectorAll('picture > img').forEach((img) => {
-    const optimizedPic = createOptimizedPicture(img.src, img.alt, false, cardPictureBreakpoints);
+    const optimizedPic = createOptimizedPicture(img.src, img.alt, false, [{ width: '750' }]);
     moveInstrumentation(img, optimizedPic.querySelector('img'));
     img.closest('picture').replaceWith(optimizedPic);
   });
@@ -254,38 +235,4 @@ export default function decorate(block) {
  
   block.textContent = '';
   block.append(ul);
-
-  const blocks = document.querySelectorAll(`.cards`);
-  blocks.forEach((block, index) => {
-    block.id = `cards-${index}`;
-    
-    // Add indexed IDs to images within the block
-    const images = block.querySelectorAll('img');
-    images.forEach((img, imgIndex) => {
-      const imgId = `cards_${index}_image_${imgIndex}`;
-      img.id = imgId;
-    });
-
-    // Add indexed IDs to text content divs only
-    const cardBodies = block.querySelectorAll('.cards-card-body');
-    cardBodies.forEach((cardBody, bodyIndex) => {
-      cardBody.setAttribute('data-text-block-index', bodyIndex);
-    });
-
-    // Add indexed IDs to heading elements with container context
-    ['h1', 'h2', 'h3', 'h4', 'h5', 'h6','p'].forEach((tag) => {
-      const elements = block.querySelectorAll(tag);
-      elements.forEach((el) => {
-        const textBlock = el.closest('[data-text-block-index]');
-        const textBlockIndex = textBlock ? textBlock.getAttribute('data-text-block-index') : 'unknown';
-        
-        // Count this tag within its text block
-        const textBlockElements = textBlock ? textBlock.querySelectorAll(tag) : [el];
-        const tagIndex = Array.from(textBlockElements).indexOf(el);
-        
-        el.id = `cards_${index}_text_${textBlockIndex}_${tag}_${tagIndex}`;
-      });
-    });
-  });
-
 }

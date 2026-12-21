@@ -1,4 +1,4 @@
-/*.section.cards-container > div > p::after {
+.section.cards-container > div > p::after {
   content: "----------";
   color: transparent;
   margin-left: 20px;
@@ -12,7 +12,7 @@
     #a2cf42 1px,
     transparent 10px
   );
-}*/
+}
 
 .card-link .cards a:any-link {
   text-decoration: none;
@@ -138,23 +138,6 @@
 .cards > ul > li.cards-card--custom-bg .cards-card-body {
   background-color: transparent;
 }
-
-.cards > ul > li.cards-card--custom-text-color,
-.cards > ul > li.cards-card--custom-text-color .cards-card-body,
-.cards > ul > li.cards-card--custom-text-color .cards-card-body h1,
-.cards > ul > li.cards-card--custom-text-color .cards-card-body h2,
-.cards > ul > li.cards-card--custom-text-color .cards-card-body h3,
-.cards > ul > li.cards-card--custom-text-color .cards-card-body h4,
-.cards > ul > li.cards-card--custom-text-color .cards-card-body h5,
-.cards > ul > li.cards-card--custom-text-color .cards-card-body h6,
-.cards > ul > li.cards-card--custom-text-color .cards-card-body p,
-.cards > ul > li.cards-card--custom-text-color .cards-card-body li,
-.cards > ul > li.cards-card--custom-text-color .cards-card-body a,
-.cards > ul > li.cards-card--custom-text-color .cards-card-body span,
-.cards > ul > li.cards-card--custom-text-color .cards-card-body strong {
-  color: var(--cards-text-color);
-}
-
 .cards > ul > li .cards-card-body h1 {
   margin: 0;
   font-size: 26px;
@@ -401,47 +384,6 @@ li.teaser-card.cards-card--overlay-background-off .cards-card-body {
   font-size: 16px;
   line-height: 24px;
 }
-
-.cards > ul > li.teaser-overlay.card-bottom-overlay .cards-card-body {
-  top: auto;
-  bottom: 0;
-  height: auto;
-  min-height: 0;
-  padding: 28px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-.cards > ul > li.teaser-overlay.card-bottom-overlay .button-container.cta-link a:hover {
-    color: var(--main-accent-color) !important;
-    text-decoration: none;
-    color: inherit;
-    color: inherit !important;
-}
-.cards > ul > li.teaser-overlay.card-bottom-overlay .cards-card-body > * {
-  width: 100%;
-}
-
-.cards > ul > li.teaser-overlay.card-bottom-overlay .cards-card-body p {
-  margin: 0;
-}
-
-.cards > ul > li.teaser-overlay.card-bottom-overlay .cards-card-body a.button {
-  font-size: 1.2rem;
-  font-family: 'Adobe Clean Black';
-  font-weight: 700;
-  line-height: 1.1;
-  padding: 0 !important;
-  border: 0;
-  background: transparent;
-  color: var(--text-light);
-}
-
-.cards > ul > li.teaser-overlay.card-bottom-overlay .cards-card-body a.button::after {
-  content: none;
-}
-
 .cards > ul > li.teaser-overlay picture {
   width: 100%;
   height: 100%;

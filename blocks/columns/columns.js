@@ -1,5 +1,3 @@
-import { readBlockConfig } from '../../scripts/aem.js';
-
 function embedYoutube(url, autoplay, background) {
   const usp = new URLSearchParams(url.search);
   let suffix = '';
@@ -408,25 +406,15 @@ function processColumnAlignment(col) {
   col._alignmentProcessed = true;
 }
 
-function parseWidthsValue(rawValue) {
-  if (!rawValue) return null;
-  const parts = String(rawValue)
-    .split(',')
-    .map((s) => parseInt(s.trim(), 10))
-    .filter((n) => !Number.isNaN(n) && n > 0 && n <= 100);
-  return parts.length > 0 ? parts : null;
-}
-
-function parseColumnWidths(block, config = {}) {
-  const raw = config.columnwidths
-    || config.columnWidths
-    || config['column-widths']
-    || block.querySelector('p[data-aue-prop="columnWidths"]')?.textContent?.trim()
+function parseColumnWidths(block) {
+  const raw = block.querySelector('p[data-aue-prop="columnWidths"]')?.textContent?.trim()
     || block.querySelector('[data-aue-prop="columnWidths"]')?.textContent?.trim()
     || block.getAttribute('data-column-widths')
     || block.dataset?.columnWidths
     || '';
-  return parseWidthsValue(raw);
+  if (!raw) return null;
+  const parts = raw.split(',').map((s) => parseInt(s.trim(), 10)).filter((n) => !Number.isNaN(n) && n > 0 && n <= 100);
+  return parts.length > 0 ? parts : null;
 }
 
 function applyColumnWidths(block, rawValue) {
@@ -434,8 +422,8 @@ function applyColumnWidths(block, rawValue) {
   const trimmed = rawValue.trim();
   if (!trimmed) return;
   block.dataset.columnWidths = trimmed;
-  const widths = parseWidthsValue(trimmed);
-  if (!widths || widths.length === 0) return;
+  const widths = trimmed.split(',').map((s) => parseInt(s.trim(), 10)).filter((n) => !Number.isNaN(n) && n > 0 && n <= 100);
+  if (widths.length === 0) return;
   [...block.children].forEach((row) => {
     if (!row.classList.contains('columns-row')) return;
     [...row.children].forEach((col, colIndex) => {
@@ -454,17 +442,10 @@ export default async function decorate(block) {
     return;
   }
 
-  const config = readBlockConfig(block) || {};
   const cols = [...block.firstElementChild.children];
   block.classList.add(`columns-${cols.length}-cols`);
 
-  // Get block index for ID generation
-  const allColumnsBlocks = document.querySelectorAll('.columns');
-  const blockIndex = Array.from(allColumnsBlocks).indexOf(block);
-  
-  let contentCounter = 0;
-
-  const columnWidths = parseColumnWidths(block, config);
+  const columnWidths = parseColumnWidths(block);
 
   /** Action-button blocks created from live "p,p,p" pattern; decorate and load after column loop */
   const actionButtonBlocksToLoad = [];
@@ -526,16 +507,6 @@ export default async function decorate(block) {
               buttonContainer.replaceWith(videoContainer);
             }
           }
-        }
-      }
-
-      // Check for text content (paragraphs or headings)
-      const textContent = col.querySelector('p, h1, h2, h3, h4, h5, h6');
-      if (textContent && !pic) {  // Only add if no picture (avoid double counting)
-        const textBlock = textContent.closest('div');
-        if (textBlock) {
-          textBlock.setAttribute('data-text-block-index', contentCounter);
-          contentCounter++;
         }
       }
     });
@@ -664,19 +635,4 @@ export default async function decorate(block) {
 
     block._ueListenerAdded = true;
   }
-
-  // Add IDs to headings and paragraphs with container context
-  ['h1', 'h2', 'h3', 'h4', 'h5', 'h6','p'].forEach((tag) => {
-    const elements = block.querySelectorAll(tag);
-    elements.forEach((el) => {
-      const textBlock = el.closest('[data-text-block-index]');
-      const textBlockIndex = textBlock ? textBlock.getAttribute('data-text-block-index') : 'unknown';
-      
-      // Count this tag within its text block
-      const textBlockElements = textBlock ? textBlock.querySelectorAll(tag) : [el];
-      const tagIndex = Array.from(textBlockElements).indexOf(el);
-      
-      el.id = `columns_${blockIndex}_text_${textBlockIndex}_${tag}_${tagIndex}`;
-    });
-  });
 }
