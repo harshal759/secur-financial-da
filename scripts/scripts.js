@@ -278,45 +278,30 @@ function buildAutoBlocks(main) {
 }
 
 /**
- * Decorates formatted links to style them as buttons.
- * @param {HTMLElement} main The main container element
+ * Turns a link that is alone in its paragraph (or div) into a button, as on the deployed Secur site, so the
+ * blocks that read the "button-container" class (cards, hero, columns) can style it.
+ * Plain links keep the "button" class, a bold link is the primary button, an italic one the secondary.
+ * @param {Element} main The main element
  */
 function decorateButtons(main) {
-  main.querySelectorAll('p a[href]').forEach((a) => {
+  main.querySelectorAll('a').forEach((a) => {
     a.title = a.title || a.textContent;
-    const p = a.closest('p');
-    const text = a.textContent.trim();
-
-    // quick structural checks
-    if (a.querySelector('img') || p.textContent.trim() !== text) return;
-
-    // skip URL display links
-    try {
-      if (new URL(a.href).href === new URL(text, window.location).href) return;
-    } catch { /* continue */ }
-
-    // on this site a link that is alone in its paragraph is a button (blocks such as cards and hero
-    // read the "button-container" class to apply their CTA style), as on the original Secur pages
-    const strong = a.closest('strong');
-    const em = a.closest('em');
-    if (!strong && !em) {
-      p.classList.add('button-container');
+    if (a.href === a.textContent || a.querySelector('img')) return;
+    const up = a.parentElement;
+    const twoup = up.parentElement;
+    if (up.childNodes.length === 1 && (up.tagName === 'P' || up.tagName === 'DIV')) {
       a.className = 'button';
-      return;
+      up.classList.add('button-container');
     }
-
-    p.className = 'button-wrapper button-container';
-    a.className = 'button';
-    if (strong && em) { // high-impact call-to-action
-      a.classList.add('accent');
-      const outer = strong.contains(em) ? strong : em;
-      outer.replaceWith(a);
-    } else if (strong) {
-      a.classList.add('primary');
-      strong.replaceWith(a);
-    } else {
-      a.classList.add('secondary');
-      em.replaceWith(a);
+    if (up.childNodes.length === 1 && up.tagName === 'STRONG'
+      && twoup.childNodes.length === 1 && twoup.tagName === 'P') {
+      a.className = 'button primary';
+      twoup.classList.add('button-container');
+    }
+    if (up.childNodes.length === 1 && up.tagName === 'EM'
+      && twoup.childNodes.length === 1 && twoup.tagName === 'P') {
+      a.className = 'button secondary';
+      twoup.classList.add('button-container');
     }
   });
 }
