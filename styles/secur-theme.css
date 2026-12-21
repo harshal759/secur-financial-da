@@ -1253,7 +1253,7 @@ main .section > picture.section-bg::before {
 
 
 @media (width >= 1024px) {
-  :root {
+  body.securbank-theme {
     --spacing-huge: 8rem;
     --spacing-xhuge: 9rem;
   }
@@ -1263,4 +1263,18 @@ main .section > picture.section-bg::before {
 body.securbank-theme header {
   position: fixed;
   height: var(--nav-height);
+}
+
+/* Header geometry of the deployed site: nav 1264px wide without side padding, 94px high, no search icon */
+@media (width >= 900px) {
+  body.securbank-theme header nav {
+    padding-left: 0;
+    padding-right: 0;
+    min-height: 94px;
+    align-items: center;
+  }
+}
+
+body.securbank-theme header nav .nav-search {
+  display: none;
 }
