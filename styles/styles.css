@@ -951,13 +951,3 @@ table {
 
 
 /* Responsive styles- end */
-
-/* section metadata sec-item-widths: the section's children side by side on wide screens */
-@media (width >= 900px) {
-  main .section.section-horizontal-widths {
-    display: grid;
-    grid-template-columns: var(--sec-item-widths);
-    column-gap: 40px;
-    align-items: start;
-  }
-}
