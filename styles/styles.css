@@ -2406,3 +2406,13 @@ main .section.form-container .form-wrapper .form.block .checkbox-wrapper[class*=
 main .section.form-container .form-wrapper .form.block .checkbox-wrapper[class*='field-consents-'] input[type='checkbox']:checked::before {
   transform: translateX(20px);
 }
+
+/* the form block sets its submit colours with !important, so the blue submit needs it too */
+main .section.form-container .form-wrapper .form.block button[type='submit'] {
+  background: #2874f0 !important;
+  color: #fff !important;
+}
+
+main .section.form-container .form-wrapper .form.block button[type='submit']:hover {
+  background: #0052cc !important;
+}
