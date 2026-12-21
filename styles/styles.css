@@ -2233,3 +2233,12 @@ body.securbank-theme header {
 body.securbank-theme header nav .nav-search {
   display: none;
 }
+
+/* Get offer form spacing as on the deployed block: input 42px, 18px to the button, no extra field margins */
+main .section.home-getoffer-container > div:nth-child(2) form {
+  gap: 18px;
+}
+
+main .section.home-getoffer-container > div:nth-child(2) form .field-wrapper input {
+  margin: 0;
+}
