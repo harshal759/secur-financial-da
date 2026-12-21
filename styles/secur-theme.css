@@ -484,3 +484,25 @@ body.securbank-theme .get-offer-wrapper > .get-offer-form {
     background-color: transparent;
   }
 }
+/* No parallax scroller on Secur pages: the window scrolls, like the live site, so the fixed header stays put
+   and the hero does not sit under the next section. */
+body.securbank-theme {
+  overflow: auto;
+  height: auto;
+  -webkit-perspective: none;
+  perspective: none;
+}
+
+.adobe-ue-edit body.securbank-theme,
+.adobe-ue-preview body.securbank-theme {
+  height: initial;
+}
+
+body.securbank-theme main .hero-container {
+  transform: unset;
+  transform-style: unset;
+}
+
+body.securbank-theme main .hero-container > .hero-wrapper {
+  transform: unset;
+}
