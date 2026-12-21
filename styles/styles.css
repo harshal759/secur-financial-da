@@ -2265,3 +2265,144 @@ main .section.home-getoffer-container > div:nth-child(2) form {
 main .section.home-getoffer-container > div:nth-child(2) form .field-wrapper input {
   margin: 0;
 }
+
+/* ---- Form pages (sign-in, create-account and the other Secur forms): card layout as on the deployed site ---- */
+main .section.form-container .form-wrapper .form.block {
+  --form-button-background-color: #2874f0;
+  --form-button-background-hover-color: #0052cc;
+  --form-input-border-color: #cbd5e1;
+  --form-label-color: #1e293b;
+  --form-label-font-weight: 500;
+  --form-label-font-size: 16px;
+  --form-field-vert-gap: 16px;
+  --form-field-horz-gap: 24px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 40px;
+  background: #fff;
+}
+
+/* a short form with a password (sign in) is a narrow card */
+main .section.form-container .form-wrapper .form.block:has(input[type='password']) {
+  max-width: 480px;
+  margin: 60px auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgb(0 0 0 / 8%);
+}
+
+main .section.form-container .form-wrapper .form.block h2 {
+  margin: 0 0 32px;
+  padding: 0;
+  font-size: 2.25rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #1e293b;
+}
+
+main .section.form-container .form-wrapper .form.block:has(input[type='password']) h2 {
+  margin-bottom: 8px;
+  font-size: 2rem;
+  text-align: center;
+}
+
+main .section.form-container .form-wrapper .form.block h3 {
+  margin: 8px 0 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+main .section.form-container .form-wrapper .form.block input:not([type='checkbox'], [type='radio']) {
+  padding: 14px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 15px;
+  color: #1e293b;
+  background: #fff;
+}
+
+main .section.form-container .form-wrapper .form.block input:focus {
+  outline: none;
+  border-color: #2874f0;
+  box-shadow: 0 0 0 3px rgb(40 116 240 / 10%);
+}
+
+main .section.form-container .form-wrapper .form.block button[type='submit'] {
+  padding: 16px 60px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #fff;
+  background: #2874f0;
+  border: none;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgb(40 116 240 / 20%);
+}
+
+main .section.form-container .form-wrapper .form.block:has(input[type='password']) button[type='submit'] {
+  width: 100%;
+  padding: 16px 32px;
+  border-radius: 6px;
+}
+
+main .section.form-container .form-wrapper .form.block button[type='submit']:hover {
+  background: #0052cc;
+  box-shadow: 0 4px 12px rgb(40 116 240 / 30%);
+}
+
+/* the communication preferences are toggle switches */
+main .section.form-container .form-wrapper .form.block .checkbox-wrapper[class*='field-consents-'] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 4px 0;
+}
+
+main .section.form-container .form-wrapper .form.block .checkbox-wrapper[class*='field-consents-'] label {
+  order: 2;
+  margin: 0;
+  font-size: 15px;
+  color: #334155;
+  cursor: pointer;
+}
+
+main .section.form-container .form-wrapper .form.block .checkbox-wrapper[class*='field-consents-'] input[type='checkbox'] {
+  order: 1;
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  background: #ccc;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  appearance: none;
+  transition: background 0.2s;
+}
+
+main .section.form-container .form-wrapper .form.block .checkbox-wrapper[class*='field-consents-'] input[type='checkbox']::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 20%);
+  transition: transform 0.2s;
+}
+
+main .section.form-container .form-wrapper .form.block .checkbox-wrapper[class*='field-consents-'] input[type='checkbox']:checked {
+  background: #2874f0;
+}
+
+main .section.form-container .form-wrapper .form.block .checkbox-wrapper[class*='field-consents-'] input[type='checkbox']:checked::before {
+  transform: translateX(20px);
+}
