@@ -604,3 +604,16 @@ body.securbank-theme header nav .nav-search .nav-search-toggle {
     display: none;
   }
 }
+
+/* search icon, Sign in and language pills sit in one row */
+body.securbank-theme header nav .nav-tools {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: nowrap;
+}
+
+body.securbank-theme header nav .nav-tools .nav-search {
+  flex-direction: row-reverse;
+}
