@@ -348,6 +348,31 @@ function decorateSectionCustomStyles(main) {
 }
 
 /**
+ * Section metadata "image" (plus optional "tab-image" and "mob-image") becomes a background picture
+ * for the section.
+ * @param {Element} main The main element
+ */
+function decorateSectionImages(main) {
+  main.querySelectorAll('.section[data-image]').forEach((section) => {
+    if (section.querySelector(':scope > picture.section-bg')) return;
+    const desktop = section.dataset.image?.trim();
+    if (!desktop) return;
+    const tablet = section.dataset.tabImage?.trim() || desktop;
+    const mobile = section.dataset.mobImage?.trim() || tablet;
+    const pic = picture({ class: 'section-bg' });
+    [[desktop, 1400, '(min-width: 992px)'], [tablet, 1024, '(min-width: 768px)'], [mobile, 768, '(min-width: 320px)']]
+      .forEach(([src, width, media]) => {
+        try {
+          pic.append(source({ srcset: `${new URL(src, window.location.href).pathname}?width=${width}&format=webply&optimize=medium`, type: 'image/webp', media }));
+        } catch { /* ignore a malformed URL */ }
+      });
+    pic.append(img({ src: desktop, alt: '', class: 'sec-img', loading: 'lazy' }));
+    section.classList.add('section-has-bg');
+    section.prepend(pic);
+  });
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
@@ -358,6 +383,7 @@ export function decorateMain(main) {
   decorateSections(main);
   decorateSectionWidths(main);
   decorateSectionCustomStyles(main);
+  decorateSectionImages(main);
   decorateBlocks(main);
   decorateDMImages(main);
   decorateButtons(main);
