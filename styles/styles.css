@@ -2223,15 +2223,31 @@ body.securbank-theme header {
   body.securbank-theme header nav {
     padding-left: 0;
     padding-right: 0;
-    box-sizing: border-box;
-    min-height: 94px;
-    padding-top: 22px;
-    align-items: center;
+    align-items: flex-start;
   }
-}
 
-body.securbank-theme header nav .nav-search {
-  display: none;
+  body.securbank-theme header nav .nav-brand {
+    height: 57px;
+    margin-top: 30px;
+  }
+
+  body.securbank-theme header nav .nav-sections {
+    display: flex;
+    align-items: center;
+    height: 72px;
+    margin-top: 22px;
+  }
+
+  body.securbank-theme header nav .nav-tools {
+    margin-top: 37px;
+  }
+
+  /* the deployed header keeps an empty 20px search slot before the Sign in button */
+  body.securbank-theme header nav .nav-search {
+    display: block;
+    width: 20px;
+    visibility: hidden;
+  }
 }
 
 /* Get offer form spacing as on the deployed block: input 42px, 18px to the button, no extra field margins */
