@@ -2226,6 +2226,13 @@ body.securbank-theme header {
     align-items: flex-start;
   }
 
+  body.securbank-theme header nav[aria-expanded] {
+    box-sizing: border-box;
+    height: 94px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
   body.securbank-theme header nav .nav-brand {
     height: 57px;
     margin-top: 30px;
