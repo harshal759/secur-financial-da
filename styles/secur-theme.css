@@ -821,3 +821,21 @@ main .section.home-getoffer-container > div:nth-child(2) form button {
   border: none;
   border-radius: 30px;
 }
+
+main .section.home-getoffer-container > div:nth-child(2) .form {
+  background: transparent;
+}
+
+main .section.home-getoffer-container > div:nth-child(2) form .button-wrapper button.button {
+  background-color: #cbe6f0;
+  color: #1a232f;
+}
+
+/* Section metadata "sec-alignment" aligns the section's text */
+main .section[data-sec-alignment='center'] {
+  text-align: center;
+}
+
+main .section[data-sec-alignment='right'] {
+  text-align: right;
+}
