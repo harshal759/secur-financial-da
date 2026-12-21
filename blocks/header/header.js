@@ -309,6 +309,43 @@ function addUserProfile(navTools) {
 }
 
 /**
+ * Secur theme: a Sign in pill and a language pill after the search. The pill is disabled while the site has a
+ * single language, as on the live site. addUserProfile swaps the Sign in pill for the profile button once the
+ * visitor is signed in.
+ * @param {Element} navTools The nav tools section
+ */
+function addSecurTools(navTools) {
+  if (!document.body.classList.contains('securbank-theme')) return;
+  const wrapper = navTools.querySelector('.default-content-wrapper') || navTools;
+  const lang = window.location.pathname.split('/')[1] || 'en';
+
+  if (!wrapper.querySelector('a[href*="sign-in"]')) {
+    const signIn = document.createElement('a');
+    signIn.href = `/${lang}/sign-in`;
+    signIn.className = 'sign-in-btn';
+    signIn.title = 'Sign-In';
+    signIn.setAttribute('aria-label', 'Sign In');
+    signIn.textContent = 'Sign in';
+    wrapper.append(signIn);
+  }
+
+  const langWrap = document.createElement('div');
+  langWrap.className = 'lang-switcher single-lang';
+  langWrap.innerHTML = `<button type="button" class="lang-button" disabled aria-label="Language">${lang.toUpperCase()}</button>`;
+  wrapper.append(langWrap);
+}
+
+/**
+ * Secur theme: Dashboard and Settings need a signed-in visitor, so they stay hidden from the links until then.
+ * @param {Element} navSections The nav sections element
+ */
+function hideAuthNavItems(navSections) {
+  if (!navSections || !document.body.classList.contains('securbank-theme') || isLoggedIn()) return;
+  [...navSections.querySelectorAll(':scope .default-content-wrapper > ul > li')].slice(4)
+    .forEach((li) => li.classList.add('nav-auth-hidden'));
+}
+
+/**
  * loads and decorates the header, mainly the nav
  * @param {Element} block The header block element
  */
@@ -330,6 +367,12 @@ export default async function decorate(block) {
     if (section) section.classList.add(`nav-${c}`);
   });
 
+  // a section's Custom Styles (section-metadata sec-custom-styles) become classes, e.g. TopRibbon
+  [...nav.children].forEach((section) => {
+    (section.dataset.secCustomStyles || '').split(/[\s,]+/).filter(Boolean)
+      .forEach((c) => section.classList.add(c));
+  });
+
   const navBrand = nav.querySelector('.nav-brand');
   const brandLink = navBrand.querySelector('.button');
   if (brandLink) {
@@ -338,6 +381,7 @@ export default async function decorate(block) {
   }
 
   const navSections = nav.querySelector('.nav-sections');
+  hideAuthNavItems(navSections);
   if (navSections) {
     navSections.querySelectorAll(':scope .default-content-wrapper > ul > li').forEach((navSection) => {
       if (navSection.querySelector('ul')) navSection.classList.add('nav-drop');
@@ -361,6 +405,7 @@ export default async function decorate(block) {
 
   if (navTools) {
     addSearch(navTools);
+    addSecurTools(navTools);
     addCartIcon(navTools);
     addUserProfile(navTools);
   }
@@ -381,6 +426,12 @@ export default async function decorate(block) {
   const navWrapper = document.createElement('div');
   navWrapper.className = 'nav-wrapper';
   navWrapper.append(nav);
+  // the top ribbon sits above the nav across the full width; an empty one is dropped
+  const ribbon = nav.querySelector(':scope > .TopRibbon');
+  if (ribbon) {
+    if (ribbon.textContent.trim()) navWrapper.prepend(ribbon);
+    else ribbon.remove();
+  }
   block.append(navWrapper);
 
   if (getMetadata('breadcrumbs').toLowerCase() === 'true') {
