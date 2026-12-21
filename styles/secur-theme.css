@@ -617,3 +617,150 @@ body.securbank-theme header nav .nav-tools {
 body.securbank-theme header nav .nav-tools .nav-search {
   flex-direction: row-reverse;
 }
+
+/* Home page: first section (the full width hero) sits right under the header */
+body.securbank-theme main > .section.hero-container:first-child {
+  padding-top: 0;
+}
+
+/* .section.home-getoffer-container: 2 columns – left: Mortgage + Get offer (one dark block); right: Credit + Savings cards. Equal row heights so right column = left height, each right card = half. */
+main .section.home-getoffer-container {
+  column-count: 2;
+  column-gap: 24px;
+  margin: 0;
+  padding: 0;
+}
+main .section.home-getoffer-container > div {
+  display: inline-block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  margin-bottom: 24px;
+  break-inside: avoid;
+  vertical-align: top;
+}
+/* Left column – first item (Mortgage card): dark background, no border/shadow */
+main .section.home-getoffer-container > div:nth-child(1) {
+  background-color: #1a232f;
+  color: #fff;
+  box-sizing: border-box;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  margin-bottom: 0;
+}
+main .section.home-getoffer-container > div:nth-child(1) .cards > ul > li {
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}
+main .section.home-getoffer-container > div:nth-child(1) .cards-card-body,
+main .section.home-getoffer-container > div:nth-child(1) .cards-card-body h2,
+main .section.home-getoffer-container > div:nth-child(1) .cards-card-body p,
+main .section.home-getoffer-container > div:nth-child(1) .cards-card-body a {
+  color: #fff;
+  background-color: #1a232f;
+}
+/* Left column – Get offer form: same dark block, flush with card above, no border/radius, full width */
+main .section.home-getoffer-container > div:nth-child(2) {
+  background-color: #1a232f;
+  color: #fff;
+  padding: 0 48px 40px;
+  box-sizing: border-box;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+main .section.home-getoffer-container > div:nth-child(2) .get-offer-wrapper {
+  max-width: none;
+  width: 100%;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border-radius: 0;
+}
+main .section.home-getoffer-container > div:nth-child(2) .get-offer-input {
+  width: 100%;
+  max-width: none;
+  padding: 0.4rem 1.25rem;
+  font-size: 1.05rem;
+}
+main .section.home-getoffer-container > div:nth-child(2) .get-offer-button {
+    width: auto;
+    /* min-width: 140px; */
+    padding: 0.6rem 2rem;
+    align-self: flex-start;
+    background: #cbe6f0;
+    color: #1a232f;
+    font-weight: 700;
+    text-align: center;
+    margin: 0 auto;
+}
+/* Right column cards: no border, no box-shadow; each fills half the column height; small gap between them */
+main .section.home-getoffer-container > div:nth-child(3),
+main .section.home-getoffer-container > div:nth-child(4) {
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+main .section.home-getoffer-container > div:nth-child(3) .cards,
+main .section.home-getoffer-container > div:nth-child(4) .cards {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+main .section.home-getoffer-container > div:nth-child(3) .cards > ul,
+main .section.home-getoffer-container > div:nth-child(4) .cards > ul {
+  flex: 1;
+  min-height: 0;
+}
+main .section.home-getoffer-container > div:nth-child(3) .cards > ul > li,
+main .section.home-getoffer-container > div:nth-child(4) .cards > ul > li {
+  border: none;
+  box-shadow: none;
+  height: 100%;
+  min-height: 0;
+  padding:15px;
+}
+main .section.home-getoffer-container > div:nth-child(3) {
+  margin-top: 0;
+}
+
+main .section.home-getoffer-container .cards > ul {
+  padding-top: 0;
+}
+main .section.home-getoffer-container > div:nth-child(4) {
+  margin-top: 0;
+}
+main .section.home-getoffer-container > div:nth-child(1) .cards > ul > li img {
+  width: 65%;
+}
+
+@media (width <= 767px) {
+  main .section.home-getoffer-container {
+    column-count: 1;
+    column-gap: 0;
+  }
+
+  main .section.home-getoffer-container > div:nth-child(2) {
+    padding: 0 24px 32px;
+    margin-top: 0;
+  }
+
+  main .section.home-getoffer-container > div:nth-child(2) .get-offer-wrapper {
+    align-items: stretch;
+  }
+
+  main .section.home-getoffer-container > div:nth-child(2) .get-offer-button {
+    align-self: center;
+  }
+}

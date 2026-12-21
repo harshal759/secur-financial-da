@@ -331,6 +331,18 @@ function decorateSectionWidths(main) {
 }
 
 /**
+ * Section metadata "sec-custom-styles | home-getoffer-container" adds those names as classes on the section,
+ * so a theme can style it (space or comma separated for several).
+ * @param {Element} main The main element
+ */
+function decorateSectionCustomStyles(main) {
+  main.querySelectorAll('.section[data-sec-custom-styles]').forEach((section) => {
+    section.dataset.secCustomStyles.split(/[\s,]+/).filter(Boolean)
+      .forEach((c) => section.classList.add(c));
+  });
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
@@ -340,6 +352,7 @@ export function decorateMain(main) {
   buildAutoBlocks(main);
   decorateSections(main);
   decorateSectionWidths(main);
+  decorateSectionCustomStyles(main);
   decorateBlocks(main);
   decorateDMImages(main);
   decorateButtons(main);
