@@ -1300,3 +1300,10 @@ main .section > picture.section-bg::before {
   min-height:0;
 }
 
+
+@media (width >= 1024px) {
+  :root {
+    --spacing-huge: 8rem;
+    --spacing-xhuge: 9rem;
+  }
+}
