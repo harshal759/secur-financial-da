@@ -1270,7 +1270,9 @@ body.securbank-theme header {
   body.securbank-theme header nav {
     padding-left: 0;
     padding-right: 0;
+    box-sizing: border-box;
     min-height: 94px;
+    padding-top: 22px;
     align-items: center;
   }
 }
