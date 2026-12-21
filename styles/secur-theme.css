@@ -6,6 +6,7 @@ body.securfinancial-theme {
   --link-hover-color: #038f9e;
   --main-accent-hover: #027a88;
   --button-border-radius: 30px;
+  --text-light: #fff;
     --spacing-xhuge:8rem;
 }
 
@@ -1105,4 +1106,9 @@ main .section.section-has-bg > div {
 
 @media print {
   main .section > picture.section-bg { display: none; }
+}
+
+/* An empty first section that only adds spacing (the live site lets the header overlap it) */
+body.securbank-theme main > .section:first-child:empty {
+  padding-top: 35px;
 }
