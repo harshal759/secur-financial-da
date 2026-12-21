@@ -885,3 +885,13 @@ main .section.home-getoffer-container .form {
   --form-button-background-hover-color: #b6d8e5;
   --form-button-color: #1a232f;
 }
+
+/* the form block sets its submit colour with !important, so the Get offer button needs it too */
+main .section.home-getoffer-container > div:nth-child(2) form .button-wrapper button.button {
+  background: #cbe6f0 !important;
+  color: #1a232f !important;
+}
+
+main .section.home-getoffer-container > div:nth-child(2) form .button-wrapper button.button:hover {
+  background: #b6d8e5 !important;
+}

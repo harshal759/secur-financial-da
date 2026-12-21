@@ -295,12 +295,17 @@ function decorateButtons(main) {
       if (new URL(a.href).href === new URL(text, window.location).href) return;
     } catch { /* continue */ }
 
-    // require authored formatting for buttonization
+    // on this site a link that is alone in its paragraph is a button (blocks such as cards and hero
+    // read the "button-container" class to apply their CTA style), as on the original Secur pages
     const strong = a.closest('strong');
     const em = a.closest('em');
-    if (!strong && !em) return;
+    if (!strong && !em) {
+      p.classList.add('button-container');
+      a.className = 'button';
+      return;
+    }
 
-    p.className = 'button-wrapper';
+    p.className = 'button-wrapper button-container';
     a.className = 'button';
     if (strong && em) { // high-impact call-to-action
       a.classList.add('accent');
