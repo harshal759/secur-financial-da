@@ -1112,3 +1112,16 @@ main .section.section-has-bg > div {
 body.securbank-theme main > .section:first-child:empty {
   padding-top: 35px;
 }
+
+/* The action-button colours lose to the generic link colour (same specificity, loaded earlier) */
+.default-button a.button:any-link {
+  color: var(--text-light);
+}
+
+.default-button-secondary a.button:any-link {
+  color: var(--main-accent-color);
+}
+
+.default-button-dark a.button:any-link {
+  color: var(--dark-color);
+}
