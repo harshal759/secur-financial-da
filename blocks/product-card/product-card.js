@@ -156,7 +156,6 @@ function createButtonFromConfig(config) {
   anchor.classList.add('button');
   anchor.textContent = config.text || 'Learn more';
   if (config.link) anchor.href = config.link;
-  if (config.eventType) anchor.dataset.buttonEventType = config.eventType;
   container.appendChild(anchor);
   return { node: container };
 }
@@ -178,7 +177,6 @@ export default async function decorate(block) {
     const buttonConfig = createButtonFromConfig({
       text: config.buttontext,
       link: config.link,
-      eventType: config.buttoneventtype,
       style: config.ctastyle ?? 'default',
     });
     [...block.children].forEach((row) => row.remove());
