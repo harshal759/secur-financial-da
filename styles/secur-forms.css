@@ -2836,3 +2836,28 @@ main .section:has(.form.block:is([data-secur-form='insurance'], [data-secur-form
   font-weight: 600;
   line-height: 54px;
 }
+
+/* ===== Secur form titles: distance from the title to the first field as on the deployed site ===== */
+/* sign-in, auto save, transfer funds (the form block is the card) */
+main .section:has(.form.block:is([data-secur-form='sign-in'], [data-secur-form='set-up-auto-save'], [data-secur-form='transfer-funds'])) .form.block:is([data-secur-form='sign-in'], [data-secur-form='set-up-auto-save'], [data-secur-form='transfer-funds']) {
+  padding-top: 10px;
+}
+
+/* the stock form-wrapper card: no extra top padding, the block carries the spacing */
+main div.form-wrapper:has(> .form.block:is([data-secur-form='create-account'], [data-secur-form='name-change-request'], [data-secur-form='child-account-application'], [data-secur-form='insurance'], [data-secur-form='add-external'])) {
+  margin-top: -1px;
+  padding-top: 0;
+}
+
+main .section:has(.form.block:is([data-secur-form='create-account'], [data-secur-form='child-account-application'])) .form.block:is([data-secur-form='create-account'], [data-secur-form='child-account-application']) {
+  padding-top: 18px;
+}
+
+main .section:has(.form.block:is([data-secur-form='name-change-request'])) .form.block:is([data-secur-form='name-change-request']) {
+  padding-top: 2px;
+}
+
+/* the wizard forms sit 8px closer to their title */
+main .section:has(.form.block:is([data-secur-form='new-account'], [data-secur-form='application-form'], [data-secur-form='loan-preapproval-form'])) > .default-content-wrapper {
+  margin-bottom: -8px;
+}
