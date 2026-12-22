@@ -98,15 +98,6 @@ export default function applySecurFormStyles(block, form, formName) {
   row?.classList.add(`${base}-wrapper`, `${base}-form-wrapper`);
   block.closest('.section')?.classList.add(`${base}-container`);
   if (config.form.some((name) => name.endsWith('-wizard'))) addWizardRow(form, base);
-  // The main title is authored on the page (the h2 above the form). The one the AEM form carries is hidden, not removed,
-  // so the form model keeps its field.
-  if (block.closest('.section')?.querySelector(':scope > .default-content-wrapper > h2')) {
-    const heading = [...form.children].find((child) => child.matches('.plain-text-wrapper') && child.querySelector('h2'));
-    if (heading) {
-      heading.style.display = 'none';
-      heading.setAttribute('aria-hidden', 'true');
-    }
-  }
   const root = (window.hlx?.codeBasePath || '').replace(/\/$/, '');
   loadCSS(`${root}/styles/secur-forms.css`);
 }

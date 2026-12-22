@@ -2818,3 +2818,21 @@ main .section:has(.form.block:is([data-secur-form='create-account'])) > .default
 main .section.section-horizontal-widths:has(.form.block:is([data-secur-form='create-account'])) > .default-content-wrapper > h2 {
   margin-top: 94px;
 }
+
+/* ===== Secur form titles: colour, weight and line height as on the deployed site ===== */
+main .section:has(.form.block:is([data-secur-form='sign-in'], [data-secur-form='create-account'], [data-secur-form='name-change-request'], [data-secur-form='child-account-application'], [data-secur-form='set-up-auto-save'], [data-secur-form='transfer-funds'])) > .default-content-wrapper > h2 {
+  padding: 0;
+  font-weight: 400;
+  line-height: 54px;
+}
+
+main .section:has(.form.block:is([data-secur-form='set-up-auto-save'], [data-secur-form='transfer-funds'])) > .default-content-wrapper > h2 {
+  font-weight: 700;
+}
+
+/* wizard, insurance and add-external forms: grey, semi-bold */
+main .section:has(.form.block:is([data-secur-form='insurance'], [data-secur-form='add-external'])) > .default-content-wrapper > h2 {
+  color: #666;
+  font-weight: 600;
+  line-height: 54px;
+}
