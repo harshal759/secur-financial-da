@@ -25,12 +25,19 @@ export async function submitSuccess(e, form) {
   // and the thank-you message stay below, as AEM sets them.
   const values = readSubmittedValues(form);
   let redirectTo = '';
+  let settings = {};
   try {
-    const settings = JSON.parse(form.dataset.postSubmit || '{}');
-    ({ redirectTo } = await runPostSubmit({
+    settings = JSON.parse(form.dataset.postSubmit || '{}');
+    const outcome = await runPostSubmit({
       config: message ? { ...settings, 'success-message': message, redirect: redirectUrl } : settings,
       values,
-    }));
+    });
+    if (outcome.error) {
+      // the sign-in could not load the profile: show why and stay on the page
+      submitFailure(e, form, outcome.error);
+      return;
+    }
+    ({ redirectTo } = outcome);
   } catch (err) {
     // eslint-disable-next-line no-console
     console.error('post submit failed', err);
@@ -38,7 +45,11 @@ export async function submitSuccess(e, form) {
   showSuccessToast(message);
   if (message && redirectTo) return; // the page changes once the message has been read
   if (redirectUrl) {
-    window.location.assign(encodeURI(redirectUrl));
+    // the authored redirect-delay applies without a message too
+    const delay = Number(settings['redirect-delay']) || 0;
+    const go = () => window.location.assign(encodeURI(redirectUrl));
+    if (delay > 0) setTimeout(go, delay);
+    else go();
   } else if (message) {
     form.reset();
   } else {
@@ -58,13 +69,14 @@ export async function submitSuccess(e, form) {
   form.querySelector('button[type="submit"]').disabled = false;
 }
 
-export function submitFailure(e, form) {
+export function submitFailure(e, form, message) {
   let errorMessage = form.querySelector('.form-message.error-message');
   if (!errorMessage) {
     errorMessage = document.createElement('div');
     errorMessage.className = 'form-message error-message';
   }
-  errorMessage.innerHTML = 'Some error occured while submitting the form'; // TODO: translation
+  if (message) errorMessage.textContent = message;
+  else errorMessage.innerHTML = 'Some error occured while submitting the form'; // TODO: translation
   form.prepend(errorMessage);
   errorMessage.scrollIntoView({ behavior: 'smooth' });
   form.setAttribute('data-submitting', 'false');
