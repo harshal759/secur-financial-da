@@ -2674,6 +2674,7 @@ body.securbank-theme {
 
 /* ===== Secur wizard forms: flat white page area, centred title and a centred Back / step / Next row ===== */
 main div.form-wrapper:has(> .form.block:is([data-secur-form='new-account'], [data-secur-form='application-form'], [data-secur-form='loan-preapproval-form'])) {
+  display: flow-root;
   padding: 0 32px;
   border-radius: 0;
   box-shadow: none;
