@@ -99,7 +99,7 @@
           "plugins": {
             "da": {
               "rows": 1,
-              "columns": 3,
+              "columns": 9,
               "fields": [
                 {
                   "name": "image",
@@ -114,8 +114,32 @@
                   "selector": "div:nth-child(2)"
                 },
                 {
-                  "name": "variant",
-                  "selector": "div:nth-child(3)>:first-child"
+                  "name": "position",
+                  "selector": "div:nth-child(3)>p"
+                },
+                {
+                  "name": "ctaStyle",
+                  "selector": "div:nth-child(4)>p"
+                },
+                {
+                  "name": "imageStyle",
+                  "selector": "div:nth-child(5)>p"
+                },
+                {
+                  "name": "alignment",
+                  "selector": "div:nth-child(6)>p"
+                },
+                {
+                  "name": "backgroundColor",
+                  "selector": "div:nth-child(7)>p"
+                },
+                {
+                  "name": "customClasses",
+                  "selector": "div:nth-child(8)>p"
+                },
+                {
+                  "name": "overlayBackground",
+                  "selector": "div:nth-child(9)>p"
                 }
               ]
             }
@@ -256,7 +280,7 @@
           "model": "hero",
           "plugins": {
             "da": {
-              "rows": 1,
+              "rows": 8,
               "columns": 1,
               "fields": [
                 {
@@ -270,6 +294,30 @@
                 {
                   "name": "text",
                   "selector": "div:nth-child(2)>div"
+                },
+                {
+                  "name": "underline",
+                  "selector": "div:nth-child(3)>div>p"
+                },
+                {
+                  "name": "layoutStyle",
+                  "selector": "div:nth-child(4)>div>p"
+                },
+                {
+                  "name": "ctaStyle",
+                  "selector": "div:nth-child(5)>div>p"
+                },
+                {
+                  "name": "backgroundStyle",
+                  "selector": "div:nth-child(6)>div>p"
+                },
+                {
+                  "name": "height",
+                  "selector": "div:nth-child(7)>div>p"
+                },
+                {
+                  "name": "textOverlay",
+                  "selector": "div:nth-child(8)>div>p"
                 }
               ]
             }

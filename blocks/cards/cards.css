@@ -588,12 +588,6 @@ body.securbank-theme .cards > ul > li.teaser-card .cards-card-body {
 
 .cards > ul > li.cards-card--verticalalignment-bottom .cards-card-body {
   justify-content: flex-end;
-}*/
-
- /* Selectable*/
-.cards > ul > li.cards-card--selectable {
-  cursor: pointer;
-  border: 2px solid transparent;
 }
 
 .cards > ul > li.cards-card--selected {
@@ -606,35 +600,7 @@ body.securbank-theme .cards > ul > li.teaser-card .cards-card-body {
   cursor: pointer;
 }
 
-  --------------------------
-*/
-
-/* Hide new button/CTA config fields so they don't appear in HTML */
-.cards [data-aue-prop="eventType"],
-.cards [data-aue-prop="webhookUrl"],
-.cards [data-aue-prop="formId"],
-.cards [data-aue-prop="data"],
-.cards [data-aue-prop="alignment"],
-.cards [data-aue-prop="textUppercase"],
-.cards [data-aue-prop="backgroundcolor"],
-.cards [data-aue-prop="backgroundColor"],
-.cards [data-aue-prop="backgroundColorOnHover"],
-.cards [data-aue-prop="textColor"],
-.cards [data-aue-prop="textColorOnHover"],
-.cards [data-aue-prop="borderColor"],
-.cards [data-aue-prop="borderColorOnHover"],
-.cards [data-aue-prop="borderWidth"],
-.cards [data-aue-prop="customStyles"],
-.cards [data-aue-prop="overlaybackground"] {
-  display: none !important;
-}
-.cards div:has(> [data-aue-prop="eventType"]),
-.cards div:has(> [data-aue-prop="webhookUrl"]),
-.cards div:has(> [data-aue-prop="formId"]),
-.cards div:has(> [data-aue-prop="data"]),
-.cards div:has(> [data-aue-prop="alignment"]),
-.cards div:has(> [data-aue-prop="backgroundcolor"]),
-.cards div:has(> [data-aue-prop="customStyles"]),
-.cards div:has(> [data-aue-prop="overlaybackground"]) {
-  display: none !important;
+/* property columns are read by cards.js and never shown */
+.cards > ul > li .cards-config {
+  display: none;
 }

@@ -146,6 +146,102 @@
           }
         ],
         "value": "image-top"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "ctaStyle",
+        "label": "CTA Style",
+        "options": [
+          {
+            "name": "Default",
+            "value": "default"
+          },
+          {
+            "name": "Button",
+            "value": "button"
+          },
+          {
+            "name": "Button Secondary",
+            "value": "button-secondary"
+          },
+          {
+            "name": "Button Dark",
+            "value": "button-dark"
+          },
+          {
+            "name": "Link",
+            "value": "link"
+          }
+        ],
+        "value": "default"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "imageStyle",
+        "label": "Image Style",
+        "options": [
+          {
+            "name": "Cover",
+            "value": "default"
+          },
+          {
+            "name": "Contain",
+            "value": "contain"
+          },
+          {
+            "name": "Scale Down",
+            "value": "scale-down"
+          },
+          {
+            "name": "Compact",
+            "value": "compact-style"
+          }
+        ],
+        "value": "default"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "alignment",
+        "label": "Alignment",
+        "options": [
+          {
+            "name": "Left",
+            "value": "left"
+          },
+          {
+            "name": "Center",
+            "value": "center"
+          },
+          {
+            "name": "Right",
+            "value": "right"
+          }
+        ],
+        "value": "left"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "backgroundColor",
+        "label": "Background Colour (e.g. #cbe7f0)",
+        "value": ""
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "customClasses",
+        "label": "Custom Classes",
+        "value": ""
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "overlayBackground",
+        "label": "Overlay Background",
+        "value": true
       }
     ]
   },
@@ -337,6 +433,114 @@
         "value": "",
         "label": "Text",
         "valueType": "string"
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "underline",
+        "label": "Enable Underline",
+        "value": true
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "layoutStyle",
+        "label": "Layout Style",
+        "options": [
+          {
+            "name": "Overlay",
+            "value": "overlay"
+          },
+          {
+            "name": "Image Left",
+            "value": "image-left"
+          },
+          {
+            "name": "Image Right",
+            "value": "image-right"
+          },
+          {
+            "name": "Image Top",
+            "value": "image-top"
+          },
+          {
+            "name": "Image Bottom",
+            "value": "image-bottom"
+          },
+          {
+            "name": "Image Background Text Left",
+            "value": "image-background-text-left"
+          },
+          {
+            "name": "Image Background Text Right",
+            "value": "image-background-text-right"
+          }
+        ],
+        "value": "overlay"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "ctaStyle",
+        "label": "CTA Style",
+        "options": [
+          {
+            "name": "Default",
+            "value": "default"
+          },
+          {
+            "name": "Button",
+            "value": "button"
+          },
+          {
+            "name": "Button Secondary",
+            "value": "button-secondary"
+          },
+          {
+            "name": "Minimal",
+            "value": "minimal"
+          },
+          {
+            "name": "Link",
+            "value": "link"
+          }
+        ],
+        "value": "default"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "backgroundStyle",
+        "label": "Background Style",
+        "options": [
+          {
+            "name": "Default",
+            "value": "default"
+          },
+          {
+            "name": "Theme Dark",
+            "value": "theme-dark"
+          },
+          {
+            "name": "Theme Light",
+            "value": "theme-light"
+          }
+        ],
+        "value": "default"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "height",
+        "label": "Height (e.g. 350px)",
+        "value": ""
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "textOverlay",
+        "label": "Text Overlay",
+        "value": true
       }
     ]
   },

@@ -19,12 +19,48 @@
       "plugins": {
         "da": {
           "rows": 1,
-          "columns": 3,
+          "columns": 9,
           "fields": [
-            { "name": "image", "selector": "div:nth-child(1)>picture>img[src]" },
-            { "name": "imageAlt", "selector": "div:nth-child(1)>picture>img[alt]" },
-            { "name": "text", "selector": "div:nth-child(2)" },
-            { "name": "variant", "selector": "div:nth-child(3)>:first-child" }
+            {
+              "name": "image",
+              "selector": "div:nth-child(1)>picture>img[src]"
+            },
+            {
+              "name": "imageAlt",
+              "selector": "div:nth-child(1)>picture>img[alt]"
+            },
+            {
+              "name": "text",
+              "selector": "div:nth-child(2)"
+            },
+            {
+              "name": "position",
+              "selector": "div:nth-child(3)>p"
+            },
+            {
+              "name": "ctaStyle",
+              "selector": "div:nth-child(4)>p"
+            },
+            {
+              "name": "imageStyle",
+              "selector": "div:nth-child(5)>p"
+            },
+            {
+              "name": "alignment",
+              "selector": "div:nth-child(6)>p"
+            },
+            {
+              "name": "backgroundColor",
+              "selector": "div:nth-child(7)>p"
+            },
+            {
+              "name": "customClasses",
+              "selector": "div:nth-child(8)>p"
+            },
+            {
+              "name": "overlayBackground",
+              "selector": "div:nth-child(9)>p"
+            }
           ]
         }
       }
@@ -87,6 +123,102 @@
             }
           ],
           "value": "image-top"
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "ctaStyle",
+          "label": "CTA Style",
+          "options": [
+            {
+              "name": "Default",
+              "value": "default"
+            },
+            {
+              "name": "Button",
+              "value": "button"
+            },
+            {
+              "name": "Button Secondary",
+              "value": "button-secondary"
+            },
+            {
+              "name": "Button Dark",
+              "value": "button-dark"
+            },
+            {
+              "name": "Link",
+              "value": "link"
+            }
+          ],
+          "value": "default"
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "imageStyle",
+          "label": "Image Style",
+          "options": [
+            {
+              "name": "Cover",
+              "value": "default"
+            },
+            {
+              "name": "Contain",
+              "value": "contain"
+            },
+            {
+              "name": "Scale Down",
+              "value": "scale-down"
+            },
+            {
+              "name": "Compact",
+              "value": "compact-style"
+            }
+          ],
+          "value": "default"
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "alignment",
+          "label": "Alignment",
+          "options": [
+            {
+              "name": "Left",
+              "value": "left"
+            },
+            {
+              "name": "Center",
+              "value": "center"
+            },
+            {
+              "name": "Right",
+              "value": "right"
+            }
+          ],
+          "value": "left"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "backgroundColor",
+          "label": "Background Colour (e.g. #cbe7f0)",
+          "value": ""
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "customClasses",
+          "label": "Custom Classes",
+          "value": ""
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "overlayBackground",
+          "label": "Overlay Background",
+          "value": true
         }
       ]
     }

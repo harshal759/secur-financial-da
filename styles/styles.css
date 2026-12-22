@@ -1298,14 +1298,6 @@ body.securbank-theme .get-offer-wrapper > .get-offer-form {
     padding: 0 24px 24px;
   }
 
-  body.securbank-theme .hero.block.image-right.hero--alignment-left {
-    padding: 0 16px;
-  }
-
-  body.securbank-theme .hero.block.image-right.hero--alignment-left h2 {
-    font-size: 24px !important;
-  }
-
   body.securbank-theme main .section.home-getoffer-container > div:nth-child(1) .cards > ul > li img {
     width: 100%;
     object-fit: cover;
