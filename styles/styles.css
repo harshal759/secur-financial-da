@@ -2481,3 +2481,18 @@ body.securbank-theme main .form:not([data-secur-form]) form .wizard .wizard-butt
   align-items: center;
   margin: 0.75rem 0 0;
 }
+
+/* a signed-in visitor sees the profile button instead of the Sign in pill (display on the pill beats [hidden]) */
+body.securbank-theme header nav .nav-tools .sign-in-btn[hidden] {
+  display: none !important;
+}
+
+/* the home page Get offer form sits straight on the dark block, not in the white form page card */
+main .section.home-getoffer-container .form-wrapper .form.block:not([data-secur-form]) {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
