@@ -1,7 +1,6 @@
 import { buildDataLayerUpdatesFromData } from '../../scripts/form-data-layer.js';
 import { dispatchCustomEvent } from '../../scripts/custom-events.js';
 import { SUBMIT_TO_AEM } from './constant.js';
-import { submitSuccess } from './submit.js';
 
 /**
  * Get Full Name
@@ -342,7 +341,11 @@ function trackSubmit(eventName, email, globals) {
     // no POST: finish as a successful submit would (redirect or thank-you message)
     const form = typeof document !== 'undefined'
       && document.getElementById(globals.field?.$id)?.form;
-    if (form) submitSuccess({ payload: {} }, form);
+    // submit.js needs the page (it reaches scripts/aem.js), so it is loaded here and not at the top:
+    // the rule engine's worker imports this file too and has no window.
+    if (form) {
+      import('./submit.js').then(({ submitSuccess }) => submitSuccess({ payload: {} }, form));
+    }
   }
   return true;
 }
