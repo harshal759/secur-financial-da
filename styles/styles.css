@@ -2496,3 +2496,43 @@ main .section.home-getoffer-container .form-wrapper .form.block:not([data-secur-
   background: transparent;
   box-shadow: none;
 }
+
+/* home Get offer: the white input and the light blue pill button of the deployed site's get-offer block */
+main .section.home-getoffer-container .form-wrapper .form.block:not([data-secur-form]) form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+}
+
+main .section.home-getoffer-container .form-wrapper .form.block:not([data-secur-form]) form .field-wrapper {
+  margin: 0;
+}
+
+main .section.home-getoffer-container .form-wrapper .form.block:not([data-secur-form]) form input {
+  width: 100%;
+  margin: 0;
+  padding: 0.4rem 1.25rem;
+  font-size: 1.05rem;
+  color: #374151;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+main .section.home-getoffer-container .form-wrapper .form.block:not([data-secur-form]) form .submit-wrapper {
+  margin: 0;
+}
+
+main .section.home-getoffer-container .form-wrapper .form.block:not([data-secur-form]) form button[type='submit'] {
+  width: auto;
+  margin: 0 auto;
+  padding: 0.6rem 2rem;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: none;
+  color: #1a232f !important;
+  background: #cbe6f0 !important;
+  border: 0 !important;
+  border-radius: 30px;
+  box-shadow: none;
+}
