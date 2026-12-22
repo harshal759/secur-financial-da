@@ -2671,3 +2671,37 @@ body.securbank-theme {
   --add-external-teal: var(--main-accent-color);
   --add-external-teal-hover: var(--main-accent-hover, var(--link-hover-color));
 }
+
+/* ===== Secur wizard forms: flat white page area, centred title and a centred Back / step / Next row ===== */
+main div.form-wrapper:has(> .form.block:is([data-secur-form='new-account'], [data-secur-form='application-form'], [data-secur-form='loan-preapproval-form'])) {
+  padding: 0 32px;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* the title is authored on the page, above the form */
+main .section:has(.form.block:is([data-secur-form='new-account'], [data-secur-form='application-form'], [data-secur-form='loan-preapproval-form'])) > .default-content-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 32px 0;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+main .section:has(.form.block:is([data-secur-form='new-account'], [data-secur-form='application-form'], [data-secur-form='loan-preapproval-form'])) > .default-content-wrapper h2 {
+  margin: 0;
+  color: #666;
+  font-size: 36px;
+  font-weight: 600;
+  text-align: center;
+}
+
+main .form.block:is([data-secur-form='new-account'], [data-secur-form='application-form'], [data-secur-form='loan-preapproval-form']) form .wizard-button-wrapper {
+  justify-content: center;
+  gap: 50px;
+}
+
+main .form.block:is([data-secur-form='new-account'], [data-secur-form='application-form'], [data-secur-form='loan-preapproval-form']) form .wizard-button-wrapper > [class*='-step-label'] {
+  font-size: 14px;
+  color: #374151;
+}
