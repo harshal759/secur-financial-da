@@ -2884,7 +2884,8 @@ main .form.block[data-secur-form] form .radio-wrapper label {
 }
 
 /* the stock form block puts margin (0.5rem above, 1rem below) on every input; the deployed site has none, the per-form sheets above set their own where needed */
-:where(main .form.block[data-secur-form] form) :is(input:not([type='checkbox'], [type='radio']), select, textarea) {
+/* specificity (0,2,1): above the stock rule (0,1,2), below the per-form rules (0,3,1) */
+.form[data-secur-form] form :where(input:not([type='checkbox'], [type='radio']), select, textarea) {
   margin-top: 0;
   margin-bottom: 0;
 }
