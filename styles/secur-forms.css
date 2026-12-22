@@ -2766,6 +2766,7 @@ main div.form-wrapper:has(> .form.block:is([data-secur-form='create-account'], [
 main .section:has(.form.block:is([data-secur-form='sign-in'], [data-secur-form='create-account'])):has(> .default-content-wrapper picture) {
   display: grid;
   grid-template-columns: 2fr 3fr;
+  grid-template-rows: auto 1fr;
   align-content: start;
 }
 
