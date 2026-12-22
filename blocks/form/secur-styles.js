@@ -61,6 +61,9 @@ export default function applySecurFormStyles(block, form, formName) {
   block.classList.add(...config.block);
   block.dataset.securForm = base;
   form.classList.add(...config.form);
+  // the deployed site keeps the fields in a .panel-wrapper that carries the 12 column grid; the AEM forms put them
+  // straight into the <form>, so the form takes that class (the wizard forms have their own panels)
+  if (!config.form.some((name) => name.endsWith('-wizard'))) form.classList.add('panel-wrapper');
   block.parentElement?.classList.add(`${base}-wrapper`);
   block.closest('.section')?.classList.add(`${base}-container`);
   const root = (window.hlx?.codeBasePath || '').replace(/\/$/, '');
