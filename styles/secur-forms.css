@@ -2657,3 +2657,17 @@ main .transfer-funds input:not([type='checkbox'], [type='radio'], [type='file'])
 main .transfer-funds select {
   height: auto;
 }
+
+/* ===== Secur forms: the wizard and single step forms use the theme accent instead of the stylesheet teal ===== */
+body.securbank-theme {
+  --new-account-teal: var(--main-accent-color);
+  --new-account-teal-hover: var(--main-accent-hover, var(--link-hover-color));
+  --loan-preapproval-teal: var(--main-accent-color);
+  --loan-preapproval-teal-hover: var(--main-accent-hover, var(--link-hover-color));
+  --application-form-teal: var(--main-accent-color);
+  --application-form-teal-hover: var(--main-accent-hover, var(--link-hover-color));
+  --insurance-teal: var(--main-accent-color);
+  --insurance-teal-hover: var(--main-accent-hover, var(--link-hover-color));
+  --add-external-teal: var(--main-accent-color);
+  --add-external-teal-hover: var(--main-accent-hover, var(--link-hover-color));
+}
