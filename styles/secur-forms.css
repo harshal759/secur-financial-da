@@ -2,12 +2,19 @@
    Loaded by blocks/form/secur-styles.js, which gives the form block the class names these rules expect.
    The selectors are prefixed with .form.block so they win over the stock form block rules. */
 
+/* the stock form block puts 0.5rem above and 1rem below every input; the deployed site has 0.35rem and 0.5rem.
+   Specificity (0,1,2) ties with the stock rule and comes later, and sits before the per-form sheets so their select and password margins win. */
+main .form:where([data-secur-form]) form :where(input:not([type='checkbox'], [type='radio']), select, textarea) {
+  margin-top: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+
 /* ===== sign-in ===== */
 /* ============================================
    Sign In Form Styling
    ============================================ */
 
-main .form.block.sign-in {
+main .sign-in {
   width: 100%;
   max-width: 480px;
   margin: 60px auto;
@@ -17,7 +24,7 @@ main .form.block.sign-in {
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
 }
 
-main .form.block.sign-in .sign-in-form {
+main .sign-in .sign-in-form {
   --form-columns: 12;
   --form-button-background-color: #2874F0;
   --form-button-background-hover-color: #0052cc;
@@ -81,8 +88,8 @@ main .sign-in label {
 
 /* Input fields */
 main .sign-in input[type="text"],
-main .form.block.sign-in input[type="email"],
-main .form.block.sign-in input[type="password"] {
+main .sign-in input[type="email"],
+main .sign-in input[type="password"] {
   width: 100%;
   padding: 14px 16px;
   border: 1px solid #cbd5e1;
@@ -95,17 +102,17 @@ main .form.block.sign-in input[type="password"] {
   margin-bottom: 0;
 }
 
-main .form.block.sign-in input[type="text"]:focus,
-main .form.block.sign-in input[type="email"]:focus,
-main .form.block.sign-in input[type="password"]:focus {
+main .sign-in input[type="text"]:focus,
+main .sign-in input[type="email"]:focus,
+main .sign-in input[type="password"]:focus {
   outline: none;
   border-color: #2874F0;
   box-shadow: 0 0 0 3px rgba(40, 116, 240, 0.1);
 }
 
-main .form.block.sign-in input[type="text"]:hover,
-main .form.block.sign-in input[type="email"]:hover,
-main .form.block.sign-in input[type="password"]:hover {
+main .sign-in input[type="text"]:hover,
+main .sign-in input[type="email"]:hover,
+main .sign-in input[type="password"]:hover {
   border-color: #94a3b8;
 }
 
@@ -120,7 +127,7 @@ main .sign-in .submit-wrapper {
   margin-top: 24px;
 }
 
-main .form.block.sign-in .submit-wrapper button {
+main .sign-in .submit-wrapper button {
   width: 100%;
   background: #2874F0;
   color: #fff;
@@ -136,13 +143,13 @@ main .form.block.sign-in .submit-wrapper button {
   box-shadow: 0 2px 8px rgba(40, 116, 240, 0.2);
 }
 
-main .form.block.sign-in .submit-wrapper button:hover {
+main .sign-in .submit-wrapper button:hover {
   background: #0052cc;
   box-shadow: 0 4px 12px rgba(40, 116, 240, 0.3);
   transform: translateY(-1px);
 }
 
-main .form.block.sign-in .submit-wrapper button:active {
+main .sign-in .submit-wrapper button:active {
   transform: translateY(0);
   box-shadow: 0 1px 4px rgba(40, 116, 240, 0.2);
 }
@@ -167,7 +174,7 @@ main .sign-in .sign-in-divider {
   text-align: center;
 }
 
-main .form.block.sign-in .sign-in-divider::before {
+main .sign-in .sign-in-divider::before {
   content: '';
   position: absolute;
   top: 50%;
@@ -177,7 +184,7 @@ main .form.block.sign-in .sign-in-divider::before {
   background: #e2e8f0;
 }
 
-main .form.block.sign-in .sign-in-divider span {
+main .sign-in .sign-in-divider span {
   position: relative;
   display: inline-block;
   padding: 0 16px;
@@ -206,14 +213,14 @@ main .sign-in .create-account-link {
   background: #fff;
 }
 
-main .form.block.sign-in .create-account-link:hover {
+main .sign-in .create-account-link:hover {
   background: #2874F0;
   color: #fff;
   box-shadow: 0 2px 8px rgba(40, 116, 240, 0.2);
   transform: translateY(-1px);
 }
 
-main .form.block.sign-in .create-account-link:active {
+main .sign-in .create-account-link:active {
   transform: translateY(0);
 }
 
@@ -243,27 +250,27 @@ main .form.block.sign-in .create-account-link:active {
 }
 
 @media (width <= 480px) {
-  main .form.block.sign-in {
+  main .sign-in {
     margin: 30px 16px;
     padding: 30px 20px;
   }
 
-  main .form.block.sign-in h2#heading-sign-in {
+  main .sign-in h2#heading-sign-in {
     font-size: 1.5rem;
   }
 }
 
 /* Hide button config fields so they don't appear in HTML */
 .sign-in [data-aue-prop="buttoneventtype"],
-.form.block.sign-in [data-aue-prop="buttonwebhookurl"],
-.form.block.sign-in [data-aue-prop="buttonformid"],
-.form.block.sign-in [data-aue-prop="buttondata"] {
+.sign-in [data-aue-prop="buttonwebhookurl"],
+.sign-in [data-aue-prop="buttonformid"],
+.sign-in [data-aue-prop="buttondata"] {
   display: none !important;
 }
-.form.block.sign-in div:has(> [data-aue-prop="buttoneventtype"]),
-.form.block.sign-in div:has(> [data-aue-prop="buttonwebhookurl"]),
-.form.block.sign-in div:has(> [data-aue-prop="buttonformid"]),
-.form.block.sign-in div:has(> [data-aue-prop="buttondata"]) {
+.sign-in div:has(> [data-aue-prop="buttoneventtype"]),
+.sign-in div:has(> [data-aue-prop="buttonwebhookurl"]),
+.sign-in div:has(> [data-aue-prop="buttonformid"]),
+.sign-in div:has(> [data-aue-prop="buttondata"]) {
   display: none !important;
 }
 
@@ -273,7 +280,7 @@ main .form.block.sign-in .create-account-link:active {
    Matches user-registration form styling
    ============================================ */
 
-main .form.block.create-account {
+main .create-account {
   width: 100%;
   max-width: 900px;
   margin: 0 auto;
@@ -281,11 +288,11 @@ main .form.block.create-account {
   background: #fff;
 }
 
-main .form.block.create-account form {
+main .create-account form {
   display: block;
 }
 
-main .form.block.create-account .create-account-form {
+main .create-account .create-account-form {
   --form-columns: 12;
   --form-button-background-color: #2874F0;
   --form-button-background-hover-color: #0052cc;
@@ -297,7 +304,7 @@ main .form.block.create-account .create-account-form {
   --form-field-horz-gap: 24px;
 }
 
-main .form.block.create-account .panel-wrapper {
+main .create-account .panel-wrapper {
   display: grid !important;
   grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
   gap: 16px !important;
@@ -306,17 +313,17 @@ main .form.block.create-account .panel-wrapper {
   margin: 0 !important;
 }
 
-main .form.block.create-account .heading-wrapper label {
+main .create-account .heading-wrapper label {
   display: none !important;
 }
 
-main .form.block.create-account .heading-wrapper {
+main .create-account .heading-wrapper {
   grid-column: span 12 !important;
   margin: 0 !important;
   padding: 0 !important;
 }
 
-main .form.block.create-account h2#heading-create-account {
+main .create-account h2#heading-create-account {
   font-size: 2.25rem;
   font-weight: 400;
   margin: 0 0 32px;
@@ -325,7 +332,7 @@ main .form.block.create-account h2#heading-create-account {
   line-height: 1.2;
 }
 
-main .form.block.create-account h2#communicationHeading {
+main .create-account h2#communicationHeading {
   font-size: 1.25rem;
   font-weight: 600;
   margin: 28px 0 0;
@@ -334,11 +341,11 @@ main .form.block.create-account h2#communicationHeading {
   letter-spacing: 0.05em;
 }
 
-main .form.block.create-account .panel-wrapper > .heading-wrapper {
+main .create-account .panel-wrapper > .heading-wrapper {
   grid-column: span 12 !important;
 }
 
-main .form.block.create-account label {
+main .create-account label {
   color: #334155;
   font-weight: 500;
   font-size: 15px;
@@ -346,9 +353,9 @@ main .form.block.create-account label {
   display: inline-block;
 }
 
-main .form.block.create-account input[type="text"],
-main .form.block.create-account input[type="email"],
-main .form.block.create-account select {
+main .create-account input[type="text"],
+main .create-account input[type="email"],
+main .create-account select {
   width: 100%;
   padding: 12px 16px;
   border: 1px solid #cbd5e1;
@@ -361,49 +368,49 @@ main .form.block.create-account select {
   margin-bottom: 0;
 }
 
-main .form.block.create-account input[type="text"]:focus,
-main .form.block.create-account input[type="email"]:focus,
-main .form.block.create-account select:focus {
+main .create-account input[type="text"]:focus,
+main .create-account input[type="email"]:focus,
+main .create-account select:focus {
   outline: none;
   border-color: #2874F0;
   box-shadow: 0 0 0 3px rgba(40, 116, 240, 0.1);
 }
 
-main .form.block.create-account input[type="text"]:hover,
-main .form.block.create-account input[type="email"]:hover,
-main .form.block.create-account select:hover {
+main .create-account input[type="text"]:hover,
+main .create-account input[type="email"]:hover,
+main .create-account select:hover {
   border-color: #94a3b8;
 }
 
-main .form.block.create-account input::placeholder {
+main .create-account input::placeholder {
   color: #94a3b8;
   font-size: 14px;
 }
 
-main .form.block.create-account .field-wrapper {
+main .create-account .field-wrapper {
   margin: 0;
 }
 
-main .form.block.create-account .field-wrapper.col-12,
-main .form.block.create-account .field-wrapper[data-colspan="12"] {
+main .create-account .field-wrapper.col-12,
+main .create-account .field-wrapper[data-colspan="12"] {
   grid-column: span 12 !important;
 }
 
-main .form.block.create-account .field-wrapper.col-6,
-main .form.block.create-account .field-wrapper[data-colspan="6"] {
+main .create-account .field-wrapper.col-6,
+main .create-account .field-wrapper[data-colspan="6"] {
   grid-column: span 6 !important;
 }
 
-main .form.block.create-account .field-wrapper.col-4,
-main .form.block.create-account .field-wrapper[data-colspan="4"] {
+main .create-account .field-wrapper.col-4,
+main .create-account .field-wrapper[data-colspan="4"] {
   grid-column: span 4 !important;
 }
 
-main .form.block.create-account .submit-wrapper.col-12 {
+main .create-account .submit-wrapper.col-12 {
   grid-column: span 12 !important;
 }
 
-main .form.block.create-account .field-wrapper.switch {
+main .create-account .field-wrapper.switch {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -411,7 +418,7 @@ main .form.block.create-account .field-wrapper.switch {
   padding: 4px 0;
 }
 
-main .form.block.create-account .field-wrapper.switch label {
+main .create-account .field-wrapper.switch label {
   order: 2;
   font-size: 15px;
   color: #334155;
@@ -419,7 +426,7 @@ main .form.block.create-account .field-wrapper.switch label {
   margin: 0;
 }
 
-main .form.block.create-account .field-wrapper.switch input[type="checkbox"] {
+main .create-account .field-wrapper.switch input[type="checkbox"] {
   order: 1;
   width: 44px;
   height: 24px;
@@ -432,7 +439,7 @@ main .form.block.create-account .field-wrapper.switch input[type="checkbox"] {
   transition: background 0.2s;
 }
 
-main .form.block.create-account .field-wrapper.switch input[type="checkbox"]::before {
+main .create-account .field-wrapper.switch input[type="checkbox"]::before {
   content: '';
   position: absolute;
   top: 2px;
@@ -445,20 +452,20 @@ main .form.block.create-account .field-wrapper.switch input[type="checkbox"]::be
   transition: transform 0.2s;
 }
 
-main .form.block.create-account .field-wrapper.switch input[type="checkbox"]:checked {
+main .create-account .field-wrapper.switch input[type="checkbox"]:checked {
   background: #2874F0;
 }
 
-main .form.block.create-account .field-wrapper.switch input[type="checkbox"]:checked::before {
+main .create-account .field-wrapper.switch input[type="checkbox"]:checked::before {
   transform: translateX(20px);
 }
 
-main .form.block.create-account .submit-wrapper {
+main .create-account .submit-wrapper {
   margin-top: 24px;
   grid-column: span 12 !important;
 }
 
-main .form.block.create-account .submit-wrapper button {
+main .create-account .submit-wrapper button {
   background: #2874F0;
   color: #fff;
   padding: 16px 60px;
@@ -473,38 +480,38 @@ main .form.block.create-account .submit-wrapper button {
   box-shadow: 0 2px 8px rgba(40, 116, 240, 0.2);
 }
 
-main .form.block.create-account .submit-wrapper button:hover {
+main .create-account .submit-wrapper button:hover {
   background: #0052cc;
   box-shadow: 0 4px 12px rgba(40, 116, 240, 0.3);
   transform: translateY(-1px);
 }
 
-main .form.block.create-account .submit-wrapper button:active {
+main .create-account .submit-wrapper button:active {
   transform: translateY(0);
   box-shadow: 0 1px 4px rgba(40, 116, 240, 0.2);
 }
 
-main .form.block.create-account [data-required="true"] > label::after {
+main .create-account [data-required="true"] > label::after {
   content: " *";
   color: #ef4444;
   font-weight: 600;
 }
 
-.form.block.create-account input.error,
-.form.block.create-account select.error,
-.form.block.create-account textarea.error {
+.create-account input.error,
+.create-account select.error,
+.create-account textarea.error {
   border-color: #f44336 !important;
   background-color: #ffebee !important;
 }
 
-.form.block.create-account input.error:focus,
-.form.block.create-account select.error:focus,
-.form.block.create-account textarea.error:focus {
+.create-account input.error:focus,
+.create-account select.error:focus,
+.create-account textarea.error:focus {
   outline-color: #f44336;
   border-color: #f44336;
 }
 
-.form.block.create-account .form-message {
+.create-account .form-message {
   padding: 15px;
   margin: 20px 0;
   border-radius: 4px;
@@ -513,12 +520,12 @@ main .form.block.create-account [data-required="true"] > label::after {
   animation: slideDown 0.3s ease-out;
 }
 
-.form.block.create-account .form-message.success {
+.create-account .form-message.success {
   background-color: #4caf50;
   color: white;
 }
 
-.form.block.create-account .form-message.error {
+.create-account .form-message.error {
   background-color: #f44336;
   color: white;
 }
@@ -535,56 +542,56 @@ main .form.block.create-account [data-required="true"] > label::after {
   }
 }
 
-.form.block.create-account button[type="submit"]:disabled {
+.create-account button[type="submit"]:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-.form.block.create-account [data-aue-prop="buttoneventtype"],
-.form.block.create-account [data-aue-prop="buttonwebhookurl"],
-.form.block.create-account [data-aue-prop="buttonformid"],
-.form.block.create-account [data-aue-prop="buttondata"] {
+.create-account [data-aue-prop="buttoneventtype"],
+.create-account [data-aue-prop="buttonwebhookurl"],
+.create-account [data-aue-prop="buttonformid"],
+.create-account [data-aue-prop="buttondata"] {
   display: none !important;
 }
 
-.form.block.create-account div:has(> [data-aue-prop="buttoneventtype"]),
-.form.block.create-account div:has(> [data-aue-prop="buttonwebhookurl"]),
-.form.block.create-account div:has(> [data-aue-prop="buttonformid"]),
-.form.block.create-account div:has(> [data-aue-prop="buttondata"]) {
+.create-account div:has(> [data-aue-prop="buttoneventtype"]),
+.create-account div:has(> [data-aue-prop="buttonwebhookurl"]),
+.create-account div:has(> [data-aue-prop="buttonformid"]),
+.create-account div:has(> [data-aue-prop="buttondata"]) {
   display: none !important;
 }
 
 @media (width <= 768px) {
-  main .form.block.create-account {
+  main .create-account {
     padding: 40px 20px;
   }
 
-  main .form.block.create-account .panel-wrapper > .field-wrapper[class*="col-"] {
+  main .create-account .panel-wrapper > .field-wrapper[class*="col-"] {
     grid-column: span 12 !important;
   }
 
-  main .form.block.create-account h2#heading-create-account {
+  main .create-account h2#heading-create-account {
     font-size: 1.875rem;
     margin-bottom: 32px;
   }
 
-  main .form.block.create-account h2#communicationHeading {
+  main .create-account h2#communicationHeading {
     font-size: 1.125rem;
     margin: 32px 0 0;
   }
 
-  main .form.block.create-account .submit-wrapper button {
+  main .create-account .submit-wrapper button {
     width: 100%;
     padding: 16px 32px;
   }
 }
 
 @media (width <= 480px) {
-  main .form.block.create-account {
+  main .create-account {
     padding: 30px 16px;
   }
 
-  main .form.block.create-account h2#heading-create-account {
+  main .create-account h2#heading-create-account {
     font-size: 1.75rem;
     margin-bottom: 28px;
   }
@@ -596,7 +603,7 @@ main .form.block.create-account [data-required="true"] > label::after {
    Matches user-registration form styling
    ============================================ */
 
-main .form.block.name-change-request {
+main .name-change-request {
   width: 100%;
   max-width: 900px;
   margin: 0 auto;
@@ -604,11 +611,11 @@ main .form.block.name-change-request {
   background: #fff;
 }
 
-main .form.block.name-change-request form {
+main .name-change-request form {
   display: block;
 }
 
-main .form.block.name-change-request .name-change-request-form {
+main .name-change-request .name-change-request-form {
   --form-columns: 12;
   --form-button-background-color: #2874F0;
   --form-button-background-hover-color: #0052cc;
@@ -620,7 +627,7 @@ main .form.block.name-change-request .name-change-request-form {
   --form-field-horz-gap: 24px;
 }
 
-main .form.block.name-change-request .panel-wrapper {
+main .name-change-request .panel-wrapper {
   display: grid !important;
   grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
   gap: 16px !important;
@@ -629,17 +636,17 @@ main .form.block.name-change-request .panel-wrapper {
   margin: 0 !important;
 }
 
-main .form.block.name-change-request .heading-wrapper label {
+main .name-change-request .heading-wrapper label {
   display: none !important;
 }
 
-main .form.block.name-change-request .heading-wrapper {
+main .name-change-request .heading-wrapper {
   grid-column: span 12 !important;
   margin: 0 !important;
   padding: 0 !important;
 }
 
-main .form.block.name-change-request h2#heading-name-change-request {
+main .name-change-request h2#heading-name-change-request {
   font-size: 2.25rem;
   font-weight: 400;
   margin: 0 0 32px;
@@ -649,12 +656,12 @@ main .form.block.name-change-request h2#heading-name-change-request {
   text-align: center;
 }
 
-main .form.block.name-change-request .panel-wrapper > .heading-wrapper {
+main .name-change-request .panel-wrapper > .heading-wrapper {
   grid-column: span 12 !important;
 }
 
-main .form.block.name-change-request label,
-main .form.block.name-change-request .name-change-request-question {
+main .name-change-request label,
+main .name-change-request .name-change-request-question {
   color: #334155;
   font-weight: 500;
   font-size: 15px;
@@ -662,13 +669,13 @@ main .form.block.name-change-request .name-change-request-question {
   display: inline-block;
 }
 
-main .form.block.name-change-request .name-change-request-question {
+main .name-change-request .name-change-request-question {
   margin-top: 0;
 }
 
-main .form.block.name-change-request input[type="text"],
-main .form.block.name-change-request input[type="email"],
-main .form.block.name-change-request select {
+main .name-change-request input[type="text"],
+main .name-change-request input[type="email"],
+main .name-change-request select {
   width: 100%;
   padding: 12px 16px;
   border: 1px solid #cbd5e1;
@@ -681,53 +688,53 @@ main .form.block.name-change-request select {
   margin-bottom: 0;
 }
 
-main .form.block.name-change-request input[type="text"]:focus,
-main .form.block.name-change-request input[type="email"]:focus,
-main .form.block.name-change-request select:focus {
+main .name-change-request input[type="text"]:focus,
+main .name-change-request input[type="email"]:focus,
+main .name-change-request select:focus {
   outline: none;
   border-color: #2874F0;
   box-shadow: 0 0 0 3px rgba(40, 116, 240, 0.1);
 }
 
-main .form.block.name-change-request input[type="text"]:hover,
-main .form.block.name-change-request input[type="email"]:hover,
-main .form.block.name-change-request select:hover {
+main .name-change-request input[type="text"]:hover,
+main .name-change-request input[type="email"]:hover,
+main .name-change-request select:hover {
   border-color: #94a3b8;
 }
 
-main .form.block.name-change-request input::placeholder {
+main .name-change-request input::placeholder {
   color: #94a3b8;
   font-size: 14px;
 }
 
-main .form.block.name-change-request .field-wrapper {
+main .name-change-request .field-wrapper {
   margin: 0;
 }
 
-main .form.block.name-change-request .field-wrapper.col-12,
-main .form.block.name-change-request .field-wrapper[data-colspan="12"],
-main .form.block.name-change-request .checkbox-group-wrapper.col-12,
-main .form.block.name-change-request .submit-wrapper.col-12 {
+main .name-change-request .field-wrapper.col-12,
+main .name-change-request .field-wrapper[data-colspan="12"],
+main .name-change-request .checkbox-group-wrapper.col-12,
+main .name-change-request .submit-wrapper.col-12 {
   grid-column: span 12 !important;
 }
 
-main .form.block.name-change-request .field-wrapper.col-6,
-main .form.block.name-change-request .field-wrapper[data-colspan="6"] {
+main .name-change-request .field-wrapper.col-6,
+main .name-change-request .field-wrapper[data-colspan="6"] {
   grid-column: span 6 !important;
 }
 
-main .form.block.name-change-request .checkbox-group-wrapper {
+main .name-change-request .checkbox-group-wrapper {
   padding: 0;
   border: none;
   margin: 6px 0 18px;
   grid-column: span 12 !important;
 }
 
-main .form.block.name-change-request .checkbox-group-wrapper legend {
+main .name-change-request .checkbox-group-wrapper legend {
   display: none;
 }
 
-main .form.block.name-change-request .checkbox-wrapper {
+main .name-change-request .checkbox-wrapper {
   display: flex;
   align-items: flex-start;
   gap: 12px;
@@ -735,7 +742,7 @@ main .form.block.name-change-request .checkbox-wrapper {
   padding: 0;
 }
 
-main .form.block.name-change-request .checkbox-wrapper label {
+main .name-change-request .checkbox-wrapper label {
   order: 2;
   font-size: 15px;
   color: #334155;
@@ -744,7 +751,7 @@ main .form.block.name-change-request .checkbox-wrapper label {
   line-height: 1.5;
 }
 
-main .form.block.name-change-request .checkbox-wrapper input[type="checkbox"] {
+main .name-change-request .checkbox-wrapper input[type="checkbox"] {
   order: 1;
   width: 20px;
   height: 20px;
@@ -752,16 +759,16 @@ main .form.block.name-change-request .checkbox-wrapper input[type="checkbox"] {
   margin: 2px 0 0;
 }
 
-main .form.block.name-change-request .file-wrapper {
+main .name-change-request .file-wrapper {
   grid-column: span 12 !important;
   margin: 0 0 18px;
 }
 
-main .form.block.name-change-request .file-wrapper > label {
+main .name-change-request .file-wrapper > label {
   display: none !important;
 }
 
-main .form.block.name-change-request .file-drag-area {
+main .name-change-request .file-drag-area {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -771,12 +778,12 @@ main .form.block.name-change-request .file-drag-area {
   position: relative;
 }
 
-main .form.block.name-change-request .file-dragIcon,
-main .form.block.name-change-request .file-dragText {
+main .name-change-request .file-dragIcon,
+main .name-change-request .file-dragText {
   display: none;
 }
 
-main .form.block.name-change-request .file-drag-area input[type="file"] {
+main .name-change-request .file-drag-area input[type="file"] {
   position: absolute;
   inset: 0;
   opacity: 0;
@@ -785,7 +792,7 @@ main .form.block.name-change-request .file-drag-area input[type="file"] {
   pointer-events: none;
 }
 
-main .form.block.name-change-request .file-attachButton {
+main .name-change-request .file-attachButton {
   background: #cfe6f3;
   color: #334155;
   padding: 16px 60px;
@@ -797,23 +804,23 @@ main .form.block.name-change-request .file-attachButton {
   transition: all 0.2s ease;
 }
 
-main .form.block.name-change-request .file-attachButton:hover {
+main .name-change-request .file-attachButton:hover {
   background: #bddaea;
   transform: translateY(-1px);
 }
 
-main .form.block.name-change-request .files-list {
+main .name-change-request .files-list {
   margin-top: 12px;
 }
 
-main .form.block.name-change-request .submit-wrapper {
+main .name-change-request .submit-wrapper {
   margin-top: 24px;
   grid-column: span 12 !important;
   display: flex;
   justify-content: center;
 }
 
-main .form.block.name-change-request .submit-wrapper button {
+main .name-change-request .submit-wrapper button {
   background: var(--main-accent-color, #C2410C);
   color: var(--text-light, #fff);
   padding: 16px 60px;
@@ -829,7 +836,7 @@ main .form.block.name-change-request .submit-wrapper button {
   font-family: var(--heading-font-family);
 }
 
-main .form.block.name-change-request .submit-wrapper button:hover {
+main .name-change-request .submit-wrapper button:hover {
   background: transparent;
   color: var(--main-accent-color, #C2410C);
   border-color: var(--main-accent-color, #C2410C);
@@ -837,26 +844,26 @@ main .form.block.name-change-request .submit-wrapper button:hover {
   transform: translateY(-1px);
 }
 
-main .form.block.name-change-request .submit-wrapper button:active {
+main .name-change-request .submit-wrapper button:active {
   transform: translateY(0);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-.form.block.name-change-request input.error,
-.form.block.name-change-request select.error,
-.form.block.name-change-request textarea.error {
+.name-change-request input.error,
+.name-change-request select.error,
+.name-change-request textarea.error {
   border-color: #f44336 !important;
   background-color: #ffebee !important;
 }
 
-.form.block.name-change-request input.error:focus,
-.form.block.name-change-request select.error:focus,
-.form.block.name-change-request textarea.error:focus {
+.name-change-request input.error:focus,
+.name-change-request select.error:focus,
+.name-change-request textarea.error:focus {
   outline-color: #f44336;
   border-color: #f44336;
 }
 
-.form.block.name-change-request .form-message {
+.name-change-request .form-message {
   padding: 15px;
   margin: 20px 0;
   border-radius: 4px;
@@ -865,12 +872,12 @@ main .form.block.name-change-request .submit-wrapper button:active {
   animation: slideDown 0.3s ease-out;
 }
 
-.form.block.name-change-request .form-message.success {
+.name-change-request .form-message.success {
   background-color: #4caf50;
   color: white;
 }
 
-.form.block.name-change-request .form-message.error {
+.name-change-request .form-message.error {
   background-color: #f44336;
   color: white;
 }
@@ -887,52 +894,52 @@ main .form.block.name-change-request .submit-wrapper button:active {
   }
 }
 
-.form.block.name-change-request button[type="submit"]:disabled {
+.name-change-request button[type="submit"]:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-.form.block.name-change-request [data-aue-prop="buttoneventtype"],
-.form.block.name-change-request [data-aue-prop="buttonwebhookurl"],
-.form.block.name-change-request [data-aue-prop="buttonformid"],
-.form.block.name-change-request [data-aue-prop="buttondata"] {
+.name-change-request [data-aue-prop="buttoneventtype"],
+.name-change-request [data-aue-prop="buttonwebhookurl"],
+.name-change-request [data-aue-prop="buttonformid"],
+.name-change-request [data-aue-prop="buttondata"] {
   display: none !important;
 }
 
-.form.block.name-change-request div:has(> [data-aue-prop="buttoneventtype"]),
-.form.block.name-change-request div:has(> [data-aue-prop="buttonwebhookurl"]),
-.form.block.name-change-request div:has(> [data-aue-prop="buttonformid"]),
-.form.block.name-change-request div:has(> [data-aue-prop="buttondata"]) {
+.name-change-request div:has(> [data-aue-prop="buttoneventtype"]),
+.name-change-request div:has(> [data-aue-prop="buttonwebhookurl"]),
+.name-change-request div:has(> [data-aue-prop="buttonformid"]),
+.name-change-request div:has(> [data-aue-prop="buttondata"]) {
   display: none !important;
 }
 
 @media (width <= 768px) {
-  main .form.block.name-change-request {
+  main .name-change-request {
     padding: 40px 20px;
   }
 
-  main .form.block.name-change-request .panel-wrapper > .field-wrapper[class*="col-"] {
+  main .name-change-request .panel-wrapper > .field-wrapper[class*="col-"] {
     grid-column: span 12 !important;
   }
 
-  main .form.block.name-change-request h2#heading-name-change-request {
+  main .name-change-request h2#heading-name-change-request {
     font-size: 1.875rem;
     margin-bottom: 32px;
   }
 
-  main .form.block.name-change-request .file-attachButton,
-main .form.block.name-change-request .submit-wrapper button {
+  main .name-change-request .file-attachButton,
+main .name-change-request .submit-wrapper button {
     width: 100%;
     padding: 16px 32px;
   }
 }
 
 @media (width <= 480px) {
-  main .form.block.name-change-request {
+  main .name-change-request {
     padding: 30px 16px;
   }
 
-  main .form.block.name-change-request h2#heading-name-change-request {
+  main .name-change-request h2#heading-name-change-request {
     font-size: 1.75rem;
     margin-bottom: 28px;
   }
@@ -944,7 +951,7 @@ main .form.block.name-change-request .submit-wrapper button {
    Matches user-registration form styling
    ============================================ */
 
-main .form.block.child-account-application {
+main .child-account-application {
   width: 100%;
   max-width: 900px;
   margin: 0 auto;
@@ -952,11 +959,11 @@ main .form.block.child-account-application {
   background: #fff;
 }
 
-main .form.block.child-account-application form {
+main .child-account-application form {
   display: block;
 }
 
-main .form.block.child-account-application .child-account-application-form {
+main .child-account-application .child-account-application-form {
   --form-columns: 12;
   --form-button-background-color: #2874F0;
   --form-button-background-hover-color: #0052cc;
@@ -968,7 +975,7 @@ main .form.block.child-account-application .child-account-application-form {
   --form-field-horz-gap: 24px;
 }
 
-main .form.block.child-account-application .panel-wrapper {
+main .child-account-application .panel-wrapper {
   display: grid !important;
   grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
   gap: 16px !important;
@@ -977,17 +984,17 @@ main .form.block.child-account-application .panel-wrapper {
   margin: 0 !important;
 }
 
-main .form.block.child-account-application .heading-wrapper label {
+main .child-account-application .heading-wrapper label {
   display: none !important;
 }
 
-main .form.block.child-account-application .heading-wrapper {
+main .child-account-application .heading-wrapper {
   grid-column: span 12 !important;
   margin: 0 !important;
   padding: 0 !important;
 }
 
-main .form.block.child-account-application h2#heading-child-information {
+main .child-account-application h2#heading-child-information {
   font-size: 2.25rem;
   font-weight: 400;
   margin: 0 0 32px;
@@ -996,8 +1003,8 @@ main .form.block.child-account-application h2#heading-child-information {
   line-height: 1.2;
 }
 
-main .form.block.child-account-application h2#heading-parent-information,
-main .form.block.child-account-application h2#heading-consent {
+main .child-account-application h2#heading-parent-information,
+main .child-account-application h2#heading-consent {
   font-size: 1.25rem;
   font-weight: 600;
   margin: 28px 0 0;
@@ -1006,11 +1013,11 @@ main .form.block.child-account-application h2#heading-consent {
   letter-spacing: 0.05em;
 }
 
-main .form.block.child-account-application .panel-wrapper > .heading-wrapper {
+main .child-account-application .panel-wrapper > .heading-wrapper {
   grid-column: span 12 !important;
 }
 
-main .form.block.child-account-application label {
+main .child-account-application label {
   color: #334155;
   font-weight: 500;
   font-size: 15px;
@@ -1018,9 +1025,9 @@ main .form.block.child-account-application label {
   display: inline-block;
 }
 
-main .form.block.child-account-application input[type="text"],
-main .form.block.child-account-application input[type="email"],
-main .form.block.child-account-application select {
+main .child-account-application input[type="text"],
+main .child-account-application input[type="email"],
+main .child-account-application select {
   width: 100%;
   padding: 12px 16px;
   border: 1px solid #cbd5e1;
@@ -1033,45 +1040,45 @@ main .form.block.child-account-application select {
   margin-bottom: 0;
 }
 
-main .form.block.child-account-application input[type="text"]:focus,
-main .form.block.child-account-application input[type="email"]:focus,
-main .form.block.child-account-application select:focus {
+main .child-account-application input[type="text"]:focus,
+main .child-account-application input[type="email"]:focus,
+main .child-account-application select:focus {
   outline: none;
   border-color: #2874F0;
   box-shadow: 0 0 0 3px rgba(40, 116, 240, 0.1);
 }
 
-main .form.block.child-account-application input[type="text"]:hover,
-main .form.block.child-account-application input[type="email"]:hover,
-main .form.block.child-account-application select:hover {
+main .child-account-application input[type="text"]:hover,
+main .child-account-application input[type="email"]:hover,
+main .child-account-application select:hover {
   border-color: #94a3b8;
 }
 
-main .form.block.child-account-application input::placeholder {
+main .child-account-application input::placeholder {
   color: #94a3b8;
   font-size: 14px;
 }
 
-main .form.block.child-account-application .field-wrapper {
+main .child-account-application .field-wrapper {
   margin: 0;
 }
 
-main .form.block.child-account-application .field-wrapper.col-12,
-main .form.block.child-account-application .field-wrapper[data-colspan="12"] {
+main .child-account-application .field-wrapper.col-12,
+main .child-account-application .field-wrapper[data-colspan="12"] {
   grid-column: span 12 !important;
 }
 
-main .form.block.child-account-application .field-wrapper.col-6,
-main .form.block.child-account-application .field-wrapper[data-colspan="6"] {
+main .child-account-application .field-wrapper.col-6,
+main .child-account-application .field-wrapper[data-colspan="6"] {
   grid-column: span 6 !important;
 }
 
-main .form.block.child-account-application .checkbox-wrapper.col-12,
-main .form.block.child-account-application .submit-wrapper.col-12 {
+main .child-account-application .checkbox-wrapper.col-12,
+main .child-account-application .submit-wrapper.col-12 {
   grid-column: span 12 !important;
 }
 
-main .form.block.child-account-application .checkbox-wrapper {
+main .child-account-application .checkbox-wrapper {
   display: flex;
   align-items: flex-start;
   gap: 12px;
@@ -1079,7 +1086,7 @@ main .form.block.child-account-application .checkbox-wrapper {
   padding: 0;
 }
 
-main .form.block.child-account-application .checkbox-wrapper label {
+main .child-account-application .checkbox-wrapper label {
   order: 2;
   font-size: 15px;
   color: #334155;
@@ -1087,7 +1094,7 @@ main .form.block.child-account-application .checkbox-wrapper label {
   line-height: 1.5;
 }
 
-main .form.block.child-account-application .checkbox-wrapper input[type="checkbox"] {
+main .child-account-application .checkbox-wrapper input[type="checkbox"] {
   order: 1;
   width: 20px;
   height: 20px;
@@ -1095,14 +1102,14 @@ main .form.block.child-account-application .checkbox-wrapper input[type="checkbo
   margin: 2px 0 0;
 }
 
-main .form.block.child-account-application .submit-wrapper {
+main .child-account-application .submit-wrapper {
   margin-top: 24px;
   grid-column: span 12 !important;
   display: flex;
   justify-content: center;
 }
 
-main .form.block.child-account-application .submit-wrapper button {
+main .child-account-application .submit-wrapper button {
   background: var(--accent-color, #008dd0);
   color: #fff;
   padding: 16px 60px;
@@ -1117,18 +1124,18 @@ main .form.block.child-account-application .submit-wrapper button {
   box-shadow: 0 2px 8px rgba(0, 141, 208, 0.2);
 }
 
-main .form.block.child-account-application .submit-wrapper button:hover {
+main .child-account-application .submit-wrapper button:hover {
   background: var(--accent-hover-color, #007ab5);
   box-shadow: 0 4px 12px rgba(0, 141, 208, 0.3);
   transform: translateY(-1px);
 }
 
-main .form.block.child-account-application .submit-wrapper button:active {
+main .child-account-application .submit-wrapper button:active {
   transform: translateY(0);
   box-shadow: 0 1px 4px rgba(0, 141, 208, 0.2);
 }
 
-main .form.block.child-account-application select {
+main .child-account-application select {
   appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23334155' d='M10.293 3.293L6 7.586 1.707 3.293A1 1 0 00.293 4.707l5 5a1 1 0 001.414 0l5-5a1 1 0 10-1.414-1.414z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
@@ -1136,21 +1143,21 @@ main .form.block.child-account-application select {
   padding-right: 40px;
 }
 
-.form.block.child-account-application input.error,
-.form.block.child-account-application select.error,
-.form.block.child-account-application textarea.error {
+.child-account-application input.error,
+.child-account-application select.error,
+.child-account-application textarea.error {
   border-color: #f44336 !important;
   background-color: #ffebee !important;
 }
 
-.form.block.child-account-application input.error:focus,
-.form.block.child-account-application select.error:focus,
-.form.block.child-account-application textarea.error:focus {
+.child-account-application input.error:focus,
+.child-account-application select.error:focus,
+.child-account-application textarea.error:focus {
   outline-color: #f44336;
   border-color: #f44336;
 }
 
-.form.block.child-account-application .form-message {
+.child-account-application .form-message {
   padding: 15px;
   margin: 20px 0;
   border-radius: 4px;
@@ -1159,12 +1166,12 @@ main .form.block.child-account-application select {
   animation: slideDown 0.3s ease-out;
 }
 
-.form.block.child-account-application .form-message.success {
+.child-account-application .form-message.success {
   background-color: #4caf50;
   color: white;
 }
 
-.form.block.child-account-application .form-message.error {
+.child-account-application .form-message.error {
   background-color: #f44336;
   color: white;
 }
@@ -1181,46 +1188,46 @@ main .form.block.child-account-application select {
   }
 }
 
-.form.block.child-account-application button[type="submit"]:disabled {
+.child-account-application button[type="submit"]:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-.form.block.child-account-application [data-aue-prop="buttoneventtype"],
-.form.block.child-account-application [data-aue-prop="buttonwebhookurl"],
-.form.block.child-account-application [data-aue-prop="buttonformid"],
-.form.block.child-account-application [data-aue-prop="buttondata"] {
+.child-account-application [data-aue-prop="buttoneventtype"],
+.child-account-application [data-aue-prop="buttonwebhookurl"],
+.child-account-application [data-aue-prop="buttonformid"],
+.child-account-application [data-aue-prop="buttondata"] {
   display: none !important;
 }
 
-.form.block.child-account-application div:has(> [data-aue-prop="buttoneventtype"]),
-.form.block.child-account-application div:has(> [data-aue-prop="buttonwebhookurl"]),
-.form.block.child-account-application div:has(> [data-aue-prop="buttonformid"]),
-.form.block.child-account-application div:has(> [data-aue-prop="buttondata"]) {
+.child-account-application div:has(> [data-aue-prop="buttoneventtype"]),
+.child-account-application div:has(> [data-aue-prop="buttonwebhookurl"]),
+.child-account-application div:has(> [data-aue-prop="buttonformid"]),
+.child-account-application div:has(> [data-aue-prop="buttondata"]) {
   display: none !important;
 }
 
 @media (width <= 768px) {
-  main .form.block.child-account-application {
+  main .child-account-application {
     padding: 40px 20px;
   }
 
-  main .form.block.child-account-application .panel-wrapper > .field-wrapper[class*="col-"] {
+  main .child-account-application .panel-wrapper > .field-wrapper[class*="col-"] {
     grid-column: span 12 !important;
   }
 
-  main .form.block.child-account-application h2#heading-child-information {
+  main .child-account-application h2#heading-child-information {
     font-size: 1.875rem;
     margin-bottom: 32px;
   }
 
-  main .form.block.child-account-application h2#heading-parent-information,
-main .form.block.child-account-application h2#heading-consent {
+  main .child-account-application h2#heading-parent-information,
+main .child-account-application h2#heading-consent {
     font-size: 1.125rem;
     margin: 32px 0 0;
   }
 
-  main .form.block.child-account-application .submit-wrapper button {
+  main .child-account-application .submit-wrapper button {
     width: auto;
     min-width: 220px;
     padding: 16px 32px;
@@ -1228,11 +1235,11 @@ main .form.block.child-account-application h2#heading-consent {
 }
 
 @media (width <= 480px) {
-  main .form.block.child-account-application {
+  main .child-account-application {
     padding: 30px 16px;
   }
 
-  main .form.block.child-account-application h2#heading-child-information {
+  main .child-account-application h2#heading-child-information {
     font-size: 1.75rem;
     margin-bottom: 28px;
   }
@@ -1253,7 +1260,7 @@ main > .section:has(.new-account-block) > div {
   background: #fff;
 }
 
-.form.block.new-account-block {
+.new-account-block {
   width: 100%;
   max-width: 720px;
   margin: 0 auto;
@@ -1263,14 +1270,14 @@ main > .section:has(.new-account-block) > div {
   background: #fff;
 }
 
-.form.block.new-account-block .new-account-heading {
+.new-account-block .new-account-heading {
   margin-bottom: 0.5rem;
   font-size: 1.5rem;
   font-weight: 700;
   color: #111;
 }
 
-.form.block.new-account-block .new-account-wrapper {
+.new-account-block .new-account-wrapper {
   width: 100%;
   min-width: 0;
 }
@@ -1281,14 +1288,14 @@ main > .section:has(.new-account-block) > div {
   flex-direction: column;
 }
 
-.form.block.new-account-block .new-account-wizard.wizard {
+.new-account-block .new-account-wizard.wizard {
   display: contents;
 }
 
 /* Progress dots: inactive = outline,
 active = teal filled */
 .new-account-block .new-account-wizard .wizard-menu-items,
-.form.block.new-account-block .wizard-menu-items {
+.new-account-block .wizard-menu-items {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1297,8 +1304,8 @@ active = teal filled */
   margin-bottom: 0.25rem;
 }
 
-.form.block.new-account-block .new-account-wizard .wizard-menu-item,
-.form.block.new-account-block .wizard-menu-item {
+.new-account-block .new-account-wizard .wizard-menu-item,
+.new-account-block .wizard-menu-item {
   width: 12px;
   height: 12px;
   border-radius: 50%;
@@ -1311,18 +1318,18 @@ active = teal filled */
   box-sizing: border-box;
 }
 
-.form.block.new-account-block .new-account-wizard .wizard-menu-item::before,
-.form.block.new-account-block .wizard-menu-item::before {
+.new-account-block .new-account-wizard .wizard-menu-item::before,
+.new-account-block .wizard-menu-item::before {
   display: none !important;
 }
 
-.form.block.new-account-block .new-account-wizard .wizard-menu-active-item,
-.form.block.new-account-block .wizard-menu-active-item {
+.new-account-block .new-account-wizard .wizard-menu-active-item,
+.new-account-block .wizard-menu-active-item {
   background: var(--new-account-teal);
   border-color: var(--new-account-teal);
 }
 
-.form.block.new-account-block .new-account-step-label {
+.new-account-block .new-account-step-label {
   font-size: 0.875rem;
   color: var(--new-account-label);
   margin: 0 1rem;
@@ -1335,7 +1342,7 @@ active = teal filled */
   display: flex;
 }
 
-.form.block.new-account-block .new-account-wizard .wizard-button-wrapper {
+.new-account-block .new-account-wizard .wizard-button-wrapper {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1346,18 +1353,18 @@ active = teal filled */
   border-top: 1px solid var(--new-account-grey);
 }
 
-.form.block.new-account-block .new-account-wizard .wizard-button-wrapper > .field-wrapper {
+.new-account-block .new-account-wizard .wizard-button-wrapper > .field-wrapper {
   width: auto;
   flex: 0 0 auto;
 }
 
-.form.block.new-account-block .new-account-wizard .wizard-button-prev,
-.form.block.new-account-block .new-account-wizard [id*="wizard-button-prev"] {
+.new-account-block .new-account-wizard .wizard-button-prev,
+.new-account-block .new-account-wizard [id*="wizard-button-prev"] {
   order: 1;
 }
 
-.form.block.new-account-block .new-account-wizard .wizard-button-prev button,
-.form.block.new-account-block .new-account-wizard [id*="wizard-button-prev"] button {
+.new-account-block .new-account-wizard .wizard-button-prev button,
+.new-account-block .new-account-wizard [id*="wizard-button-prev"] button {
   padding: 0.75rem 1.5rem;
   background: var(--new-account-grey) !important;
   color: var(--new-account-label) !important;
@@ -1369,12 +1376,12 @@ active = teal filled */
   width: auto !important;
 }
 
-.form.block.new-account-block .new-account-wizard .wizard-button-next,
-.form.block.new-account-block .new-account-wizard [id*="wizard-button-next"] {
+.new-account-block .new-account-wizard .wizard-button-next,
+.new-account-block .new-account-wizard [id*="wizard-button-next"] {
   order: 3;
 }
 
-.form.block.new-account-block .new-account-wizard .wizard-button-wrapper > .submit-wrapper {
+.new-account-block .new-account-wizard .wizard-button-wrapper > .submit-wrapper {
   order: 3;
   width: auto !important;
   flex: 0 0 auto;
@@ -1382,12 +1389,12 @@ active = teal filled */
   display: none;
 }
 
-.form.block.new-account-block .new-account-wizard .current-wizard-step.panel-wrapper:last-of-type ~ .wizard-button-wrapper > .submit-wrapper {
+.new-account-block .new-account-wizard .current-wizard-step.panel-wrapper:last-of-type ~ .wizard-button-wrapper > .submit-wrapper {
   display: flex;
 }
 
-.form.block.new-account-block .new-account-wizard .wizard-button-next button,
-.form.block.new-account-block .new-account-wizard [id*="wizard-button-next"] button {
+.new-account-block .new-account-wizard .wizard-button-next button,
+.new-account-block .new-account-wizard [id*="wizard-button-next"] button {
   padding: 0.75rem 1.5rem !important;
   background: var(--new-account-teal) !important;
   color: #fff !important;
@@ -1399,14 +1406,14 @@ active = teal filled */
   width: auto !important;
 }
 
-.form.block.new-account-block .new-account-wizard .wizard-button-next button:hover,
-.form.block.new-account-block .new-account-wizard [id*="wizard-button-next"] button:hover {
+.new-account-block .new-account-wizard .wizard-button-next button:hover,
+.new-account-block .new-account-wizard [id*="wizard-button-next"] button:hover {
   background: var(--new-account-teal-hover) !important;
 }
 
-.form.block.new-account-block .new-account-wizard input[type="text"],
-.form.block.new-account-block .new-account-wizard input[type="email"],
-.form.block.new-account-block .new-account-wizard select {
+.new-account-block .new-account-wizard input[type="text"],
+.new-account-block .new-account-wizard input[type="email"],
+.new-account-block .new-account-wizard select {
   width: 100%;
   max-width: 100%;
   padding: 0.625rem 0.875rem;
@@ -1418,24 +1425,24 @@ active = teal filled */
   box-sizing: border-box;
 }
 
-.form.block.new-account-block .new-account-wizard .field-label {
+.new-account-block .new-account-wizard .field-label {
   font-weight: 600;
   color: var(--new-account-label);
   font-size: 0.9375rem;
   margin-bottom: 0.25rem;
 }
 
-.form.block.new-account-block .new-account-wizard .panel-wrapper {
+.new-account-block .new-account-wizard .panel-wrapper {
   gap: 0.875rem;
 }
 
-.form.block.new-account-block .new-account-wizard .submit-wrapper {
+.new-account-block .new-account-wizard .submit-wrapper {
   max-width: none;
   display: flex;
   justify-content: flex-end;
 }
 
-.form.block.new-account-block .new-account-wizard .submit-wrapper button {
+.new-account-block .new-account-wizard .submit-wrapper button {
   width: auto !important;
   padding: 0.75rem 1.5rem !important;
   background: var(--new-account-teal) !important;
@@ -1447,11 +1454,11 @@ active = teal filled */
   cursor: pointer;
 }
 
-.form.block.new-account-block .new-account-wizard .submit-wrapper button:hover {
+.new-account-block .new-account-wizard .submit-wrapper button:hover {
   background: var(--new-account-teal-hover) !important;
 }
 
-.form.block.new-account-block .new-account-success-msg {
+.new-account-block .new-account-success-msg {
   margin: 0 0 0.5rem 0;
   padding: 0.75rem 1rem;
   background: #e8f5e9;
@@ -1462,7 +1469,7 @@ active = teal filled */
 }
 
 @media (max-width: 600px) {
-  .form.block.new-account-block {
+  .new-account-block {
     padding: 0 1rem 2rem;
   }
 }
@@ -1481,7 +1488,7 @@ main > .section:has(.loan-preapproval-form-block) > div {
   background: #fff;
 }
 
-.form.block.loan-preapproval-form-block {
+.loan-preapproval-form-block {
   width: 100%;
   max-width: 720px;
   margin: 0 auto;
@@ -1491,7 +1498,7 @@ main > .section:has(.loan-preapproval-form-block) > div {
   background: #fff;
 }
 
-.form.block.loan-preapproval-form-block .loan-preapproval-form-heading {
+.loan-preapproval-form-block .loan-preapproval-form-heading {
   margin-bottom: 0.5rem;
   font-size: 1.5rem;
   font-weight: 700;
@@ -1500,19 +1507,19 @@ main > .section:has(.loan-preapproval-form-block) > div {
   width: 100%;
 }
 
-.form.block.loan-preapproval-form-block .loan-preapproval-form-wrapper {
+.loan-preapproval-form-block .loan-preapproval-form-wrapper {
   width: 100%;
   min-width: 0;
 }
 
-.form.block.loan-preapproval-form-block .loan-preapproval-form-consent {
+.loan-preapproval-form-block .loan-preapproval-form-consent {
   font-size: 0.875rem;
   color: #555;
   line-height: 1.5;
   margin-top: 0.25rem;
 }
 
-.form.block.loan-preapproval-form-block .loan-preapproval-form-upload-label {
+.loan-preapproval-form-block .loan-preapproval-form-upload-label {
   font-size: 1rem;
   font-weight: 600;
   color: var(--loan-preapproval-label);
@@ -1520,17 +1527,17 @@ main > .section:has(.loan-preapproval-form-block) > div {
   margin-bottom: 1rem;
 }
 
-.form.block.loan-preapproval-form-block form {
+.loan-preapproval-form-block form {
   display: flex;
   flex-direction: column;
 }
 
-.form.block.loan-preapproval-form-block .loan-preapproval-form-wizard.wizard {
+.loan-preapproval-form-block .loan-preapproval-form-wizard.wizard {
   display: contents;
 }
 
-.form.block.loan-preapproval-form-block .loan-preapproval-form-wizard .wizard-menu-items,
-.form.block.loan-preapproval-form-block .wizard-menu-items {
+.loan-preapproval-form-block .loan-preapproval-form-wizard .wizard-menu-items,
+.loan-preapproval-form-block .wizard-menu-items {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1539,8 +1546,8 @@ main > .section:has(.loan-preapproval-form-block) > div {
   margin-bottom: 0.25rem;
 }
 
-.form.block.loan-preapproval-form-block .loan-preapproval-form-wizard .wizard-menu-item,
-.form.block.loan-preapproval-form-block .wizard-menu-item {
+.loan-preapproval-form-block .loan-preapproval-form-wizard .wizard-menu-item,
+.loan-preapproval-form-block .wizard-menu-item {
   width: 12px;
   height: 12px;
   border-radius: 50%;
@@ -1553,18 +1560,18 @@ main > .section:has(.loan-preapproval-form-block) > div {
   box-sizing: border-box;
 }
 
-.form.block.loan-preapproval-form-block .loan-preapproval-form-wizard .wizard-menu-item::before,
-.form.block.loan-preapproval-form-block .wizard-menu-item::before {
+.loan-preapproval-form-block .loan-preapproval-form-wizard .wizard-menu-item::before,
+.loan-preapproval-form-block .wizard-menu-item::before {
   display: none !important;
 }
 
-.form.block.loan-preapproval-form-block .loan-preapproval-form-wizard .wizard-menu-active-item,
-.form.block.loan-preapproval-form-block .wizard-menu-active-item {
+.loan-preapproval-form-block .loan-preapproval-form-wizard .wizard-menu-active-item,
+.loan-preapproval-form-block .wizard-menu-active-item {
   background: var(--loan-preapproval-teal);
   border-color: var(--loan-preapproval-teal);
 }
 
-.form.block.loan-preapproval-form-block .loan-preapproval-form-step-label {
+.loan-preapproval-form-block .loan-preapproval-form-step-label {
   font-size: 0.875rem;
   color: var(--loan-preapproval-label);
   margin: 0 1rem;
@@ -1572,7 +1579,7 @@ main > .section:has(.loan-preapproval-form-block) > div {
   order: 2;
 }
 
-.form.block.loan-preapproval-form-block .loan-preapproval-form-wizard .wizard-button-wrapper {
+.loan-preapproval-form-block .loan-preapproval-form-wizard .wizard-button-wrapper {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1583,18 +1590,18 @@ main > .section:has(.loan-preapproval-form-block) > div {
   border-top: 1px solid var(--loan-preapproval-grey);
 }
 
-.form.block.loan-preapproval-form-block .loan-preapproval-form-wizard .wizard-button-wrapper > .field-wrapper {
+.loan-preapproval-form-block .loan-preapproval-form-wizard .wizard-button-wrapper > .field-wrapper {
   width: auto;
   flex: 0 0 auto;
 }
 
-.form.block.loan-preapproval-form-block .loan-preapproval-form-wizard .wizard-button-prev,
-.form.block.loan-preapproval-form-block .loan-preapproval-form-wizard [id*="wizard-button-prev"] {
+.loan-preapproval-form-block .loan-preapproval-form-wizard .wizard-button-prev,
+.loan-preapproval-form-block .loan-preapproval-form-wizard [id*="wizard-button-prev"] {
   order: 1;
 }
 
-.form.block.loan-preapproval-form-block .loan-preapproval-form-wizard .wizard-button-prev button,
-.form.block.loan-preapproval-form-block .loan-preapproval-form-wizard [id*="wizard-button-prev"] button {
+.loan-preapproval-form-block .loan-preapproval-form-wizard .wizard-button-prev button,
+.loan-preapproval-form-block .loan-preapproval-form-wizard [id*="wizard-button-prev"] button {
   padding: 0.75rem 1.5rem;
   background: var(--loan-preapproval-grey) !important;
   color: var(--loan-preapproval-label) !important;
@@ -1606,12 +1613,12 @@ main > .section:has(.loan-preapproval-form-block) > div {
   width: auto !important;
 }
 
-.form.block.loan-preapproval-form-block .loan-preapproval-form-wizard .wizard-button-next,
-.form.block.loan-preapproval-form-block .loan-preapproval-form-wizard [id*="wizard-button-next"] {
+.loan-preapproval-form-block .loan-preapproval-form-wizard .wizard-button-next,
+.loan-preapproval-form-block .loan-preapproval-form-wizard [id*="wizard-button-next"] {
   order: 3;
 }
 
-.form.block.loan-preapproval-form-block .loan-preapproval-form-wizard .wizard-button-wrapper > .submit-wrapper {
+.loan-preapproval-form-block .loan-preapproval-form-wizard .wizard-button-wrapper > .submit-wrapper {
   order: 3;
   width: auto !important;
   max-width: none;
@@ -1620,12 +1627,12 @@ main > .section:has(.loan-preapproval-form-block) > div {
   display: none;
 }
 
-.form.block.loan-preapproval-form-block .loan-preapproval-form-wizard .current-wizard-step.panel-wrapper:last-of-type ~ .wizard-button-wrapper > .submit-wrapper {
+.loan-preapproval-form-block .loan-preapproval-form-wizard .current-wizard-step.panel-wrapper:last-of-type ~ .wizard-button-wrapper > .submit-wrapper {
   display: flex;
 }
 
-.form.block.loan-preapproval-form-block .loan-preapproval-form-wizard .wizard-button-next button,
-.form.block.loan-preapproval-form-block .loan-preapproval-form-wizard [id*="wizard-button-next"] button {
+.loan-preapproval-form-block .loan-preapproval-form-wizard .wizard-button-next button,
+.loan-preapproval-form-block .loan-preapproval-form-wizard [id*="wizard-button-next"] button {
   padding: 0.75rem 1.5rem !important;
   background: var(--loan-preapproval-teal) !important;
   color: #fff !important;
@@ -1637,14 +1644,14 @@ main > .section:has(.loan-preapproval-form-block) > div {
   width: auto !important;
 }
 
-.form.block.loan-preapproval-form-block .loan-preapproval-form-wizard .wizard-button-next button:hover,
-.form.block.loan-preapproval-form-block .loan-preapproval-form-wizard [id*="wizard-button-next"] button:hover {
+.loan-preapproval-form-block .loan-preapproval-form-wizard .wizard-button-next button:hover,
+.loan-preapproval-form-block .loan-preapproval-form-wizard [id*="wizard-button-next"] button:hover {
   background: var(--loan-preapproval-teal-hover) !important;
 }
 
-.form.block.loan-preapproval-form-block .loan-preapproval-form-wizard input[type="text"],
-.form.block.loan-preapproval-form-block .loan-preapproval-form-wizard input[type="email"],
-.form.block.loan-preapproval-form-block .loan-preapproval-form-wizard select {
+.loan-preapproval-form-block .loan-preapproval-form-wizard input[type="text"],
+.loan-preapproval-form-block .loan-preapproval-form-wizard input[type="email"],
+.loan-preapproval-form-block .loan-preapproval-form-wizard select {
   width: 100%;
   max-width: 100%;
   padding: 0.625rem 0.875rem;
@@ -1656,24 +1663,24 @@ main > .section:has(.loan-preapproval-form-block) > div {
   box-sizing: border-box;
 }
 
-.form.block.loan-preapproval-form-block .loan-preapproval-form-wizard .field-label {
+.loan-preapproval-form-block .loan-preapproval-form-wizard .field-label {
   font-weight: 600;
   color: var(--loan-preapproval-label);
   font-size: 0.9375rem;
   margin-bottom: 0.25rem;
 }
 
-.form.block.loan-preapproval-form-block .loan-preapproval-form-wizard .panel-wrapper {
+.loan-preapproval-form-block .loan-preapproval-form-wizard .panel-wrapper {
   gap: 0.875rem;
 }
 
-.form.block.loan-preapproval-form-block .loan-preapproval-form-wizard .submit-wrapper {
+.loan-preapproval-form-block .loan-preapproval-form-wizard .submit-wrapper {
   max-width: none;
   display: flex;
   justify-content: flex-end;
 }
 
-.form.block.loan-preapproval-form-block .loan-preapproval-form-wizard .submit-wrapper button {
+.loan-preapproval-form-block .loan-preapproval-form-wizard .submit-wrapper button {
   width: auto !important;
   min-width: auto !important;
   max-width: none !important;
@@ -1689,20 +1696,20 @@ main > .section:has(.loan-preapproval-form-block) > div {
 
 /* Keep Submit same size as Back/Next when in the button row (override form.css width: 100% and col-12) */
 .loan-preapproval-form-block .loan-preapproval-form-wizard .wizard-button-wrapper > .submit-wrapper,
-.form.block.loan-preapproval-form-block .loan-preapproval-form-wizard .wizard-button-wrapper > .submit-wrapper.field-wrapper {
+.loan-preapproval-form-block .loan-preapproval-form-wizard .wizard-button-wrapper > .submit-wrapper.field-wrapper {
   grid-column: unset;
 }
 
-.form.block.loan-preapproval-form-block .loan-preapproval-form-wizard .wizard-button-wrapper > .submit-wrapper button {
+.loan-preapproval-form-block .loan-preapproval-form-wizard .wizard-button-wrapper > .submit-wrapper button {
   width: auto !important;
   min-width: auto !important;
 }
 
-.form.block.loan-preapproval-form-block .loan-preapproval-form-wizard .submit-wrapper button:hover {
+.loan-preapproval-form-block .loan-preapproval-form-wizard .submit-wrapper button:hover {
   background: var(--loan-preapproval-teal-hover) !important;
 }
 
-.form.block.loan-preapproval-form-block .loan-preapproval-form-success-msg {
+.loan-preapproval-form-block .loan-preapproval-form-success-msg {
   margin: 0 0 0.5rem 0;
   padding: 0.75rem 1rem;
   background: #e8f5e9;
@@ -1713,7 +1720,7 @@ main > .section:has(.loan-preapproval-form-block) > div {
 }
 
 @media (max-width: 600px) {
-  .form.block.loan-preapproval-form-block {
+  .loan-preapproval-form-block {
     padding: 0 1rem 1.25rem;
   }
 }
@@ -1732,7 +1739,7 @@ main > .section:has(.application-form-block) > div {
   background: #fff;
 }
 
-.form.block.application-form-block {
+.application-form-block {
   width: 100%;
   max-width: 720px;
   margin: 0 auto;
@@ -1742,7 +1749,7 @@ main > .section:has(.application-form-block) > div {
   background: #fff;
 }
 
-.form.block.application-form-block .application-form-heading {
+.application-form-block .application-form-heading {
   margin-bottom: 0.5rem;
   font-size: 1.5rem;
   font-weight: 700;
@@ -1751,14 +1758,14 @@ main > .section:has(.application-form-block) > div {
   width: 100%;
 }
 
-.form.block.application-form-block .application-form-subtitle {
+.application-form-block .application-form-subtitle {
   margin: 0 0 0.75rem 0;
   font-size: 0.9375rem;
   color: #555;
   line-height: 1.5;
 }
 
-.form.block.application-form-block .application-form-wrapper {
+.application-form-block .application-form-wrapper {
   width: 100%;
   min-width: 0;
 }
@@ -1770,18 +1777,18 @@ main > .section:has(.application-form-block) > div {
   flex-direction: column;
 }
 
-.form.block.application-form-block .application-form-wizard.wizard {
+.application-form-block .application-form-wizard.wizard {
   display: contents;
 }
 
-.form.block.application-form-block .application-form-subtitle {
+.application-form-block .application-form-subtitle {
   margin-bottom: 1rem;
 }
 
 /* Progress dots: below subtitle; inactive = light grey border + white fill,
 active = teal filled */
 .application-form-block .application-form-wizard .wizard-menu-items,
-.form.block.application-form-block .wizard-menu-items {
+.application-form-block .wizard-menu-items {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1790,8 +1797,8 @@ active = teal filled */
   margin-bottom: 0.25rem;
 }
 
-.form.block.application-form-block .application-form-wizard .wizard-menu-item,
-.form.block.application-form-block .wizard-menu-item {
+.application-form-block .application-form-wizard .wizard-menu-item,
+.application-form-block .wizard-menu-item {
   width: 12px;
   height: 12px;
   border-radius: 50%;
@@ -1804,18 +1811,18 @@ active = teal filled */
   box-sizing: border-box;
 }
 
-.form.block.application-form-block .application-form-wizard .wizard-menu-item::before,
-.form.block.application-form-block .wizard-menu-item::before {
+.application-form-block .application-form-wizard .wizard-menu-item::before,
+.application-form-block .wizard-menu-item::before {
   display: none !important;
 }
 
-.form.block.application-form-block .application-form-wizard .wizard-menu-active-item,
-.form.block.application-form-block .wizard-menu-active-item {
+.application-form-block .application-form-wizard .wizard-menu-active-item,
+.application-form-block .wizard-menu-active-item {
   background: var(--application-form-teal);
   border-color: var(--application-form-teal);
 }
 
-.form.block.application-form-block .application-form-step-label {
+.application-form-block .application-form-step-label {
   font-size: 0.875rem;
   color: var(--application-form-label);
   margin: 0 1rem;
@@ -1837,18 +1844,18 @@ Next (right); wrappers auto width */
   border-top: 1px solid var(--application-form-grey);
 }
 
-.form.block.application-form-block .application-form-wizard .wizard-button-wrapper > .field-wrapper {
+.application-form-block .application-form-wizard .wizard-button-wrapper > .field-wrapper {
   width: auto;
   flex: 0 0 auto;
 }
 
-.form.block.application-form-block .application-form-wizard .wizard-button-prev,
-.form.block.application-form-block .application-form-wizard [id*="wizard-button-prev"] {
+.application-form-block .application-form-wizard .wizard-button-prev,
+.application-form-block .application-form-wizard [id*="wizard-button-prev"] {
   order: 1;
 }
 
-.form.block.application-form-block .application-form-wizard .wizard-button-prev button,
-.form.block.application-form-block .application-form-wizard [id*="wizard-button-prev"] button {
+.application-form-block .application-form-wizard .wizard-button-prev button,
+.application-form-block .application-form-wizard [id*="wizard-button-prev"] button {
   padding: 0.75rem 1.5rem;
   background: var(--application-form-grey) !important;
   color: var(--application-form-label) !important;
@@ -1860,8 +1867,8 @@ Next (right); wrappers auto width */
   width: auto !important;
 }
 
-.form.block.application-form-block .application-form-wizard .wizard-button-next,
-.form.block.application-form-block .application-form-wizard [id*="wizard-button-next"] {
+.application-form-block .application-form-wizard .wizard-button-next,
+.application-form-block .application-form-wizard [id*="wizard-button-next"] {
   order: 3;
 }
 
@@ -1875,22 +1882,22 @@ Next (right); wrappers auto width */
   display: none;
 }
 
-.form.block.application-form-block .application-form-wizard .wizard-button-wrapper > .submit-wrapper,
-.form.block.application-form-block .application-form-wizard .wizard-button-wrapper > .submit-wrapper.field-wrapper {
+.application-form-block .application-form-wizard .wizard-button-wrapper > .submit-wrapper,
+.application-form-block .application-form-wizard .wizard-button-wrapper > .submit-wrapper.field-wrapper {
   grid-column: unset;
 }
 
-.form.block.application-form-block .application-form-wizard .wizard-button-wrapper > .submit-wrapper button {
+.application-form-block .application-form-wizard .wizard-button-wrapper > .submit-wrapper button {
   width: auto !important;
   min-width: auto !important;
 }
 
-.form.block.application-form-block .application-form-wizard .current-wizard-step.panel-wrapper:last-of-type ~ .wizard-button-wrapper > .submit-wrapper {
+.application-form-block .application-form-wizard .current-wizard-step.panel-wrapper:last-of-type ~ .wizard-button-wrapper > .submit-wrapper {
   display: flex;
 }
 
-.form.block.application-form-block .application-form-wizard .wizard-button-next button,
-.form.block.application-form-block .application-form-wizard [id*="wizard-button-next"] button {
+.application-form-block .application-form-wizard .wizard-button-next button,
+.application-form-block .application-form-wizard [id*="wizard-button-next"] button {
   padding: 0.75rem 1.5rem !important;
   background: var(--application-form-teal) !important;
   color: #fff !important;
@@ -1902,16 +1909,16 @@ Next (right); wrappers auto width */
   width: auto !important;
 }
 
-.form.block.application-form-block .application-form-wizard .wizard-button-next button:hover,
-.form.block.application-form-block .application-form-wizard [id*="wizard-button-next"] button:hover {
+.application-form-block .application-form-wizard .wizard-button-next button:hover,
+.application-form-block .application-form-wizard [id*="wizard-button-next"] button:hover {
   background: var(--application-form-teal-hover) !important;
 }
 
 /* Inputs: rounded,
 light grey border */
 .application-form-block .application-form-wizard input[type="text"],
-.form.block.application-form-block .application-form-wizard input[type="email"],
-.form.block.application-form-block .application-form-wizard select {
+.application-form-block .application-form-wizard input[type="email"],
+.application-form-block .application-form-wizard select {
   width: 100%;
   max-width: 100%;
   padding: 0.625rem 0.875rem;
@@ -1923,14 +1930,14 @@ light grey border */
   box-sizing: border-box;
 }
 
-.form.block.application-form-block .application-form-wizard .field-label {
+.application-form-block .application-form-wizard .field-label {
   font-weight: 600;
   color: var(--application-form-label);
   font-size: 0.9375rem;
   margin-bottom: 0.25rem;
 }
 
-.form.block.application-form-block .application-form-wizard .panel-wrapper {
+.application-form-block .application-form-wizard .panel-wrapper {
   gap: 0.875rem;
 }
 
@@ -1941,7 +1948,7 @@ light grey border */
   justify-content: flex-end;
 }
 
-.form.block.application-form-block .application-form-wizard .submit-wrapper button {
+.application-form-block .application-form-wizard .submit-wrapper button {
   width: auto !important;
   min-width: auto !important;
   padding: 0.75rem 1.5rem !important;
@@ -1954,8 +1961,8 @@ light grey border */
   cursor: pointer;
 }
 
-.form.block.application-form-block .application-form-wizard .submit-wrapper button:hover,
-.form.block.application-form-block .application-form-submit-btn:hover {
+.application-form-block .application-form-wizard .submit-wrapper button:hover,
+.application-form-block .application-form-submit-btn:hover {
   background: var(--application-form-teal-hover) !important;
 }
 
@@ -2112,7 +2119,7 @@ light grey border */
 }
 
 @media (max-width: 600px) {
-  .form.block.application-form-block {
+  .application-form-block {
     padding: 0 1rem 2rem;
   }
   .application-form-section {
@@ -2137,7 +2144,7 @@ main > .section:has(.insurance-block) > div {
   background: #fff;
 }
 
-.form.block.insurance-block {
+.insurance-block {
   width: 100%;
   max-width: 720px;
   margin: 0 auto;
@@ -2152,22 +2159,22 @@ main > .section:has(.insurance-block) > div {
   display: none !important;
 }
 
-.form.block.insurance-block .insurance-config-row {
+.insurance-block .insurance-config-row {
   display: none !important;
 }
 
-.form.block.insurance-block > div:not(.insurance-form-wrapper) {
+.insurance-block > div:not(.insurance-form-wrapper) {
   display: none !important;
 }
 
-.form.block.insurance-block .insurance-heading {
+.insurance-block .insurance-heading {
   margin-bottom: 1rem;
   font-size: 1.5rem;
   font-weight: 700;
   color: #111;
 }
 
-.form.block.insurance-block .insurance-form-wrapper {
+.insurance-block .insurance-form-wrapper {
   width: 100%;
   min-width: 0;
 }
@@ -2180,9 +2187,9 @@ main > .section:has(.insurance-block) > div {
   margin-bottom: 0.25rem;
 }
 
-.form.block.insurance-block .insurance-form input[type="text"],
-.form.block.insurance-block .insurance-form input[type="email"],
-.form.block.insurance-block .insurance-form select {
+.insurance-block .insurance-form input[type="text"],
+.insurance-block .insurance-form input[type="email"],
+.insurance-block .insurance-form select {
   width: 100%;
   max-width: 100%;
   padding: 0.625rem 0.875rem;
@@ -2197,15 +2204,15 @@ main > .section:has(.insurance-block) > div {
 /* Submit button – teal,
 right-aligned */
 .insurance-block .insurance-form .insurance-submit-btn,
-.form.block.insurance-block .insurance-form .submit-wrapper {
+.insurance-block .insurance-form .submit-wrapper {
   grid-column: span 12;
   display: flex;
   justify-content: flex-end;
   margin-top: 0.5rem;
 }
 
-.form.block.insurance-block .insurance-form .insurance-submit-btn button,
-.form.block.insurance-block .insurance-form .submit-wrapper button {
+.insurance-block .insurance-form .insurance-submit-btn button,
+.insurance-block .insurance-form .submit-wrapper button {
   padding: 0.75rem 1.5rem !important;
   background: var(--insurance-teal) !important;
   color: #fff !important;
@@ -2216,12 +2223,12 @@ right-aligned */
   cursor: pointer;
 }
 
-.form.block.insurance-block .insurance-form .insurance-submit-btn button:hover,
-.form.block.insurance-block .insurance-form .submit-wrapper button:hover {
+.insurance-block .insurance-form .insurance-submit-btn button:hover,
+.insurance-block .insurance-form .submit-wrapper button:hover {
   background: var(--insurance-teal-hover) !important;
 }
 
-.form.block.insurance-block .insurance-success-msg {
+.insurance-block .insurance-success-msg {
   margin: 0 0 1rem 0;
   padding: 0.75rem;
   background: #ecfdf5;
@@ -2244,7 +2251,7 @@ main > .section:has(.add-external-block) > div {
   background: #fff;
 }
 
-.form.block.add-external-block {
+.add-external-block {
   width: 100%;
   max-width: 720px;
   margin: 0 auto;
@@ -2258,22 +2265,22 @@ main > .section:has(.add-external-block) > div {
   display: none !important;
 }
 
-.form.block.add-external-block .add-external-config-row {
+.add-external-block .add-external-config-row {
   display: none !important;
 }
 
-.form.block.add-external-block > div:not(.add-external-form-wrapper) {
+.add-external-block > div:not(.add-external-form-wrapper) {
   display: none !important;
 }
 
-.form.block.add-external-block .add-external-heading {
+.add-external-block .add-external-heading {
   margin-bottom: 1rem;
   font-size: 1.5rem;
   font-weight: 700;
   color: #111;
 }
 
-.form.block.add-external-block .add-external-form-wrapper {
+.add-external-block .add-external-form-wrapper {
   width: 100%;
   min-width: 0;
 }
@@ -2288,16 +2295,16 @@ like a sub-heading */
   padding: 0;
 }
 
-.form.block.add-external-block .add-external-form .field-label {
+.add-external-block .add-external-form .field-label {
   font-weight: 600;
   color: var(--add-external-label);
   font-size: 0.9375rem;
   margin-bottom: 0.25rem;
 }
 
-.form.block.add-external-block .add-external-form input[type="text"],
-.form.block.add-external-block .add-external-form input[type="email"],
-.form.block.add-external-block .add-external-form select {
+.add-external-block .add-external-form input[type="text"],
+.add-external-block .add-external-form input[type="email"],
+.add-external-block .add-external-form select {
   width: 100%;
   max-width: 100%;
   padding: 0.625rem 0.875rem;
@@ -2309,16 +2316,16 @@ like a sub-heading */
   box-sizing: border-box;
 }
 
-.form.block.add-external-block .add-external-form .add-external-submit-btn,
-.form.block.add-external-block .add-external-form .submit-wrapper {
+.add-external-block .add-external-form .add-external-submit-btn,
+.add-external-block .add-external-form .submit-wrapper {
   grid-column: span 12;
   display: flex;
   justify-content: center;
   margin-top: 1.25rem;
 }
 
-.form.block.add-external-block .add-external-form .add-external-submit-btn button,
-.form.block.add-external-block .add-external-form .submit-wrapper button {
+.add-external-block .add-external-form .add-external-submit-btn button,
+.add-external-block .add-external-form .submit-wrapper button {
   padding: 0.75rem 1.5rem !important;
   background: var(--add-external-teal) !important;
   color: #fff !important;
@@ -2329,12 +2336,12 @@ like a sub-heading */
   cursor: pointer;
 }
 
-.form.block.add-external-block .add-external-form .add-external-submit-btn button:hover,
-.form.block.add-external-block .add-external-form .submit-wrapper button:hover {
+.add-external-block .add-external-form .add-external-submit-btn button:hover,
+.add-external-block .add-external-form .submit-wrapper button:hover {
   background: var(--add-external-teal-hover) !important;
 }
 
-.form.block.add-external-block .add-external-success-msg {
+.add-external-block .add-external-success-msg {
   margin: 0 0 1rem 0;
   padding: 0.75rem;
   background: #ecfdf5;
@@ -2348,7 +2355,7 @@ like a sub-heading */
    Set Up Auto Save Form – adaptive, teal pill button
    ============================================ */
 
-main .form.block.set-up-auto-save {
+main .set-up-auto-save {
   width: 100%;
   max-width: 480px;
   margin: 60px auto;
@@ -2358,7 +2365,7 @@ main .form.block.set-up-auto-save {
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
 }
 
-main .form.block.set-up-auto-save .set-up-auto-save-form {
+main .set-up-auto-save .set-up-auto-save-form {
   --form-columns: 12;
   --form-button-background-color: var(--main-accent-color, #0d9488);
   --form-button-background-hover-color: var(--main-accent-hover, var(--link-hover-color, #0f766e));
@@ -2370,28 +2377,28 @@ main .form.block.set-up-auto-save .set-up-auto-save-form {
   --form-field-horz-gap: 24px;
 }
 
-main .form.block.set-up-auto-save form {
+main .set-up-auto-save form {
   display: block;
 }
 
-main .form.block.set-up-auto-save .panel-wrapper {
+main .set-up-auto-save .panel-wrapper {
   display: block !important;
   padding: 0 !important;
   border: none !important;
   margin: 0 !important;
 }
 
-main .form.block.set-up-auto-save .heading-wrapper label {
+main .set-up-auto-save .heading-wrapper label {
   display: none !important;
 }
 
-main .form.block.set-up-auto-save .heading-wrapper {
+main .set-up-auto-save .heading-wrapper {
   margin: 0 0 24px !important;
   padding: 0 !important;
   text-align: center;
 }
 
-main .form.block.set-up-auto-save .set-up-auto-save-form .heading-wrapper h2 {
+main .set-up-auto-save .set-up-auto-save-form .heading-wrapper h2 {
   font-size: 2rem;
   font-weight: 700;
   margin: 0;
@@ -2401,11 +2408,11 @@ main .form.block.set-up-auto-save .set-up-auto-save-form .heading-wrapper h2 {
   text-align: center;
 }
 
-main .form.block.set-up-auto-save .field-wrapper {
+main .set-up-auto-save .field-wrapper {
   margin: 0 0 16px;
 }
 
-main .form.block.set-up-auto-save label {
+main .set-up-auto-save label {
   color: #334155;
   font-weight: 500;
   font-size: 15px;
@@ -2413,8 +2420,8 @@ main .form.block.set-up-auto-save label {
   display: inline-block;
 }
 
-main .form.block.set-up-auto-save input[type="text"],
-main .form.block.set-up-auto-save select {
+main .set-up-auto-save input[type="text"],
+main .set-up-auto-save select {
   width: 100%;
   padding: 14px 16px;
   border: 1px solid #e2e8f0;
@@ -2427,8 +2434,8 @@ main .form.block.set-up-auto-save select {
   margin-bottom: 0;
 }
 
-main .form.block.set-up-auto-save input[type="text"]:focus,
-main .form.block.set-up-auto-save select:focus {
+main .set-up-auto-save input[type="text"]:focus,
+main .set-up-auto-save select:focus {
   outline: none;
   border-color: var(--main-accent-color, #0d9488);
   box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
@@ -2439,25 +2446,25 @@ main .set-up-auto-save .fieldset-wrapper {
   margin-top: 6px;
 }
 
-main .form.block.set-up-auto-save .fieldset-wrapper .field-wrapper {
+main .set-up-auto-save .fieldset-wrapper .field-wrapper {
   margin: 0 0 8px;
 }
 
-main .form.block.set-up-auto-save .fieldset-wrapper input[type="checkbox"] {
+main .set-up-auto-save .fieldset-wrapper input[type="checkbox"] {
   margin-right: 10px;
   accent-color: var(--main-accent-color, #0d9488);
 }
 
-main .form.block.set-up-auto-save .fieldset-wrapper label {
+main .set-up-auto-save .fieldset-wrapper label {
   font-weight: 400;
   cursor: pointer;
 }
 
-main .form.block.set-up-auto-save .submit-wrapper {
+main .set-up-auto-save .submit-wrapper {
   margin-top: 24px;
 }
 
-main .form.block.set-up-auto-save .submit-wrapper button {
+main .set-up-auto-save .submit-wrapper button {
   width: 100%;
   background: var(--main-accent-color, #0d9488);
   color: var(--text-light, #fff);
@@ -2470,38 +2477,38 @@ main .form.block.set-up-auto-save .submit-wrapper button {
   transition: all 0.2s ease;
 }
 
-main .form.block.set-up-auto-save .submit-wrapper button:hover {
+main .set-up-auto-save .submit-wrapper button:hover {
   background: var(--main-accent-hover, var(--link-hover-color, #0f766e));
   transform: translateY(-1px);
 }
 
-main .form.block.set-up-auto-save .submit-wrapper button:active {
+main .set-up-auto-save .submit-wrapper button:active {
   transform: translateY(0);
 }
 
 @media (width <= 768px) {
-  main .form.block.set-up-auto-save {
+  main .set-up-auto-save {
     margin: 40px 20px;
     padding: 40px 24px;
     border-radius: 8px;
   }
 
-  main .form.block.set-up-auto-save .set-up-auto-save-form .heading-wrapper h2 {
+  main .set-up-auto-save .set-up-auto-save-form .heading-wrapper h2 {
     font-size: 1.75rem;
   }
 
-  main .form.block.set-up-auto-save .field-wrapper {
+  main .set-up-auto-save .field-wrapper {
     margin: 0 0 16px;
   }
 }
 
 @media (width <= 480px) {
-  main .form.block.set-up-auto-save {
+  main .set-up-auto-save {
     margin: 30px 16px;
     padding: 30px 20px;
   }
 
-  main .form.block.set-up-auto-save .set-up-auto-save-form .heading-wrapper h2 {
+  main .set-up-auto-save .set-up-auto-save-form .heading-wrapper h2 {
     font-size: 1.5rem;
   }
 }
@@ -2511,7 +2518,7 @@ main .form.block.set-up-auto-save .submit-wrapper button:active {
    Transfer Funds Form – adaptive, teal pill button
    ============================================ */
 
-main .form.block.transfer-funds {
+main .transfer-funds {
   width: 100%;
   max-width: 480px;
   margin: 60px auto;
@@ -2521,7 +2528,7 @@ main .form.block.transfer-funds {
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
 }
 
-main .form.block.transfer-funds .transfer-funds-form {
+main .transfer-funds .transfer-funds-form {
   --form-columns: 12;
   --form-button-background-color: var(--main-accent-color, #0d9488);
   --form-button-background-hover-color: var(--main-accent-hover, var(--link-hover-color, #0f766e));
@@ -2533,28 +2540,28 @@ main .form.block.transfer-funds .transfer-funds-form {
   --form-field-horz-gap: 24px;
 }
 
-main .form.block.transfer-funds form {
+main .transfer-funds form {
   display: block;
 }
 
-main .form.block.transfer-funds .panel-wrapper {
+main .transfer-funds .panel-wrapper {
   display: block !important;
   padding: 0 !important;
   border: none !important;
   margin: 0 !important;
 }
 
-main .form.block.transfer-funds .heading-wrapper label {
+main .transfer-funds .heading-wrapper label {
   display: none !important;
 }
 
-main .form.block.transfer-funds .heading-wrapper {
+main .transfer-funds .heading-wrapper {
   margin: 0 0 24px !important;
   padding: 0 !important;
   text-align: center;
 }
 
-main .form.block.transfer-funds .transfer-funds-form .heading-wrapper h2 {
+main .transfer-funds .transfer-funds-form .heading-wrapper h2 {
   font-size: 2rem;
   font-weight: 700;
   margin: 0;
@@ -2564,11 +2571,11 @@ main .form.block.transfer-funds .transfer-funds-form .heading-wrapper h2 {
   text-align: center;
 }
 
-main .form.block.transfer-funds .field-wrapper {
+main .transfer-funds .field-wrapper {
   margin: 0 0 16px;
 }
 
-main .form.block.transfer-funds label {
+main .transfer-funds label {
   color: #334155;
   font-weight: 500;
   font-size: 15px;
@@ -2576,8 +2583,8 @@ main .form.block.transfer-funds label {
   display: inline-block;
 }
 
-main .form.block.transfer-funds input[type="text"],
-main .form.block.transfer-funds select {
+main .transfer-funds input[type="text"],
+main .transfer-funds select {
   width: 100%;
   padding: 14px 16px;
   border: 1px solid #e2e8f0;
@@ -2590,18 +2597,18 @@ main .form.block.transfer-funds select {
   margin-bottom: 0;
 }
 
-main .form.block.transfer-funds input[type="text"]:focus,
-main .form.block.transfer-funds select:focus {
+main .transfer-funds input[type="text"]:focus,
+main .transfer-funds select:focus {
   outline: none;
   border-color: var(--main-accent-color, #0d9488);
   box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
 }
 
-main .form.block.transfer-funds .submit-wrapper {
+main .transfer-funds .submit-wrapper {
   margin-top: 24px;
 }
 
-main .form.block.transfer-funds .submit-wrapper button {
+main .transfer-funds .submit-wrapper button {
   width: 100%;
   background: var(--main-accent-color, #0d9488);
   color: var(--text-light, #fff);
@@ -2614,38 +2621,38 @@ main .form.block.transfer-funds .submit-wrapper button {
   transition: all 0.2s ease;
 }
 
-main .form.block.transfer-funds .submit-wrapper button:hover {
+main .transfer-funds .submit-wrapper button:hover {
   background: var(--main-accent-hover, var(--link-hover-color, #0f766e));
   transform: translateY(-1px);
 }
 
-main .form.block.transfer-funds .submit-wrapper button:active {
+main .transfer-funds .submit-wrapper button:active {
   transform: translateY(0);
 }
 
 @media (width <= 768px) {
-  main .form.block.transfer-funds {
+  main .transfer-funds {
     margin: 40px 20px;
     padding: 40px 24px;
     border-radius: 8px;
   }
 
-  main .form.block.transfer-funds .transfer-funds-form .heading-wrapper h2 {
+  main .transfer-funds .transfer-funds-form .heading-wrapper h2 {
     font-size: 1.75rem;
   }
 
-  main .form.block.transfer-funds .field-wrapper {
+  main .transfer-funds .field-wrapper {
     margin: 0 0 16px;
   }
 }
 
 @media (width <= 480px) {
-  main .form.block.transfer-funds {
+  main .transfer-funds {
     margin: 30px 16px;
     padding: 30px 20px;
   }
 
-  main .form.block.transfer-funds .transfer-funds-form .heading-wrapper h2 {
+  main .transfer-funds .transfer-funds-form .heading-wrapper h2 {
     font-size: 1.5rem;
   }
 }
@@ -2881,11 +2888,4 @@ main .form.block[data-secur-form] form .radio-wrapper {
 main .form.block[data-secur-form] form .checkbox-wrapper label,
 main .form.block[data-secur-form] form .radio-wrapper label {
   flex: 1 1 auto;
-}
-
-/* the stock form block puts 0.5rem above and 1rem below every input; the deployed site has 0.35rem and 0.5rem (the per-form sheets above override this for selects and the password).
-   Specificity (0,2,1): above the stock rule (0,1,2), below the per-form rules (0,3,1). */
-.form[data-secur-form] form :where(input:not([type='checkbox'], [type='radio']), select, textarea) {
-  margin-top: 0.35rem;
-  margin-bottom: 0.5rem;
 }
