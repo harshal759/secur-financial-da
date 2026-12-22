@@ -101,7 +101,7 @@ export default function applySecurFormStyles(block, form, formName) {
   // The main title is authored on the page (the h2 above the form). The one the AEM form carries is hidden, not removed,
   // so the form model keeps its field.
   if (block.closest('.section')?.querySelector(':scope > .default-content-wrapper > h2')) {
-    const heading = form.querySelector(':scope > .plain-text-wrapper > h2')?.closest('.plain-text-wrapper');
+    const heading = [...form.children].find((child) => child.matches('.plain-text-wrapper') && child.querySelector('h2'));
     if (heading) {
       heading.style.display = 'none';
       heading.setAttribute('aria-hidden', 'true');
