@@ -2768,7 +2768,7 @@ main .section:has(.form.block:is([data-secur-form='sign-in'], [data-secur-form='
   grid-template-columns: 2fr 3fr;
   grid-template-rows: auto 1fr;
   align-content: start;
-  gap: 0;
+  gap: 0 !important; /* the section width script sets gap: 24px inline */
 }
 
 main .section:has(.form.block:is([data-secur-form='sign-in'], [data-secur-form='create-account'])) > .default-content-wrapper:has(picture) {
