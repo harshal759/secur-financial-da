@@ -1,4 +1,5 @@
 import { createButton } from '../../util.js';
+import { subscribe } from '../../rules/index.js';
 
 export class WizardLayout {
   inputFields = 'input,textarea,select';
@@ -50,6 +51,11 @@ export class WizardLayout {
     }, true);
 
     if (!isValid) {
+      // Trigger model-level validation so invalid events fire and error messages render.
+      // _fieldModel is set by the subscribe callback in wizardLayout; undefined for doc-based
+      // forms where the rule engine is not loaded (safe no-op via optional chaining).
+      // eslint-disable-next-line no-underscore-dangle
+      container._fieldModel?.validate?.();
       container.querySelector(':invalid')?.focus();
     }
     return isValid;
@@ -71,7 +77,9 @@ export class WizardLayout {
       // add/remove active class from menu item
       const navigateToMenuItem = panel.querySelector(`li[data-index="${navigateTo.dataset.index}"]`);
       currentMenuItem.classList.remove('wizard-menu-active-item');
+      currentMenuItem.removeAttribute('aria-current');
       navigateToMenuItem.classList.add('wizard-menu-active-item');
+      navigateToMenuItem.setAttribute('aria-current', 'true');
       const event = new CustomEvent('wizard:navigate', {
         detail: {
           prevStep: { id: current.id, index: +current.dataset.index },
@@ -148,6 +156,7 @@ export class WizardLayout {
       // create wizard menu
       const wizardMenu = WizardLayout.createMenu(Array.from(children));
       wizardMenu.querySelector('li').classList.add('wizard-menu-active-item');
+      wizardMenu.querySelector('li').setAttribute('aria-current', 'true');
       // Insert the menu before the first child of the wizard
       panel.insertBefore(wizardMenu, children[0]);
       WizardLayout.attachMutationObserver(panel);
@@ -177,8 +186,18 @@ export class WizardLayout {
 
 const layout = new WizardLayout();
 
-export default function wizardLayout(panel) {
+// eslint-disable-next-line no-unused-vars
+export default function wizardLayout(panel, fd, container, formId) {
   layout.applyLayout(panel);
+  // Cache each step panel's model on the DOM element so validateContainer can call
+  // model.validate(), which dispatches invalid events and triggers error message rendering.
+  // subscribe() is a no-op for doc-based forms (formModels[formId] never populated).
+  layout.getSteps(panel).forEach((step) => {
+    subscribe(step, formId, (_, stepModel) => {
+      // eslint-disable-next-line no-underscore-dangle
+      step._fieldModel = stepModel;
+    });
+  });
   return panel;
 }
 

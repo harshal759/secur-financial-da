@@ -2416,3 +2416,68 @@ main .section.form-container .form-wrapper .form.block button[type='submit'] {
 main .section.form-container .form-wrapper .form.block button[type='submit']:hover {
   background: #0052cc !important;
 }
+
+/* ---------- Form block: Secur look on top of the stock AEM boilerplate forms block ---------- */
+/* The block files are the unmodified boilerplate; everything Secur specific lives here. */
+body.securbank-theme {
+  --button-primary-color: var(--main-accent-color);
+  --button-primary-hover-color: var(--main-accent-hover, var(--link-hover-color));
+  --form-button-background-color: var(--main-accent-color);
+  --form-button-background-hover-color: var(--main-accent-hover, var(--link-hover-color));
+  --form-font-size-xs: 14px;
+  --form-field-vert-gap: 14px;
+  --form-paragraph-margin: 0 0 0.6rem;
+  --form-paragraph-font-size: var(--form-font-size-xs);
+  --form-label-font-size: var(--form-font-size-xs);
+  --form-field-gap: 0;
+}
+
+body.securbank-theme main .form input,
+body.securbank-theme main .form textarea,
+body.securbank-theme main .form select {
+  margin-top: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+
+body.securbank-theme main .form button[type='submit'],
+body.securbank-theme main .form .button {
+  background: var(--main-accent-color) !important;
+  background-color: var(--main-accent-color) !important;
+  border-color: var(--main-accent-color) !important;
+  color: var(--text-light, #fff) !important;
+}
+
+body.securbank-theme main .form button[type='submit']:hover,
+body.securbank-theme main .form .button:hover {
+  background: var(--main-accent-hover, var(--link-hover-color)) !important;
+  background-color: var(--main-accent-hover, var(--link-hover-color)) !important;
+  border-color: var(--main-accent-hover, var(--link-hover-color)) !important;
+}
+
+body.securbank-theme main .form .heading-wrapper {
+  text-align: center;
+}
+
+body.securbank-theme main .form .heading-wrapper > label {
+  display: none !important;
+}
+
+body.securbank-theme main .form .heading-wrapper > :is(h1, h2, h3, h4, h5, h6) {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+body.securbank-theme main .form form .wizard {
+  padding: 12px var(--form-wizard-padding);
+}
+
+body.securbank-theme main .form form .wizard > legend {
+  width: 100%;
+}
+
+body.securbank-theme main .form form .wizard .wizard-button-wrapper {
+  justify-content: center;
+  align-items: center;
+  margin: 0.75rem 0 0;
+}
