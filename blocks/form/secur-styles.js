@@ -48,6 +48,34 @@ const SECUR_FORMS = {
 });
 
 /**
+ * Wizard forms show "n/3 step" between Back and Next, with Submit in the same row on the last step.
+ * The AEM form keeps its Submit inside the last step panel, so it is moved into the button row, and the step
+ * label follows the step that is shown.
+ * @param {HTMLElement} form the rendered form
+ * @param {string} base the base class name of the form, e.g. application-form
+ */
+function addWizardRow(form, base) {
+  const wizard = form.querySelector('.wizard, fieldset.field-wizard');
+  const row = wizard?.querySelector(':scope > .wizard-button-wrapper');
+  if (!row || row.querySelector(`.${base}-step-label`)) return;
+  const steps = [...wizard.children].filter((child) => child.tagName === 'FIELDSET');
+  const label = document.createElement('span');
+  label.className = `${base}-step-label`;
+  label.setAttribute('aria-live', 'polite');
+  const update = () => {
+    const index = steps.findIndex((step) => step.classList.contains('current-wizard-step'));
+    label.textContent = `${Math.max(index, 0) + 1}/${steps.length} step`;
+  };
+  update();
+  new MutationObserver(update).observe(wizard, { attributes: true, attributeFilter: ['class'], subtree: true });
+  const next = row.querySelector('.field-next, [class*="wizard-button-next"]');
+  if (next) row.insertBefore(label, next);
+  else row.append(label);
+  const submit = form.querySelector('.submit-wrapper');
+  if (submit && !row.contains(submit)) row.append(submit);
+}
+
+/**
  * Adds the class names of the deployed Secur site to a form block and loads the Secur form styles.
  * Forms that are not in the list (such as the home page Get offer form) are left as they are.
  * @param {HTMLElement} block the form block
@@ -69,6 +97,7 @@ export default function applySecurFormStyles(block, form, formName) {
   const row = [...block.children].find((child) => child.contains(form));
   row?.classList.add(`${base}-wrapper`, `${base}-form-wrapper`);
   block.closest('.section')?.classList.add(`${base}-container`);
+  if (config.form.some((name) => name.endsWith('-wizard'))) addWizardRow(form, base);
   const root = (window.hlx?.codeBasePath || '').replace(/\/$/, '');
   loadCSS(`${root}/styles/secur-forms.css`);
 }
