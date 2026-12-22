@@ -380,6 +380,18 @@ export default async function decorate(block) {
     brandLink.closest('.button-container').className = '';
   }
 
+  // the logo links to the home page; when the nav document has the picture without a link, it gets one
+  if (navBrand && !navBrand.querySelector('a[href]')) {
+    const logo = navBrand.querySelector('picture, img');
+    if (logo) {
+      const home = document.createElement('a');
+      home.href = '/';
+      home.setAttribute('aria-label', 'Home');
+      logo.replaceWith(home);
+      home.append(logo);
+    }
+  }
+
   const navSections = nav.querySelector('.nav-sections');
   hideAuthNavItems(navSections);
   if (navSections) {
