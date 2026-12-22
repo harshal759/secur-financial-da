@@ -2512,8 +2512,8 @@ main .section.home-getoffer-container .form-wrapper .form.block:not([data-secur-
 main .section.home-getoffer-container .form-wrapper .form.block:not([data-secur-form]) form input {
   width: 100%;
   margin: 0;
-  padding: 0.4rem 1.25rem;
-  font-size: 1.05rem;
+  padding: 0.4rem 1.25rem !important;
+  font-size: 1.05rem !important;
   color: #374151;
   border: 1px solid #e5e7eb;
   border-radius: 8px;
