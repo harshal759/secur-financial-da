@@ -2813,3 +2813,8 @@ main .section:has(.form.block:is([data-secur-form='sign-in'])) .form.block:is([d
 main .section:has(.form.block:is([data-secur-form='create-account'])) > .default-content-wrapper > h2 {
   padding: 40px 40px 0;
 }
+
+/* create-account has no top spacing: start below the 94px fixed header */
+main .section.section-horizontal-widths:has(.form.block:is([data-secur-form='create-account'])) > .default-content-wrapper > h2 {
+  margin-top: 94px;
+}
