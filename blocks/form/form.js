@@ -5,6 +5,7 @@ import {
 } from './constant.js';
 import GoogleReCaptcha from './integrations/recaptcha.js';
 import componentDecorator from './mappings.js';
+import applySecurFormStyles from './secur-styles.js';
 import { handleSubmit } from './submit.js';
 import DocBasedFormToAF from './transform.js';
 import {
@@ -679,6 +680,7 @@ export default async function decorate(block) {
     const formName = formDef.title || pathname?.split('/').filter(Boolean).pop() || '';
     form.dataset.postSubmit = JSON.stringify({ ...postSubmit, 'form-id': formName });
     container.replaceWith(form);
+    applySecurFormStyles(block, form, formName);
   }
   return { form, afbForm };
 }

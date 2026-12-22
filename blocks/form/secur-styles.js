@@ -1,0 +1,68 @@
+import { loadCSS } from '../../scripts/aem.js';
+
+// The Secur forms are styled with the per-form stylesheet of the deployed Secur site (styles/secur-forms.css).
+// That CSS is written for one block per form (.sign-in, .new-account, ...), so the form block gets the same
+// class names, from the form name, and the form element its "-form" / "-wizard" ones.
+// name: form name (the AEM form title) | block: the block class | form: extra classes of the <form> element
+const SECUR_FORMS = {
+  'secur-sign-in': { block: ['sign-in'], form: ['sign-in-form'] },
+  'secur-create-account': { block: ['create-account'], form: ['create-account-form'] },
+  'secur-name-change-request': { block: ['name-change-request'], form: ['name-change-request-form'] },
+  'secur-child-account-application': {
+    block: ['child-account-application'],
+    form: ['child-account-application-form'],
+  },
+  'secur-new-account': {
+    base: 'new-account',
+    block: ['new-account', 'new-account-block'],
+    form: ['new-account-form', 'new-account-wizard'],
+  },
+  'secur-credit-card-application': {
+    base: 'application-form',
+    block: ['application-form', 'application-form-block'],
+    form: ['application-form-form', 'application-form-wizard'],
+  },
+  'secur-set-up-auto-save': { block: ['set-up-auto-save'], form: ['set-up-auto-save-form'] },
+  'secur-transfer-funds': { block: ['transfer-funds'], form: ['transfer-funds-form'] },
+};
+['home', 'car', 'personal', 'student'].forEach((kind) => {
+  SECUR_FORMS[`secur-${kind}-loan-application`] = {
+    base: 'loan-preapproval-form',
+    block: ['loan-preapproval-form', 'loan-preapproval-form-block'],
+    form: ['loan-preapproval-form-form', 'loan-preapproval-form-wizard'],
+  };
+});
+['life', 'vehicle', 'health'].forEach((kind) => {
+  SECUR_FORMS[`secur-${kind}-insurance`] = {
+    base: 'insurance',
+    block: ['insurance', 'insurance-block'],
+    form: ['insurance-form'],
+  };
+});
+['account', 'credit-card'].forEach((kind) => {
+  SECUR_FORMS[`secur-add-external-${kind}`] = {
+    base: 'add-external',
+    block: ['add-external', 'add-external-block'],
+    form: ['add-external-form'],
+  };
+});
+
+/**
+ * Adds the class names of the deployed Secur site to a form block and loads the Secur form styles.
+ * Forms that are not in the list (such as the home page Get offer form) are left as they are.
+ * @param {HTMLElement} block the form block
+ * @param {HTMLFormElement} form the rendered form
+ * @param {string} formName the AEM form title, e.g. secur-sign-in
+ */
+export default function applySecurFormStyles(block, form, formName) {
+  const config = SECUR_FORMS[String(formName || '').toLowerCase()];
+  if (!config || !form) return;
+  const base = config.base || config.block[0];
+  block.classList.add(...config.block);
+  block.dataset.securForm = base;
+  form.classList.add(...config.form);
+  block.parentElement?.classList.add(`${base}-wrapper`);
+  block.closest('.section')?.classList.add(`${base}-container`);
+  const root = (window.hlx?.codeBasePath || '').replace(/\/$/, '');
+  loadCSS(`${root}/styles/secur-forms.css`);
+}
