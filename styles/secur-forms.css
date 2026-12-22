@@ -2706,3 +2706,108 @@ main .form.block:is([data-secur-form='new-account'], [data-secur-form='applicati
   font-size: 14px;
   color: #374151;
 }
+
+/* ===== Secur forms: the main title is authored on the page (h2 above the form) and is the top of the card ===== */
+/* narrow card forms: the form block is the card (the stock form-wrapper card around it is flattened) */
+main div.form-wrapper:has(> .form.block:is([data-secur-form='sign-in'], [data-secur-form='set-up-auto-save'], [data-secur-form='transfer-funds'])) {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+main .section:has(.form.block:is([data-secur-form='sign-in'], [data-secur-form='set-up-auto-save'], [data-secur-form='transfer-funds'])) > .default-content-wrapper > h2,
+main .section:has(.form.block:is([data-secur-form='create-account'], [data-secur-form='name-change-request'], [data-secur-form='child-account-application'], [data-secur-form='insurance'], [data-secur-form='add-external'])) > .default-content-wrapper > h2 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: center;
+}
+
+main .section:has(.form.block:is([data-secur-form='sign-in'], [data-secur-form='set-up-auto-save'], [data-secur-form='transfer-funds'])) > .default-content-wrapper:not(:has(picture)) {
+  box-sizing: border-box;
+  max-width: 480px;
+  margin: 60px auto 0;
+  padding: 60px 40px 0;
+  border-radius: 12px 12px 0 0;
+  background: #fff;
+  box-shadow: 0 4px 24px rgb(0 0 0 / 8%);
+  clip-path: inset(-30px -30px 0 -30px);
+}
+
+main .section:has(.form.block:is([data-secur-form='sign-in'], [data-secur-form='set-up-auto-save'], [data-secur-form='transfer-funds'])) .form.block:is([data-secur-form='sign-in'], [data-secur-form='set-up-auto-save'], [data-secur-form='transfer-funds']) {
+  margin: 0 auto 60px;
+  padding-top: 28px;
+  border-radius: 0 0 12px 12px;
+  clip-path: inset(0 -30px -30px -30px);
+}
+
+/* wide card forms: the stock form-wrapper is the card */
+main .section:has(.form.block:is([data-secur-form='create-account'], [data-secur-form='name-change-request'], [data-secur-form='child-account-application'], [data-secur-form='insurance'], [data-secur-form='add-external'])) > .default-content-wrapper:not(:has(picture)) {
+  box-sizing: border-box;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 40px 0;
+  border-radius: 12px 12px 0 0;
+  background: #fff;
+  box-shadow: 0 4px 24px rgb(0 0 0 / 8%);
+  clip-path: inset(-30px -30px 0 -30px);
+}
+
+main div.form-wrapper:has(> .form.block:is([data-secur-form='create-account'], [data-secur-form='name-change-request'], [data-secur-form='child-account-application'], [data-secur-form='insurance'], [data-secur-form='add-external'])) {
+  padding-top: 24px;
+  border-radius: 0 0 12px 12px;
+  clip-path: inset(0 -30px -30px -30px);
+}
+
+/* sign-in and create-account: picture on the left, title and form stacked on the right */
+main .section:has(.form.block:is([data-secur-form='sign-in'], [data-secur-form='create-account'])):has(> .default-content-wrapper picture) {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-content: start;
+}
+
+main .section:has(.form.block:is([data-secur-form='sign-in'], [data-secur-form='create-account'])) > .default-content-wrapper:has(picture) {
+  display: contents;
+}
+
+main .section:has(.form.block:is([data-secur-form='sign-in'], [data-secur-form='create-account'])) > .default-content-wrapper > p:has(picture) {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+main .section:has(.form.block:is([data-secur-form='sign-in'], [data-secur-form='create-account'])) > .default-content-wrapper > h2 {
+  box-sizing: border-box;
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  padding: 60px 40px 0;
+  border-radius: 12px 12px 0 0;
+  background: #fff;
+  box-shadow: 0 4px 24px rgb(0 0 0 / 8%);
+  clip-path: inset(-30px -30px 0 -30px);
+}
+
+main .section:has(.form.block:is([data-secur-form='sign-in'], [data-secur-form='create-account'])) > .form-wrapper {
+  grid-column: 2;
+  grid-row: 2;
+  flex: none !important;
+  max-width: none !important;
+  width: auto !important;
+}
+
+main .section:has(.form.block:is([data-secur-form='sign-in'])) > .default-content-wrapper > h2 {
+  width: min(480px, 100%);
+  justify-self: center;
+  margin-top: 60px;
+}
+
+main .section:has(.form.block:is([data-secur-form='sign-in'])) .form.block:is([data-secur-form='sign-in']) {
+  margin: 0 auto 60px;
+}
+
+main .section:has(.form.block:is([data-secur-form='create-account'])) > .default-content-wrapper > h2 {
+  padding: 40px 40px 0;
+}
