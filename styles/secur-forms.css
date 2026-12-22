@@ -2845,6 +2845,7 @@ main .section:has(.form.block:is([data-secur-form='sign-in'], [data-secur-form='
 
 /* the stock form-wrapper card: no extra top padding, the block carries the spacing */
 main div.form-wrapper:has(> .form.block:is([data-secur-form='create-account'], [data-secur-form='name-change-request'], [data-secur-form='child-account-application'], [data-secur-form='insurance'], [data-secur-form='add-external'])) {
+  display: flow-root; /* keeps the form's first margin inside the card */
   margin-top: -1px;
   padding-top: 0;
 }
