@@ -2644,10 +2644,16 @@ main .transfer-funds .submit-wrapper button:active {
 
 /* ===== Secur forms: input height as on the deployed site (the stock block fixes it at 42px) ===== */
 main .sign-in input:not([type='checkbox'], [type='radio'], [type='file']),
+main .sign-in select,
 main .create-account input:not([type='checkbox'], [type='radio'], [type='file']),
+main .create-account select,
 main .name-change-request input:not([type='checkbox'], [type='radio'], [type='file']),
+main .name-change-request select,
 main .child-account-application input:not([type='checkbox'], [type='radio'], [type='file']),
+main .child-account-application select,
 main .set-up-auto-save input:not([type='checkbox'], [type='radio'], [type='file']),
-main .transfer-funds input:not([type='checkbox'], [type='radio'], [type='file']) {
+main .set-up-auto-save select,
+main .transfer-funds input:not([type='checkbox'], [type='radio'], [type='file']),
+main .transfer-funds select {
   height: auto;
 }

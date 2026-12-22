@@ -65,6 +65,9 @@ export default function applySecurFormStyles(block, form, formName) {
   // straight into the <form>, so the form takes that class (the wizard forms have their own panels)
   if (!config.form.some((name) => name.endsWith('-wizard'))) form.classList.add('panel-wrapper');
   block.parentElement?.classList.add(`${base}-wrapper`);
+  // the row of the block that holds the form is the form wrapper (some of the stylesheets hide every other row)
+  const row = [...block.children].find((child) => child.contains(form));
+  row?.classList.add(`${base}-wrapper`, `${base}-form-wrapper`);
   block.closest('.section')?.classList.add(`${base}-container`);
   const root = (window.hlx?.codeBasePath || '').replace(/\/$/, '');
   loadCSS(`${root}/styles/secur-forms.css`);
