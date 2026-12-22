@@ -76,6 +76,25 @@ function addWizardRow(form, base) {
 }
 
 /**
+ * Under the Sign in button the deployed site has an "OR" divider and a "Create an account" button. In the AEM
+ * form both are one plain text field, so it gets the class names the stylesheet styles.
+ * @param {HTMLElement} form the rendered form
+ */
+function addSignInLinks(form) {
+  const field = form.querySelector('.field-alt-link');
+  const link = field?.querySelector('a');
+  if (!link || link.classList.contains('create-account-link')) return;
+  field.classList.add('sign-in-links');
+  link.classList.add('create-account-link');
+  const or = [...field.querySelectorAll('p')].find((p) => p.textContent.trim().toLowerCase() === 'or');
+  if (!or) return;
+  const label = document.createElement('span');
+  label.textContent = 'OR';
+  or.classList.add('sign-in-divider');
+  or.replaceChildren(label);
+}
+
+/**
  * Adds the class names of the deployed Secur site to a form block and loads the Secur form styles.
  * Forms that are not in the list (such as the home page Get offer form) are left as they are.
  * @param {HTMLElement} block the form block
@@ -98,6 +117,7 @@ export default function applySecurFormStyles(block, form, formName) {
   row?.classList.add(`${base}-wrapper`, `${base}-form-wrapper`);
   block.closest('.section')?.classList.add(`${base}-container`);
   if (config.form.some((name) => name.endsWith('-wizard'))) addWizardRow(form, base);
+  if (base === 'sign-in') addSignInLinks(form);
   const root = (window.hlx?.codeBasePath || '').replace(/\/$/, '');
   loadCSS(`${root}/styles/secur-forms.css`);
 }
