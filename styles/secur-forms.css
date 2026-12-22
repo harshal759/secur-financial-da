@@ -2882,3 +2882,9 @@ main .form.block[data-secur-form] form .checkbox-wrapper label,
 main .form.block[data-secur-form] form .radio-wrapper label {
   flex: 1 1 auto;
 }
+
+/* the stock form block puts margin (0.5rem above, 1rem below) on every input; the deployed site has none, the per-form sheets above set their own where needed */
+:where(main .form.block[data-secur-form] form) :is(input:not([type='checkbox'], [type='radio']), select, textarea) {
+  margin-top: 0;
+  margin-bottom: 0;
+}
