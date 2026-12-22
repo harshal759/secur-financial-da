@@ -2,9 +2,10 @@
    Loaded by blocks/form/secur-styles.js, which gives the form block the class names these rules expect.
    The selectors are prefixed with .form.block so they win over the stock form block rules. */
 
-/* the stock form block puts 0.5rem above and 1rem below every input; the deployed site has 0.35rem and 0.5rem.
+/* wizard, insurance and add-external forms: the stock form block puts 0.5rem above and 1rem below every input, the deployed site has 0.35rem and 0.5rem
+   (the sign-in, create-account, name-change, child, auto-save and transfer forms keep the stock values, as on the deployed site).
    Specificity (0,1,2) ties with the stock rule and comes later, and sits before the per-form sheets so their select and password margins win. */
-main .form:where([data-secur-form]) form :where(input:not([type='checkbox'], [type='radio']), select, textarea) {
+main .form:where([data-secur-form='new-account'], [data-secur-form='loan-preapproval-form'], [data-secur-form='application-form'], [data-secur-form='insurance'], [data-secur-form='add-external']) form :where(input:not([type='checkbox'], [type='radio']), select, textarea) {
   margin-top: 0.35rem;
   margin-bottom: 0.5rem;
 }
