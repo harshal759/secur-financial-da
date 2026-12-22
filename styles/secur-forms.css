@@ -2910,3 +2910,8 @@ main .form.block[data-secur-form='transfer-funds'] form .field-wrapper {
 main .form.block[data-secur-form='set-up-auto-save'] form .fieldset-wrapper .field-wrapper {
   margin: 0 0 8px;
 }
+
+/* name-change: 12px under each reason, as in its sheet (the stock form block zeroes the margin and wins on specificity) */
+main .form.block[data-secur-form='name-change-request'] form .checkbox-wrapper {
+  margin: 0 0 12px;
+}
