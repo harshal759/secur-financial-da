@@ -29,7 +29,7 @@ import {
   fetchData,
 } from '../util.js';
 import registerCustomFunctions, { preloadFunctionScripts } from './functionRegistration.js';
-import { LOG_LEVEL } from '../constant.js';
+import { LOG_LEVEL, SUBMIT_TO_AEM } from '../constant.js';
 import { createOptimizedPicture } from '../../../scripts/aem.js';
 
 const formSubscriptions = {};
@@ -400,6 +400,16 @@ export async function loadRuleEngine(formDef, htmlForm, captcha, genFormRenditio
   const form = ruleEngine.restoreFormInstance(formDef, data, { logLevel: LOG_LEVEL });
   window.myForm = form;
   formModels[htmlForm.dataset?.id] = form;
+  if (!SUBMIT_TO_AEM) {
+    // Temporary: the POST to AEM Publish is blocked by its Referer filter from the EDS host.
+    // Validate as the model does, then finish as a successful submit (redirect or thank-you
+    // message) without the request. Set SUBMIT_TO_AEM to true in constant.js to post again.
+    form.submit = function submitWithoutPost(action) {
+      if (action?.payload?.validate_form === false || this.validate().length === 0) {
+        submitSuccess({ payload: {} }, htmlForm);
+      }
+    };
+  }
   const subscriptions = formSubscriptions[htmlForm.dataset?.id];
   form.subscribe((e) => {
     handleRuleEngineEvent(e, htmlForm, genFormRendition);

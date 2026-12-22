@@ -1,11 +1,11 @@
 import { createOptimizedPicture, loadCSS } from '../../scripts/aem.js';
 import transferRepeatableDOM, { insertAddButton, insertRemoveButton } from './components/repeat/repeat.js';
 import {
-  getSubmitBaseUrl, SUBMISSION_SERVICE, SUBMIT_TO_AEM, SUPPORTED_SUBMISSION_ACTION_TYPES,
+  getSubmitBaseUrl, SUBMISSION_SERVICE, SUPPORTED_SUBMISSION_ACTION_TYPES,
 } from './constant.js';
 import GoogleReCaptcha from './integrations/recaptcha.js';
 import componentDecorator from './mappings.js';
-import { handleSubmit, submitSuccess } from './submit.js';
+import { handleSubmit } from './submit.js';
 import DocBasedFormToAF from './transform.js';
 import {
   checkValidation,
@@ -625,16 +625,6 @@ async function setupForm(formDef, { pathname, block, editMode = false } = {}) {
     addRequestContextToForm(formDef);
     if (afModule && afModule.initAdaptiveForm && !editMode) {
       ({ form, afbForm } = await afModule.initAdaptiveForm(formDef, createForm));
-      if (!SUBMIT_TO_AEM && afbForm) {
-        // Temporary: the POST to AEM Publish is blocked by its Referer filter from the EDS host.
-        // Validate as the model does, then finish as a successful submit (redirect or thank-you
-        // message) without the request. Set SUBMIT_TO_AEM to true in constant.js to post again.
-        afbForm.submit = function submitWithoutPost(action) {
-          if (action?.payload?.validate_form === false || this.validate().length === 0) {
-            submitSuccess({ payload: {} }, form);
-          }
-        };
-      }
     } else {
       form = await createFormForAuthoring(formDef);
     }
