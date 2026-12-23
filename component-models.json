@@ -466,14 +466,6 @@
           {
             "name": "Image Bottom",
             "value": "image-bottom"
-          },
-          {
-            "name": "Image Background Text Left",
-            "value": "image-background-text-left"
-          },
-          {
-            "name": "Image Background Text Right",
-            "value": "image-background-text-right"
           }
         ],
         "value": "overlay"

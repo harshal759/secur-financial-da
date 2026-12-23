@@ -22,7 +22,6 @@ function applyAlignment(block) {
  *  2 text
  *  3 enable underline   true (default) | false
  *  4 layout             overlay (default) | image-left | image-right | image-top | image-bottom
- *                       | image-background-text-left | image-background-text-right
  *  5 CTA style          default | button | button-secondary | minimal | link
  *  6 background style   default | theme-dark | theme-light
  *  7 height             e.g. 350px (a bare number is read as pixels)
@@ -30,6 +29,10 @@ function applyAlignment(block) {
  *  9 text alignment     default | left | center | right
  * 10 horizontal alignment  default | left | center | right
  * 11 vertical alignment    default | top | middle | bottom
+ *
+ * The same order in the Luma and SecurFinancial repositories, so a hero table works in both.
+ * image-background-text-left and -right are no longer offered in the editor (use overlay with
+ * the alignment rows). Older pages still carry them and keep their own styles.
  *
  * @param {Element} block
  */
@@ -45,6 +48,8 @@ export default function decorate(block) {
 
   const height = value(7);
   if (height) block.style.minHeight = /^\d+$/.test(height) ? `${height}px` : height;
+  // only set when the browser accepted the value; lets the styles drop a theme's fixed height
+  if (block.style.minHeight) block.classList.add('hero--has-height');
 
   block.querySelector('p.button-container')?.classList.add(`cta-${toClassName(value(5)) || 'default'}`);
 
