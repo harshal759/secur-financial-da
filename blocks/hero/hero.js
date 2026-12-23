@@ -1,5 +1,21 @@
 import { toClassName } from '../../scripts/aem.js';
 
+// Alignment rows come after the others: text, horizontal, vertical. An empty cell or "default"
+// keeps what the layout does on its own.
+function applyAlignment(block) {
+  [
+    ['text', ['left', 'center', 'right']],
+    ['horizontal', ['left', 'center', 'right']],
+    ['vertical', ['top', 'middle', 'bottom']],
+  ].forEach(([axis, allowed], i) => {
+    const row = block.querySelector(`:scope > div:nth-child(${9 + i})`);
+    if (!row) return;
+    const value = row.textContent.trim().toLowerCase();
+    if (allowed.includes(value)) block.classList.add(`hero--${axis}-${value}`);
+    row.style.display = 'none';
+  });
+}
+
 /**
  * Hero. One row per property, in this order. Rows at the end can be left out.
  *  1 image
@@ -11,10 +27,14 @@ import { toClassName } from '../../scripts/aem.js';
  *  6 background style   default | theme-dark | theme-light
  *  7 height             e.g. 350px (a bare number is read as pixels)
  *  8 text overlay       true (default) | false
+ *  9 text alignment     default | left | center | right
+ * 10 horizontal alignment  default | left | center | right
+ * 11 vertical alignment    default | top | middle | bottom
  *
  * @param {Element} block
  */
 export default function decorate(block) {
+  applyAlignment(block);
   const rows = [...block.children];
   const value = (n) => rows[n - 1]?.textContent.trim() || '';
 

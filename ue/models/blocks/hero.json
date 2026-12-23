@@ -6,7 +6,7 @@
       "model": "hero",
       "plugins": {
         "da": {
-          "rows": 8,
+          "rows": 11,
           "columns": 1,
           "fields": [
             {
@@ -44,6 +44,18 @@
             {
               "name": "textOverlay",
               "selector": "div:nth-child(8)>div>p"
+            },
+            {
+              "name": "textAlignment",
+              "selector": "div:nth-child(9)>div>p"
+            },
+            {
+              "name": "horizontalAlignment",
+              "selector": "div:nth-child(10)>div>p"
+            },
+            {
+              "name": "verticalAlignment",
+              "selector": "div:nth-child(11)>div>p"
             }
           ]
         }
@@ -182,6 +194,45 @@
           "name": "textOverlay",
           "label": "Text Overlay",
           "value": true
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "textAlignment",
+          "label": "Text Alignment",
+          "options": [
+            { "name": "Layout default", "value": "default" },
+            { "name": "Left", "value": "left" },
+            { "name": "Center", "value": "center" },
+            { "name": "Right", "value": "right" }
+          ],
+          "value": "default"
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "horizontalAlignment",
+          "label": "Horizontal Alignment",
+          "options": [
+            { "name": "Layout default", "value": "default" },
+            { "name": "Left", "value": "left" },
+            { "name": "Center", "value": "center" },
+            { "name": "Right", "value": "right" }
+          ],
+          "value": "default"
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "verticalAlignment",
+          "label": "Vertical Alignment",
+          "options": [
+            { "name": "Layout default", "value": "default" },
+            { "name": "Top", "value": "top" },
+            { "name": "Middle", "value": "middle" },
+            { "name": "Bottom", "value": "bottom" }
+          ],
+          "value": "default"
         }
       ]
     }

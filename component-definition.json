@@ -280,7 +280,7 @@
           "model": "hero",
           "plugins": {
             "da": {
-              "rows": 8,
+              "rows": 11,
               "columns": 1,
               "fields": [
                 {
@@ -318,6 +318,18 @@
                 {
                   "name": "textOverlay",
                   "selector": "div:nth-child(8)>div>p"
+                },
+                {
+                  "name": "textAlignment",
+                  "selector": "div:nth-child(9)>div>p"
+                },
+                {
+                  "name": "horizontalAlignment",
+                  "selector": "div:nth-child(10)>div>p"
+                },
+                {
+                  "name": "verticalAlignment",
+                  "selector": "div:nth-child(11)>div>p"
                 }
               ]
             }
