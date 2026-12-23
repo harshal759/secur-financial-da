@@ -63,7 +63,8 @@ export async function submitSuccess(e, form) {
     if (thankYouMessage.scrollIntoView) {
       thankYouMessage.scrollIntoView({ behavior: 'smooth' });
     }
-    form.reset();
+    // a reset rebuilds the form without its rules, so it could not be submitted again
+    if (!payload?.keepValues) form.reset();
   }
   form.setAttribute('data-submitting', 'false');
   form.querySelector('button[type="submit"]').disabled = false;

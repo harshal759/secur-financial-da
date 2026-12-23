@@ -406,7 +406,7 @@ export async function loadRuleEngine(formDef, htmlForm, captcha, genFormRenditio
     // message) without the request. Set SUBMIT_TO_AEM to true in constant.js to post again.
     form.submit = function submitWithoutPost(action) {
       if (action?.payload?.validate_form === false || this.validate().length === 0) {
-        submitSuccess({ payload: {} }, htmlForm);
+        submitSuccess({ payload: { keepValues: true } }, htmlForm);
       }
     };
   }

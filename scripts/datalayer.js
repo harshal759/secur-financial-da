@@ -247,7 +247,9 @@ export async function buildCustomDataLayer() {
     applyEcidToDataLayer();
     if (!_dataLayer.page) _dataLayer.page = {};
     _dataLayer.page.title = normalizePageTitle(document.title) || _dataLayer.page.title;
-    _dataLayer.page.name = (normalizePageTitle(document.title) || '').toLowerCase() || _dataLayer.page.name;
+    // the reference names a page after its address (home-loan-application), not its title
+    _dataLayer.page.name = getPageNameFromPathname(window.location.pathname)
+      || _dataLayer.page.name;
     syncWindowDataLayer();
 
     try {

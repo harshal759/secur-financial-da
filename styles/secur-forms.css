@@ -259,6 +259,12 @@ main .sign-in .create-account-link:active {
   main .sign-in h2#heading-sign-in {
     font-size: 1.5rem;
   }
+
+  /* the label is longer than the card is wide on a phone: let it wrap instead of cutting it off */
+  main .sign-in .create-account-link {
+    padding: 14px 12px;
+    white-space: normal;
+  }
 }
 
 /* Hide button config fields so they don't appear in HTML */

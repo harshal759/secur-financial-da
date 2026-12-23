@@ -375,8 +375,18 @@ export async function createForm(formDef, data, source = 'aem') {
   form.addEventListener('reset', async () => {
     const currentSource = form.dataset.source || 'aem';
     const response = await createForm(formDef, undefined, currentSource);
-    if (response?.form) {
-      document.querySelector(`[data-action="${form?.dataset?.action}"]`)?.replaceWith(response?.form);
+    const current = document.querySelector(`[data-action="${form?.dataset?.action}"]`);
+    if (!response?.form || !current) return;
+    // the rebuilt form is bare: carry over what decorate() put on the first one
+    ['action', 'id', 'formpath', 'redirectUrl', 'thankYouMsg', 'successMessage', 'postSubmit']
+      .forEach((key) => {
+        if (current.dataset[key] !== undefined) response.form.dataset[key] = current.dataset[key];
+      });
+    const block = current.closest('.block');
+    current.replaceWith(response.form);
+    if (block?.dataset.securForm) {
+      const { 'form-id': formName } = JSON.parse(response.form.dataset.postSubmit || '{}');
+      applySecurFormStyles(block, response.form, formName);
     }
   });
 

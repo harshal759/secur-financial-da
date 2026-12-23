@@ -344,7 +344,8 @@ function trackSubmit(eventName, email, globals) {
     // submit.js needs the page (it reaches scripts/aem.js), so it is loaded here and not at the top:
     // the rule engine's worker imports this file too and has no window.
     if (form) {
-      import('./submit.js').then(({ submitSuccess }) => submitSuccess({ payload: {} }, form));
+      // the values stay in the form, as on the reference site
+      import('./submit.js').then(({ submitSuccess }) => submitSuccess({ payload: { keepValues: true } }, form));
     }
   }
   return true;
