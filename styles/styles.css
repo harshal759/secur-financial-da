@@ -790,6 +790,11 @@ main .section[data-sec-spacing="section-xhuge"] {
   padding-top: var(--spacing-xhuge);
 }
 
+/* every form page: the form card starts the same distance under the header, whatever spacing the section has */
+main .section.form-container.bg-light[data-sec-spacing] {
+  padding-top: var(--spacing-huge);
+}
+
 main .section[data-sec-spacing-bottom="section-none"] {
   padding-bottom: var(--spacing-none);
   margin:0;
