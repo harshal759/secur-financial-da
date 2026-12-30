@@ -153,8 +153,7 @@ const PROFILE_FIELD_PATHS = {
   country: 'homeAddress.country',
 };
 
-const PROFILE_NOT_FOUND = 'Profile not found. Check if the profile identified by provided email exists in Platform.';
-const SIGN_IN_FAILED = 'Sign-in failed. Please try again.';
+const INVALID_EMAIL = 'Please enter a valid email address';
 
 /** The profile entity for an email from the Experience Platform Profile API, or null when there is none. */
 async function fetchProfile(email) {
@@ -173,15 +172,16 @@ async function fetchProfile(email) {
 }
 
 async function signIn(values, email) {
-  let entity;
+  if (!email) return { error: INVALID_EMAIL };
+  // as on the reference site any email signs in;
+  // the Platform profile, when there is one, fills in the rest
+  let entity = null;
   try {
-    entity = email ? await fetchProfile(email) : null;
+    entity = await fetchProfile(email);
   } catch (e) {
     // eslint-disable-next-line no-console
     console.error('Error checking profile via API:', e);
-    return { error: SIGN_IN_FAILED };
   }
-  if (!entity) return { error: PROFILE_NOT_FOUND };
 
   // the email comes from the identity map, the rest from the profile
   const profile = {};
@@ -189,7 +189,7 @@ async function signIn(values, email) {
     const value = path.split('.').reduce((node, key) => node?.[key], entity);
     if (value) setNested(profile, path, value);
   });
-  const profileEmail = entity.identityMap?.email?.[0]?.id || email;
+  const profileEmail = entity?.identityMap?.email?.[0]?.id || email;
   setNested(profile, 'personalEmail.address', profileEmail);
 
   const local = storage('localStorage');

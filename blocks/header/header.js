@@ -309,13 +309,12 @@ function addUserProfile(navTools) {
 }
 
 /**
- * Secur theme: a Sign in pill and a language pill after the search. The pill is disabled while the site has a
- * single language, as on the live site. addUserProfile swaps the Sign in pill for the profile button once the
- * visitor is signed in.
+ * Secur theme: a Sign in pill after the search. No language switcher: the DA site has one language.
+ * addUserProfile swaps the Sign in pill for the profile button once the visitor is signed in.
  * @param {Element} navTools The nav tools section
  */
 function addSecurTools(navTools) {
-  if (!document.body.classList.contains('securbank-theme')) return;
+  if (!document.body.classList.contains('secur-financial-theme')) return;
   const wrapper = navTools.querySelector('.default-content-wrapper') || navTools;
   const lang = window.location.pathname.split('/')[1] || 'en';
 
@@ -328,11 +327,6 @@ function addSecurTools(navTools) {
     signIn.textContent = 'Sign in';
     wrapper.append(signIn);
   }
-
-  const langWrap = document.createElement('div');
-  langWrap.className = 'lang-switcher single-lang';
-  langWrap.innerHTML = `<button type="button" class="lang-button" disabled aria-label="Language">${lang.toUpperCase()}</button>`;
-  wrapper.append(langWrap);
 }
 
 /**
@@ -340,7 +334,7 @@ function addSecurTools(navTools) {
  * @param {Element} navSections The nav sections element
  */
 function hideAuthNavItems(navSections) {
-  if (!navSections || !document.body.classList.contains('securbank-theme') || isLoggedIn()) return;
+  if (!navSections || !document.body.classList.contains('secur-financial-theme') || isLoggedIn()) return;
   [...navSections.querySelectorAll(':scope .default-content-wrapper > ul > li')].slice(4)
     .forEach((li) => li.classList.add('nav-auth-hidden'));
 }

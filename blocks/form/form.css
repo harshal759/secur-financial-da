@@ -567,6 +567,25 @@ main .form form .repeat-wrapper{
     }
 }
 
+/* Secur forms: the message banner above the submit button, as on the reference site */
+main .form .form-message.secur-banner {
+    grid-column: span 12;
+    margin: 20px 0;
+    padding: 15px;
+    border-radius: 4px;
+    color: #fff;
+    font-weight: 700;
+    text-align: center;
+}
+
+main .form .form-message.secur-banner.success {
+    background-color: #4caf50;
+}
+
+main .form .form-message.secur-banner.error {
+    background-color: #f44336;
+}
+
 main .form .form-message.success-message {
     color: #0f5132;
     background-color: #d1e7dd;
@@ -688,4 +707,4 @@ main div.form-wrapper {
 /* Expand height for multi-select dropdowns (array types) */
 main .form form select[multiple] {
     height: calc(42px + 50px);
-}
+}

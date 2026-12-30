@@ -15,6 +15,25 @@ function readSubmittedValues(form) {
   return values;
 }
 
+/**
+ * Secur forms show their message in a banner above the submit button, as on the reference site:
+ * green for success, red for an error (gone after 5 seconds).
+ */
+function showSecurMessage(form, text, type) {
+  form.querySelectorAll('.form-message.secur-banner').forEach((el) => el.remove());
+  const banner = document.createElement('div');
+  banner.className = `form-message secur-banner ${type}`;
+  banner.setAttribute('role', type === 'error' ? 'alert' : 'status');
+  banner.textContent = text;
+  const submit = form.querySelector('button[type="submit"]');
+  const row = submit?.closest('.field-wrapper') || submit;
+  if (row) row.before(banner);
+  else form.append(banner);
+  if (type === 'error') setTimeout(() => banner.remove(), 5000);
+}
+
+const isSecurForm = (form) => Boolean(form.closest('.form.block')?.dataset.securForm);
+
 export async function submitSuccess(e, form) {
   const { payload } = e;
   const redirectUrl = form.dataset.redirectUrl || payload?.body?.redirectUrl;
@@ -42,7 +61,8 @@ export async function submitSuccess(e, form) {
     // eslint-disable-next-line no-console
     console.error('post submit failed', err);
   }
-  showSuccessToast(message);
+  if (message && isSecurForm(form)) showSecurMessage(form, message, 'success');
+  else showSuccessToast(message);
   if (message && redirectTo) return; // the page changes once the message has been read
   if (redirectUrl) {
     // the authored redirect-delay applies without a message too
@@ -71,6 +91,12 @@ export async function submitSuccess(e, form) {
 }
 
 export function submitFailure(e, form, message) {
+  if (isSecurForm(form)) {
+    showSecurMessage(form, message || 'Something went wrong. Please try again.', 'error');
+    form.setAttribute('data-submitting', 'false');
+    form.querySelector('button[type="submit"]').disabled = false;
+    return;
+  }
   let errorMessage = form.querySelector('.form-message.error-message');
   if (!errorMessage) {
     errorMessage = document.createElement('div');

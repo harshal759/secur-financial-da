@@ -123,9 +123,14 @@ main .sign-in input::placeholder {
   font-size: 14px;
 }
 
-/* Submit button */
-main .sign-in .submit-wrapper {
+/* Submit button: 24px under the password field, as on the reference site */
+main .form.block[data-secur-form="sign-in"] form .field-wrapper.field-submitbutton {
   margin-top: 24px;
+}
+
+/* the card ends 69px under Create an account, as on the reference site */
+main .form.block[data-secur-form="sign-in"] form .field-wrapper.sign-in-links {
+  margin-bottom: 9px;
 }
 
 main .sign-in .submit-wrapper button {
@@ -171,7 +176,8 @@ main .sign-in .sign-in-links {
 /* Divider */
 main .sign-in .sign-in-divider {
   position: relative;
-  margin: 24px 0 16px;
+  margin: 44px 0 16px;
+  line-height: 29px;
   text-align: center;
 }
 
@@ -199,7 +205,7 @@ main .sign-in .sign-in-divider span {
 
 /* Create account link */
 main .sign-in .create-account-link {
-  display: inline-block;
+  display: block;
   width: 100%;
   padding: 14px 32px;
   border: 2px solid #2874F0;
@@ -2681,7 +2687,7 @@ main .transfer-funds select {
 }
 
 /* ===== Secur forms: the wizard and single step forms use the theme accent instead of the stylesheet teal ===== */
-body.securbank-theme {
+body.secur-financial-theme {
   --new-account-teal: var(--main-accent-color);
   --new-account-teal-hover: var(--main-accent-hover, var(--link-hover-color));
   --loan-preapproval-teal: var(--main-accent-color);
@@ -2706,7 +2712,7 @@ main div.form-wrapper:has(> .form.block:is([data-secur-form='new-account'], [dat
 main .section:has(.form.block:is([data-secur-form='new-account'], [data-secur-form='application-form'], [data-secur-form='loan-preapproval-form'])) > .default-content-wrapper {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 32px 32px 0;
+  padding: 0 32px; /* the h2's own 0.8em top padding puts the title 33px under the card edge, as on the UE site */
   box-sizing: border-box;
   background: #fff;
 }
@@ -2771,7 +2777,7 @@ main .section:has(.form.block:is([data-secur-form='create-account'], [data-secur
   box-sizing: border-box;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 40px 40px 0;
+  padding: 28px 40px 0; /* title 33px under the card edge, as on the UE site */
   border-radius: 12px 12px 0 0;
   background: #fff;
   box-shadow: 0 4px 24px rgb(0 0 0 / 8%);
@@ -2833,19 +2839,24 @@ main .section:has(.form.block:is([data-secur-form='sign-in'])) .form.block:is([d
 }
 
 main .section:has(.form.block:is([data-secur-form='create-account'])) > .default-content-wrapper > h2 {
-  padding: 40px 40px 0;
+  padding: 60px 40px 0;
 }
 
-/* create-account has no top spacing: start below the 94px fixed header */
+/* create-account has no top spacing: the card starts 204px down, clear of the fixed header with its top ribbon,
+   like the sign-in card */
 main .section.section-horizontal-widths:has(.form.block:is([data-secur-form='create-account'])) > .default-content-wrapper > h2 {
-  margin-top: 94px;
+  margin-top: 204px;
 }
 
 /* ===== Secur form titles: colour, weight and line height as on the deployed site ===== */
-main .section:has(.form.block:is([data-secur-form='sign-in'], [data-secur-form='create-account'], [data-secur-form='name-change-request'], [data-secur-form='child-account-application'], [data-secur-form='set-up-auto-save'], [data-secur-form='transfer-funds'])) > .default-content-wrapper > h2 {
-  padding: 0;
+main .section:has(.form.block:is([data-secur-form='sign-in'], [data-secur-form='create-account'], [data-secur-form='name-change-request'], [data-secur-form='child-account-application'], [data-secur-form='set-up-auto-save'], [data-secur-form='transfer-funds'], [data-secur-form='insurance'], [data-secur-form='add-external'])) > .default-content-wrapper > h2 {
   font-weight: 400;
   line-height: 54px;
+}
+
+/* sign-in and create-account keep their card padding: 64px from the card edge to the title, as on the UE site */
+main .section:has(.form.block:is([data-secur-form='name-change-request'], [data-secur-form='child-account-application'], [data-secur-form='set-up-auto-save'], [data-secur-form='transfer-funds'], [data-secur-form='insurance'], [data-secur-form='add-external'])) > .default-content-wrapper > h2 {
+  padding: 0;
 }
 
 main .section:has(.form.block:is([data-secur-form='set-up-auto-save'], [data-secur-form='transfer-funds'])) > .default-content-wrapper > h2 {
