@@ -796,9 +796,20 @@ main .section[data-sec-spacing="section-xhuge"] {
   padding-top: var(--spacing-xhuge);
 }
 
-/* every form page: the form card starts the same distance under the header, whatever spacing the section has */
+/* every grey form page, as the reference site's credit card application: the form card starts well clear of the
+   fixed header (with its top ribbon: 94px on phones, 81px on tablets, 143px on desktop) and 20px of grey shows
+   under the card before the footer */
+main .section.form-container.bg-light,
 main .section.form-container.bg-light[data-sec-spacing] {
-  padding-top: var(--spacing-huge);
+  padding-top: 154px;
+  padding-bottom: 20px;
+}
+
+@media (width >= 900px) {
+  main .section.form-container.bg-light,
+  main .section.form-container.bg-light[data-sec-spacing] {
+    padding-top: 234px;
+  }
 }
 
 main .section[data-sec-spacing-bottom="section-none"] {
@@ -962,10 +973,10 @@ table {
 /* Responsive styles- end */
 
 /* ---- Secur theme (after the boilerplate rules, as on the deployed site, so its button rules win) ---- */
-.securfinancial-theme,
-body.securfinancial-theme,
-.securfinancial-theme,
-body.securfinancial-theme {
+.secur-financial-theme,
+body.secur-financial-theme,
+.secur-financial-theme,
+body.secur-financial-theme {
   --main-accent-color: #0296a6;
   --link-hover-color: #038f9e;
   --main-accent-hover: #027a88;
@@ -974,96 +985,96 @@ body.securfinancial-theme {
     --spacing-xhuge:8rem;
 }
 
-body.securfinancial-theme a.button,
-body.securfinancial-theme button,
-body.securfinancial-theme a.button,
-body.securfinancial-theme button {
+body.secur-financial-theme a.button,
+body.secur-financial-theme button,
+body.secur-financial-theme a.button,
+body.secur-financial-theme button {
   border-radius: 30px;
 }
 
-body.securfinancial-theme h1,
-body.securfinancial-theme h1 {
+body.secur-financial-theme h1,
+body.secur-financial-theme h1 {
   font-size: 39px !important;
   line-height: 1.5 !important;
 }
 
-body.securfinancial-theme h2,
-body.securfinancial-theme h2 {
+body.secur-financial-theme h2,
+body.secur-financial-theme h2 {
   font-size: 36px !important;
   line-height: 1.5 !important;
 }
 
-body.securfinancial-theme header .nav-wrapper,
-body.securfinancial-theme header .nav-wrapper {
+body.secur-financial-theme header .nav-wrapper,
+body.secur-financial-theme header .nav-wrapper {
   background-color: var(--main-accent-color);
   color: var(--text-light);
 }
 
-body.securfinancial-theme footer,
-body.securfinancial-theme footer {
+body.secur-financial-theme footer,
+body.secur-financial-theme footer {
   background-color: #fff;
   color: #000;
 }
 
-body.securfinancial-theme footer .footer,
-body.securfinancial-theme footer .footer,
-body.securfinancial-theme footer .footer p,
-body.securfinancial-theme footer .footer p,
-body.securfinancial-theme footer .footer a,
-body.securfinancial-theme footer .footer a {
+body.secur-financial-theme footer .footer,
+body.secur-financial-theme footer .footer,
+body.secur-financial-theme footer .footer p,
+body.secur-financial-theme footer .footer p,
+body.secur-financial-theme footer .footer a,
+body.secur-financial-theme footer .footer a {
   color: #000;
 }
 
-body.securfinancial-theme footer .footer a::after {
+body.secur-financial-theme footer .footer a::after {
   display: none;
 }
 
-body.securfinancial-theme footer .footer a {
+body.secur-financial-theme footer .footer a {
   padding: 10px;
 }
 
-body.securfinancial-theme footer .footer a:hover,
-body.securfinancial-theme footer .footer a:hover {
+body.secur-financial-theme footer .footer a:hover,
+body.secur-financial-theme footer .footer a:hover {
   color: var(--main-accent-color);
 }
 
-body.securfinancial-theme header .nav-wrapper nav .nav-sections ul > li > a::before,
-body.securfinancial-theme header .nav-wrapper nav .nav-sections ul > li > a::before {
+body.secur-financial-theme header .nav-wrapper nav .nav-sections ul > li > a::before,
+body.secur-financial-theme header .nav-wrapper nav .nav-sections ul > li > a::before {
   background: var(--text-light);
 }
 
-body.securfinancial-theme header .nav-wrapper nav .nav-sections ul > li > a:hover,
-body.securfinancial-theme header .nav-wrapper nav .nav-sections ul > li > a:hover {
+body.secur-financial-theme header .nav-wrapper nav .nav-sections ul > li > a:hover,
+body.secur-financial-theme header .nav-wrapper nav .nav-sections ul > li > a:hover {
   color: #000;
 }
 
-body.securfinancial-theme .search.search-icon .search-box .icon img,
-body.securfinancial-theme .search.search-icon .search-trigger .icon img,
-body.securfinancial-theme .search.search-icon .search-box .icon img,
-body.securfinancial-theme .search.search-icon .search-trigger .icon img {
+body.secur-financial-theme .search.search-icon .search-box .icon img,
+body.secur-financial-theme .search.search-icon .search-trigger .icon img,
+body.secur-financial-theme .search.search-icon .search-box .icon img,
+body.secur-financial-theme .search.search-icon .search-trigger .icon img {
   display: block;
   filter: invert(0);
 }
 
-.securfinancial-theme .section.section-horizontal-widths.cards-container {
+.secur-financial-theme .section.section-horizontal-widths.cards-container {
   padding: 0;
 }
 
-body.securfinancial-theme main > .section {
+body.secur-financial-theme main > .section {
   margin-top: 0;
 }
 
-.securfinancial-theme .hero.image-background-text-left h1,
-.securfinancial-theme .hero.image-background-text-left h2,
-.securfinancial-theme .hero.image-background-text-left h3,
-.securfinancial-theme .hero.image-background-text-left h4,
-.securfinancial-theme .hero.image-background-text-left h5,
-.securfinancial-theme .hero.image-background-text-left h6,
-.securfinancial-theme .hero.image-background-text-left p {
+.secur-financial-theme .hero.image-background-text-left h1,
+.secur-financial-theme .hero.image-background-text-left h2,
+.secur-financial-theme .hero.image-background-text-left h3,
+.secur-financial-theme .hero.image-background-text-left h4,
+.secur-financial-theme .hero.image-background-text-left h5,
+.secur-financial-theme .hero.image-background-text-left h6,
+.secur-financial-theme .hero.image-background-text-left p {
   margin: 0;
 }
 
-.securfinancial-theme .TopRibbon {
+.secur-financial-theme .TopRibbon {
   color: #fff;
   background-color: #171c28;
   background-image: url(https://demo-system-next.s3.eu-north-1.amazonaws.com/assets/securfinancial/visual-2.png);
@@ -1072,18 +1083,18 @@ body.securfinancial-theme main > .section {
   background-repeat: no-repeat;
 }
 
-body.securfinancial-theme main li::marker {
+body.secur-financial-theme main li::marker {
   color: var(--main-accent-color);
 }
 
-body.securfinancial-theme main :is(ul, menu) ul {
+body.secur-financial-theme main :is(ul, menu) ul {
   list-style-type: disc;
 }
-body.securfinancial-theme header .search .search-box .icon {
+body.secur-financial-theme header .search .search-box .icon {
   mask: unset !important;
 }
 
-body.securfinancial-theme .get-offer-wrapper > .get-offer-form {
+body.secur-financial-theme .get-offer-wrapper > .get-offer-form {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1097,20 +1108,20 @@ body.securfinancial-theme .get-offer-wrapper > .get-offer-form {
 }
 
 @media screen and (max-width: 768px) {
-  body.securfinancial-theme header,
-  body.securfinancial-theme header nav {
+  body.secur-financial-theme header,
+  body.secur-financial-theme header nav {
     min-height: unset;
   }
 
-  body.securfinancial-theme header nav .section.nav-brand a::after {
+  body.secur-financial-theme header nav .section.nav-brand a::after {
     content: unset;
   }
 
-  body.securfinancial-theme header nav .nav-brand picture {
+  body.secur-financial-theme header nav .nav-brand picture {
     width: auto;
   }
 
-  body.securfinancial-theme header .nav-hamburger button {
+  body.secur-financial-theme header .nav-hamburger button {
     color: var(--nav-text-color, #2C2C2C);
     width: 36px;
     height: 36px;
@@ -1120,19 +1131,19 @@ body.securfinancial-theme .get-offer-wrapper > .get-offer-form {
     background-size: 18px 18px;
   }
 
-  body.securfinancial-theme header .nav-hamburger-icon,
-  body.securfinancial-theme header .nav-hamburger-icon::before,
-  body.securfinancial-theme header .nav-hamburger-icon::after {
+  body.secur-financial-theme header .nav-hamburger-icon,
+  body.secur-financial-theme header .nav-hamburger-icon::before,
+  body.secur-financial-theme header .nav-hamburger-icon::after {
     content: unset;
     display: none;
   }
 
   /* sign-in link becomes an icon-only account/avatar glyph on mobile */
-  body.securfinancial-theme header nav .nav-tools .sign-in-btn::after {
+  body.secur-financial-theme header nav .nav-tools .sign-in-btn::after {
     content: none !important;
   }
 
-  body.securfinancial-theme header .header nav .nav-tools .sign-in-btn, body.securfinancial-theme header nav .nav-tools a[href*="sign"] {
+  body.secur-financial-theme header .header nav .nav-tools .sign-in-btn, body.secur-financial-theme header nav .nav-tools a[href*="sign"] {
     font-size: 0 !important;
     padding: 0 !important;
     border: 0 !important;
@@ -1141,7 +1152,7 @@ body.securfinancial-theme .get-offer-wrapper > .get-offer-form {
     min-width: unset;
   }
 
-  body.securfinancial-theme header nav .nav-tools .sign-in-btn {
+  body.secur-financial-theme header nav .nav-tools .sign-in-btn {
     display: inline-flex;
     width: 18px;
     height: 18px;
@@ -1152,7 +1163,7 @@ body.securfinancial-theme .get-offer-wrapper > .get-offer-form {
     padding: 0;
   }
 
-  body.securfinancial-theme header nav .nav-tools .sign-in-btn::before {
+  body.secur-financial-theme header nav .nav-tools .sign-in-btn::before {
     content: '';
     display: block;
     width: 18px;
@@ -1162,77 +1173,77 @@ body.securfinancial-theme .get-offer-wrapper > .get-offer-form {
     mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 36 36' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' d='M32.949,34a.993.993,0,0,0,1-1.053c-.661-7.184-8.027-9.631-10.278-9.827C22.026,22.977,22,21.652,22,20c0,0,3.532-3.943,3.532-8.958C25.532,5.617,22.445,2,18,2s-7.532,3.617-7.532,9.042C10.468,16.057,14,20,14,20c0,1.652-.026,2.977-1.674,3.12-2.251.2-9.617,2.643-10.278,9.827a.993.993,0,0,0,1,1.053Z'/%3E%3C/svg%3E") no-repeat center / contain;
   }
 
-  body.securfinancial-theme header .search.search-icon .icon,
-  body.securfinancial-theme header .search.search-icon .search-trigger {
+  body.secur-financial-theme header .search.search-icon .icon,
+  body.secur-financial-theme header .search.search-icon .search-trigger {
     display: block;
   }
 
-  body.securfinancial-theme header nav[aria-expanded='true'] {
+  body.secur-financial-theme header nav[aria-expanded='true'] {
     padding: 0 16px !important;
     height: var(--nav-height);
   }
 
-  body.securfinancial-theme header nav[aria-expanded='true'] .nav-tools .search, body.securfinancial-theme header nav[aria-expanded='true'] .nav-tools .search-trigger, body.securfinancial-theme header nav[aria-expanded='true'] .nav-tools .icon-search-light {
+  body.secur-financial-theme header nav[aria-expanded='true'] .nav-tools .search, body.secur-financial-theme header nav[aria-expanded='true'] .nav-tools .search-trigger, body.secur-financial-theme header nav[aria-expanded='true'] .nav-tools .icon-search-light {
     display: block !important;
   }
 }
 
 @media (width < 900px) {
-  body.securfinancial-theme header nav .nav-sections ul {
+  body.secur-financial-theme header nav .nav-sections ul {
     gap: 8px;
   }
 
-  body.securfinancial-theme header nav .nav-tools .user-profile-btn {
+  body.secur-financial-theme header nav .nav-tools .user-profile-btn {
     display: flex;
   }
 
-  body.securfinancial-theme header nav .nav-tools .user-profile-btn .user-name {
+  body.secur-financial-theme header nav .nav-tools .user-profile-btn .user-name {
     display: none;
   }
 
-  body.securfinancial-theme header nav .nav-tools {
+  body.secur-financial-theme header nav .nav-tools {
     gap: 8px;
   }
 
-  body.securfinancial-theme main > .section > div {
+  body.secur-financial-theme main > .section > div {
     padding: 0 16px;
   }
 
-  body.securfinancial-theme header nav .nav-tools .sign-in-btn {
+  body.secur-financial-theme header nav .nav-tools .sign-in-btn {
     display: inline-flex !important;
   }
 
-  body.securfinancial-theme header nav[aria-expanded='true'] .nav-tools .sign-in-btn,
-  body.securfinancial-theme header nav[aria-expanded='true'] .nav-tools a[href*="sign"] {
+  body.secur-financial-theme header nav[aria-expanded='true'] .nav-tools .sign-in-btn,
+  body.secur-financial-theme header nav[aria-expanded='true'] .nav-tools a[href*="sign"] {
     font-size: 0 !important;
     min-height: unset !important;
     padding: unset !important;
     text-align: unset !important;
   }
 
-  body.securfinancial-theme header nav {
+  body.secur-financial-theme header nav {
     justify-content: space-between;
     padding: 0 16px;
     gap: 0 16px;
   }
 
-  body.securfinancial-theme header .nav-brand {
+  body.secur-financial-theme header .nav-brand {
     flex: 1 1 auto;
     display: flex;
     justify-content: center;
   }
 
-  body.securfinancial-theme header nav .nav-brand a {
+  body.secur-financial-theme header nav .nav-brand a {
     display: inline-flex;
   }
 
   /* keep the logo's own aspect ratio instead of being width-clamped by the grown flex box */
-  body.securfinancial-theme header nav .nav-brand img {
+  body.secur-financial-theme header nav .nav-brand img {
     height: 28px;
     max-width: none;
   }
 
-  body.securfinancial-theme header nav[aria-expanded='true']::after {
+  body.secur-financial-theme header nav[aria-expanded='true']::after {
     content: '';
     position: absolute;
     left: 0;
@@ -1242,210 +1253,210 @@ body.securfinancial-theme .get-offer-wrapper > .get-offer-form {
     background-color: var(--dark-color-opacity);
   }
 
-  body.securfinancial-theme header nav[aria-expanded='true'] .nav-sections {
+  body.secur-financial-theme header nav[aria-expanded='true'] .nav-sections {
     background-color: #fff;
     padding: 1rem;
     top: 64px;
   }
 
-  body.securfinancial-theme header nav[aria-expanded='true'] .nav-tools {
+  body.secur-financial-theme header nav[aria-expanded='true'] .nav-tools {
     position: static;
     width: unset;
     background-color: unset;
   }
 
-  body.securfinancial-theme footer .footer .default-content-wrapper {
+  body.secur-financial-theme footer .footer .default-content-wrapper {
     display: none;
   }
 
-  body.securfinancial-theme footer .footer div .columns-wrapper {
+  body.secur-financial-theme footer .footer div .columns-wrapper {
     padding: 0;
     flex: unset !important;
     max-width: 100% !important;
   }
 
-  body.securfinancial-theme .section.wemadeit-section.section-horizontal-widths {
+  body.secur-financial-theme .section.wemadeit-section.section-horizontal-widths {
     padding: 0 16px;
   }
 
-  body.securfinancial-theme .section.section-horizontal-widths {
+  body.secur-financial-theme .section.section-horizontal-widths {
     flex-direction: column !important;
   }
 
-  body.securfinancial-theme .section.section-horizontal-widths > div {
+  body.secur-financial-theme .section.section-horizontal-widths > div {
     max-width: 100% !important;
     width: 100%;
   }
 
-  body.securfinancial-theme main .set-up-auto-save,
-  body.securfinancial-theme main .transfer-funds,
-  body.securfinancial-theme .section.section-horizontal-widths.sign-in-container .sign-in {
+  body.secur-financial-theme main .set-up-auto-save,
+  body.secur-financial-theme main .transfer-funds,
+  body.secur-financial-theme .section.section-horizontal-widths.sign-in-container .sign-in {
     margin: 30px 0;
   }
 
-  body.securfinancial-theme main .set-up-auto-save .submit-wrapper button,
-  body.securfinancial-theme main .transfer-funds .submit-wrapper button,
-  body.securfinancial-theme main .create-account .submit-wrapper button {
+  body.secur-financial-theme main .set-up-auto-save .submit-wrapper button,
+  body.secur-financial-theme main .transfer-funds .submit-wrapper button,
+  body.secur-financial-theme main .create-account .submit-wrapper button {
     text-align: center;
   }
 
-  body.securfinancial-theme .cards-container .cards-wrapper .cards > ul {
+  body.secur-financial-theme .cards-container .cards-wrapper .cards > ul {
     padding: 0 !important;
   }
 
-  body.securfinancial-theme .cards-container .cards-wrapper .cards > ul > li {
+  body.secur-financial-theme .cards-container .cards-wrapper .cards > ul > li {
     margin: 0 !important;
   }
 
-  body.securfinancial-theme .cards > ul > li.teaser-card .cards-card-body {
+  body.secur-financial-theme .cards > ul > li.teaser-card .cards-card-body {
     max-width: 100%;
   }
 
-  body.securfinancial-theme .hero.image-right > div:nth-child(2) {
+  body.secur-financial-theme .hero.image-right > div:nth-child(2) {
     padding: 0 24px 24px;
   }
 
-  body.securfinancial-theme main .section.home-getoffer-container > div:nth-child(1) .cards > ul > li img {
+  body.secur-financial-theme main .section.home-getoffer-container > div:nth-child(1) .cards > ul > li img {
     width: 100%;
     object-fit: cover;
   }
 
-  body.securfinancial-theme main .section.home-getoffer-container > .cards-wrapper {
+  body.secur-financial-theme main .section.home-getoffer-container > .cards-wrapper {
     padding-left: 0 !important;
     padding-right: 0 !important;
   }
 
-  body.securfinancial-theme main .section.home-getoffer-container > .get-offer-wrapper {
+  body.secur-financial-theme main .section.home-getoffer-container > .get-offer-wrapper {
     margin-bottom: 24px;
   }
 
-  body.securfinancial-theme main .section.home-getoffer-container {
+  body.secur-financial-theme main .section.home-getoffer-container {
     padding: 0 16px;
   }
 
-  body.securfinancial-theme main > .section > .hero-wrapper {
+  body.secur-financial-theme main > .section > .hero-wrapper {
     padding: 0;
   }
 
-  body.securfinancial-theme .hero.image-background-text-left > div {
+  body.secur-financial-theme .hero.image-background-text-left > div {
     margin: 0;
   }
 
-  body.securfinancial-theme .cards > ul > li .cards-card-image,
-  body.securfinancial-theme .cards > ul > li picture {
+  body.secur-financial-theme .cards > ul > li .cards-card-image,
+  body.secur-financial-theme .cards > ul > li picture {
     min-height: unset;
   }
 
-  body.securfinancial-theme .cards > ul > li .cards-card-body {
+  body.secur-financial-theme .cards > ul > li .cards-card-body {
     margin: 0 !important;
   }
 
-  body.securfinancial-theme .cards-container .cards-wrapper .cards > ul > li .cards-card-body h1, body.securfinancial-theme .cards-container .cards-wrapper .cards > ul > li .cards-card-body h2, body.securfinancial-theme .cards-container .cards-wrapper .cards > ul > li .cards-card-body h3, body.securfinancial-theme .cards-container .cards-wrapper .cards > ul > li .cards-card-body h4, body.securfinancial-theme .cards-container .cards-wrapper .cards > ul > li .cards-card-body h5, body.securfinancial-theme .cards-container .cards-wrapper .cards > ul > li .cards-card-body h6 {
+  body.secur-financial-theme .cards-container .cards-wrapper .cards > ul > li .cards-card-body h1, body.secur-financial-theme .cards-container .cards-wrapper .cards > ul > li .cards-card-body h2, body.secur-financial-theme .cards-container .cards-wrapper .cards > ul > li .cards-card-body h3, body.secur-financial-theme .cards-container .cards-wrapper .cards > ul > li .cards-card-body h4, body.secur-financial-theme .cards-container .cards-wrapper .cards > ul > li .cards-card-body h5, body.secur-financial-theme .cards-container .cards-wrapper .cards > ul > li .cards-card-body h6 {
     font-size: 24px !important;
   }
 
-  body.securfinancial-theme .reverse-position .product-card-block .cards.product-card-layout-side-by-side > ul > li {
+  body.secur-financial-theme .reverse-position .product-card-block .cards.product-card-layout-side-by-side > ul > li {
     flex-direction: column;
   }
 
-  body.securfinancial-theme .cards.product-card-layout-stacked, body.securfinancial-theme .cards.product-card-layout-compact-stacked-card {
+  body.secur-financial-theme .cards.product-card-layout-stacked, body.secur-financial-theme .cards.product-card-layout-compact-stacked-card {
     padding: 0;
   }
 
-  body.securfinancial-theme .product-card-block .cards.product-card-layout-side-by-side > ul > li .product-card-body {
+  body.secur-financial-theme .product-card-block .cards.product-card-layout-side-by-side > ul > li .product-card-body {
     padding: 24px 0 0;
   }
 
-  body.securfinancial-theme .add-external-block, 
-  body.securfinancial-theme .credit-card-application-form-block, 
-  body.securfinancial-theme .new-account-block, 
-  body.securfinancial-theme .loan-application-form-block, 
-  body.securfinancial-theme .loan-calculator-block, 
-  body.securfinancial-theme .insurance-block {
+  body.secur-financial-theme .add-external-block, 
+  body.secur-financial-theme .credit-card-application-form-block, 
+  body.secur-financial-theme .new-account-block, 
+  body.secur-financial-theme .loan-application-form-block, 
+  body.secur-financial-theme .loan-calculator-block, 
+  body.secur-financial-theme .insurance-block {
     padding-left: 0;
     padding-right: 0;
   }
 
-  body.securfinancial-theme .cards > ul > li .cards-card-body {
+  body.secur-financial-theme .cards > ul > li .cards-card-body {
     padding: 0 16px 16px;
   }
 
-  body.securfinancial-theme .file-attachButton, 
-  body.securfinancial-theme main .child-account-application .submit-wrapper button, 
-  body.securfinancial-theme main .name-change-request .submit-wrapper button, 
-  body.securfinancial-theme .add-external-block .add-external-form .add-external-submit-btn button, 
-  body.securfinancial-theme .add-external-block .add-external-form .submit-wrapper button, 
-  body.securfinancial-theme .insurance-block .insurance-form .insurance-submit-btn button, 
-  body.securfinancial-theme .insurance-block .insurance-form .submit-wrapper button {
+  body.secur-financial-theme .file-attachButton, 
+  body.secur-financial-theme main .child-account-application .submit-wrapper button, 
+  body.secur-financial-theme main .name-change-request .submit-wrapper button, 
+  body.secur-financial-theme .add-external-block .add-external-form .add-external-submit-btn button, 
+  body.secur-financial-theme .add-external-block .add-external-form .submit-wrapper button, 
+  body.secur-financial-theme .insurance-block .insurance-form .insurance-submit-btn button, 
+  body.secur-financial-theme .insurance-block .insurance-form .submit-wrapper button {
     text-align: center !important;
   }
 
-  body.securfinancial-theme main .form form .wizard .wizard-button-wrapper {
+  body.secur-financial-theme main .form form .wizard .wizard-button-wrapper {
     gap: 24px;
   }
 
-  body.securfinancial-theme .section.columns-container.action-button-container {
+  body.secur-financial-theme .section.columns-container.action-button-container {
     padding: 16px;
   }
 
-  body.securfinancial-theme .section.columns-container.action-button-container .columns-wrapper .columns .columns-row {
+  body.secur-financial-theme .section.columns-container.action-button-container .columns-wrapper .columns .columns-row {
     margin: 0;
     gap: 16px;
   }
 
-  body.securfinancial-theme .header-wrapper, body.securfinancial-theme header nav, body.securfinancial-theme header .nav-wrapper {
+  body.secur-financial-theme .header-wrapper, body.secur-financial-theme header nav, body.secur-financial-theme header .nav-wrapper {
     height: auto;
   }
 
-  body.securfinancial-theme .TopRibbon .TopRibbon__content {
+  body.secur-financial-theme .TopRibbon .TopRibbon__content {
     padding: 8px !important;
     font-size: 12px;
   }
 
-  body.securfinancial-theme .loan-calculator-field input[type="range"] {
+  body.secur-financial-theme .loan-calculator-field input[type="range"] {
     appearance: auto;
     accent-color: #2c2c2c;
   }
 
-  body.securfinancial-theme .loan-calculator-apply-button:hover {
+  body.secur-financial-theme .loan-calculator-apply-button:hover {
     background-color: transparent;
   }
 }
 /* No parallax scroller on Secur pages: the window scrolls, like the live site, so the fixed header stays put
    and the hero does not sit under the next section. */
-body.securfinancial-theme {
+body.secur-financial-theme {
   overflow: auto;
   height: auto;
   -webkit-perspective: none;
   perspective: none;
 }
 
-.adobe-ue-edit body.securfinancial-theme,
-.adobe-ue-preview body.securfinancial-theme {
+.adobe-ue-edit body.secur-financial-theme,
+.adobe-ue-preview body.secur-financial-theme {
   height: initial;
 }
 
-body.securfinancial-theme main .hero-container {
+body.secur-financial-theme main .hero-container {
   transform: unset;
   transform-style: unset;
 }
 
-body.securfinancial-theme main .hero-container > .hero-wrapper {
+body.secur-financial-theme main .hero-container > .hero-wrapper {
   transform: unset;
 }
 
 /* ---- Secur header: white bar, top ribbon, links, Sign in pill, as on the live site ---- */
-body.securfinancial-theme header .nav-wrapper {
+body.secur-financial-theme header .nav-wrapper {
   background-color: #fff;
   color: #000;
 }
 
-body.securfinancial-theme header .TopRibbon {
+body.secur-financial-theme header .TopRibbon {
   background-color: #171c28;
   color: #fff;
 }
 
-body.securfinancial-theme header .TopRibbon .default-content-wrapper {
+body.secur-financial-theme header .TopRibbon .default-content-wrapper {
   max-width: 1264px;
   margin: 0 auto;
   padding: 12px 32px;
@@ -1456,7 +1467,7 @@ body.securfinancial-theme header .TopRibbon .default-content-wrapper {
   min-height: 25px;
 }
 
-body.securfinancial-theme header .TopRibbon p {
+body.secur-financial-theme header .TopRibbon p {
   margin: 0;
   font-size: 18px;
   font-weight: 400;
@@ -1465,40 +1476,40 @@ body.securfinancial-theme header .TopRibbon p {
   text-align: center;
 }
 
-body.securfinancial-theme header .TopRibbon img {
+body.secur-financial-theme header .TopRibbon img {
   display: block;
   width: 30px;
   height: 25px;
   object-fit: cover;
 }
 
-body.securfinancial-theme header nav .nav-brand img {
+body.secur-financial-theme header nav .nav-brand img {
   width: auto;
   height: 36.5px;
 }
 
-body.securfinancial-theme header nav .nav-brand picture {
+body.secur-financial-theme header nav .nav-brand picture {
   display: block;
   width: 133.5px;
   aspect-ratio: 1383 / 378;
 }
 
-body.securfinancial-theme header nav .nav-sections ul > li > a {
+body.secur-financial-theme header nav .nav-sections ul > li > a {
   color: rgb(129 138 150);
   font-size: 17px;
   font-weight: 500;
 }
 
-body.securfinancial-theme header nav .nav-sections ul > li > a:hover,
-body.securfinancial-theme header nav .nav-sections ul > li > a[aria-current='page'] {
+body.secur-financial-theme header nav .nav-sections ul > li > a:hover,
+body.secur-financial-theme header nav .nav-sections ul > li > a[aria-current='page'] {
   color: #000;
 }
 
-body.securfinancial-theme header nav .nav-sections .nav-auth-hidden {
+body.secur-financial-theme header nav .nav-sections .nav-auth-hidden {
   display: none;
 }
 
-body.securfinancial-theme header nav .nav-tools .sign-in-btn {
+body.secur-financial-theme header nav .nav-tools .sign-in-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1514,22 +1525,22 @@ body.securfinancial-theme header nav .nav-tools .sign-in-btn {
   white-space: nowrap;
 }
 
-body.securfinancial-theme header nav .nav-tools .sign-in-btn::after {
+body.secur-financial-theme header nav .nav-tools .sign-in-btn::after {
   content: none;
 }
 
-body.securfinancial-theme header nav .nav-search .nav-search-toggle {
+body.secur-financial-theme header nav .nav-search .nav-search-toggle {
   filter: none;
 }
 
 @media (width < 900px) {
-  body.securfinancial-theme header nav .nav-tools .sign-in-btn {
+  body.secur-financial-theme header nav .nav-tools .sign-in-btn {
     display: none;
   }
 }
 
 /* search icon and Sign in pill sit in one row */
-body.securfinancial-theme header nav .nav-tools {
+body.secur-financial-theme header nav .nav-tools {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -1537,7 +1548,7 @@ body.securfinancial-theme header nav .nav-tools {
   flex-wrap: nowrap;
 }
 
-body.securfinancial-theme header nav .nav-tools .nav-search {
+body.secur-financial-theme header nav .nav-tools .nav-search {
   flex-direction: row-reverse;
 }
 
@@ -2037,11 +2048,11 @@ ul {
   padding-inline-start:15px;
 }
 
-body.securfinancial-theme h1, body.securfinancial-theme h1 {
+body.secur-financial-theme h1, body.secur-financial-theme h1 {
   line-height:1.5!important;
 }
 
-body.securfinancial-theme h2, body.securfinancial-theme h2 {
+body.secur-financial-theme h2, body.secur-financial-theme h2 {
   font-size:36px!important;
   line-height:1.5!important;
 }
@@ -2206,51 +2217,51 @@ main .section > picture.section-bg::before {
 
 
 @media (width >= 1024px) {
-  body.securfinancial-theme {
+  body.secur-financial-theme {
     --spacing-huge: 8rem;
     --spacing-xhuge: 9rem;
   }
 }
 
 /* As on the deployed site: the header is fixed over the page and each first section carries its own top spacing */
-body.securfinancial-theme header {
+body.secur-financial-theme header {
   position: fixed;
   height: var(--nav-height);
 }
 
 /* Header geometry of the deployed site: nav 1264px wide without side padding, 94px high, no search icon */
 @media (width >= 900px) {
-  body.securfinancial-theme header nav {
+  body.secur-financial-theme header nav {
     padding-left: 0;
     padding-right: 0;
     align-items: flex-start;
   }
 
-  body.securfinancial-theme header nav[aria-expanded] {
+  body.secur-financial-theme header nav[aria-expanded] {
     box-sizing: border-box;
     height: 94px;
     padding-top: 0;
     padding-bottom: 0;
   }
 
-  body.securfinancial-theme header nav .nav-brand {
+  body.secur-financial-theme header nav .nav-brand {
     height: 57px;
     margin-top: 30px;
   }
 
-  body.securfinancial-theme header nav .nav-sections {
+  body.secur-financial-theme header nav .nav-sections {
     display: flex;
     align-items: center;
     height: 72px;
     margin-top: 22px;
   }
 
-  body.securfinancial-theme header nav .nav-tools {
+  body.secur-financial-theme header nav .nav-tools {
     margin-top: 37px;
   }
 
   /* the deployed header keeps an empty 20px search slot before the Sign in button */
-  body.securfinancial-theme header nav .nav-search {
+  body.secur-financial-theme header nav .nav-search {
     display: block;
     width: 20px;
     visibility: hidden;
@@ -2419,7 +2430,7 @@ main .section.form-container .form-wrapper .form.block:not([data-secur-form]) bu
 
 /* ---------- Form block: Secur look on top of the stock AEM boilerplate forms block ---------- */
 /* The block files are the unmodified boilerplate; everything Secur specific lives here. */
-body.securfinancial-theme {
+body.secur-financial-theme {
   --button-primary-color: var(--main-accent-color);
   --button-primary-hover-color: var(--main-accent-hover, var(--link-hover-color));
   --form-button-background-color: var(--main-accent-color);
@@ -2432,58 +2443,58 @@ body.securfinancial-theme {
   --form-field-gap: 0;
 }
 
-body.securfinancial-theme main .form:not([data-secur-form]) input,
-body.securfinancial-theme main .form:not([data-secur-form]) textarea,
-body.securfinancial-theme main .form:not([data-secur-form]) select {
+body.secur-financial-theme main .form:not([data-secur-form]) input,
+body.secur-financial-theme main .form:not([data-secur-form]) textarea,
+body.secur-financial-theme main .form:not([data-secur-form]) select {
   margin-top: 0.35rem;
   margin-bottom: 0.5rem;
 }
 
-body.securfinancial-theme main .form:not([data-secur-form]) button[type='submit'],
-body.securfinancial-theme main .form:not([data-secur-form]) .button {
+body.secur-financial-theme main .form:not([data-secur-form]) button[type='submit'],
+body.secur-financial-theme main .form:not([data-secur-form]) .button {
   background: var(--main-accent-color) !important;
   background-color: var(--main-accent-color) !important;
   border-color: var(--main-accent-color) !important;
   color: var(--text-light, #fff) !important;
 }
 
-body.securfinancial-theme main .form:not([data-secur-form]) button[type='submit']:hover,
-body.securfinancial-theme main .form:not([data-secur-form]) .button:hover {
+body.secur-financial-theme main .form:not([data-secur-form]) button[type='submit']:hover,
+body.secur-financial-theme main .form:not([data-secur-form]) .button:hover {
   background: var(--main-accent-hover, var(--link-hover-color)) !important;
   background-color: var(--main-accent-hover, var(--link-hover-color)) !important;
   border-color: var(--main-accent-hover, var(--link-hover-color)) !important;
 }
 
-body.securfinancial-theme main .form:not([data-secur-form]) .heading-wrapper {
+body.secur-financial-theme main .form:not([data-secur-form]) .heading-wrapper {
   text-align: center;
 }
 
-body.securfinancial-theme main .form:not([data-secur-form]) .heading-wrapper > label {
+body.secur-financial-theme main .form:not([data-secur-form]) .heading-wrapper > label {
   display: none !important;
 }
 
-body.securfinancial-theme main .form:not([data-secur-form]) .heading-wrapper > :is(h1, h2, h3, h4, h5, h6) {
+body.secur-financial-theme main .form:not([data-secur-form]) .heading-wrapper > :is(h1, h2, h3, h4, h5, h6) {
   text-align: center;
   margin-left: auto;
   margin-right: auto;
 }
 
-body.securfinancial-theme main .form:not([data-secur-form]) form .wizard {
+body.secur-financial-theme main .form:not([data-secur-form]) form .wizard {
   padding: 12px var(--form-wizard-padding);
 }
 
-body.securfinancial-theme main .form:not([data-secur-form]) form .wizard > legend {
+body.secur-financial-theme main .form:not([data-secur-form]) form .wizard > legend {
   width: 100%;
 }
 
-body.securfinancial-theme main .form:not([data-secur-form]) form .wizard .wizard-button-wrapper {
+body.secur-financial-theme main .form:not([data-secur-form]) form .wizard .wizard-button-wrapper {
   justify-content: center;
   align-items: center;
   margin: 0.75rem 0 0;
 }
 
 /* a signed-in visitor sees the profile button instead of the Sign in pill (display on the pill beats [hidden]) */
-body.securfinancial-theme header nav .nav-tools .sign-in-btn[hidden] {
+body.secur-financial-theme header nav .nav-tools .sign-in-btn[hidden] {
   display: none !important;
 }
 

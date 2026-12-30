@@ -100,7 +100,7 @@ shipped full size.
 Also log a console warning in `product-card` when a product has no image, so QA catches A1.
 
 ### C6 – Theme name (A4)
-- Rename the class `securbank-theme` → `securfinancial-theme` in CSS/JS (mechanical rename, 173 matches).
+- Rename the class `securbank-theme` → `secur-financial-theme` in CSS/JS (mechanical rename, 173 matches).
 - In `scripts/scripts.js` after `decorateTemplateAndTheme()`, map the old metadata value to the
   new class, so pages not yet re-authored keep their look.
 - Remove the alias after the content is updated.
@@ -114,7 +114,7 @@ Also log a console warning in `product-card` when a product has no image, so QA 
 1. Product schema `secur-product-schema`: rename `damImageURL` → `image`, keep it mandatory, then **save** the schema.
 2. Migrate the 10 product documents to `image`. Author the missing images for Checking, Retirement and Saving Account (A1). Give Gold card or Car Loan a unique `id`/`sku`.
 3. Re-upload higher-resolution images for the `/en/loans/home-loan` product card and cards (at least 2× their display width, about 1100 px). Repeat for any other page QA finds.
-4. Theme: add a bulk `/metadata` sheet with `theme = securfinancial-theme` for `/**`. Remove the per-page `theme` rows (or update them). Then drop the code alias.
+4. Theme: add a bulk `/metadata` sheet with `theme = secur-financial-theme` for `/**`. Remove the per-page `theme` rows (or update them). Then drop the code alias.
 5. Credit Card Application: delete the empty first section. Use the same section spacing on all form pages.
 6. Home: add the Decisioning Container where the client wants the strip.
 7. Preview + publish every changed page and product.
@@ -126,7 +126,7 @@ Also log a console warning in `product-card` when a product has no image, so QA 
 - [ ] Date of birth: same look before and after a click. The value is submitted and shown in the data layer.
 - [ ] Product cards on credit-cards / insurance / accounts / loans: image shows for upload, AEM Assets and URL options. No empty image.
 - [ ] No upscaled images (natural width ≥ shown width) on the key pages
-- [ ] `body` has `securfinancial-theme` and the styles are unchanged
+- [ ] `body` has `secur-financial-theme` and the styles are unchanged
 - [ ] `npm run lint` passes. PageSpeed on the branch preview.
 
 ## PR
@@ -136,4 +136,4 @@ Also log a console warning in `product-card` when a product has no image, so QA 
 ## Open questions for the client
 1. Decisioning strip: which page, and what should it show on the web?
 2. Blur image: is it the home-loan page (found here) or another page? Please share the screenshot.
-3. Theme: is `securfinancial-theme` an acceptable name?
+3. Theme: is `secur-financial-theme` an acceptable name?

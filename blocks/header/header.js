@@ -314,7 +314,7 @@ function addUserProfile(navTools) {
  * @param {Element} navTools The nav tools section
  */
 function addSecurTools(navTools) {
-  if (!document.body.classList.contains('securfinancial-theme')) return;
+  if (!document.body.classList.contains('secur-financial-theme')) return;
   const wrapper = navTools.querySelector('.default-content-wrapper') || navTools;
   const lang = window.location.pathname.split('/')[1] || 'en';
 
@@ -334,7 +334,7 @@ function addSecurTools(navTools) {
  * @param {Element} navSections The nav sections element
  */
 function hideAuthNavItems(navSections) {
-  if (!navSections || !document.body.classList.contains('securfinancial-theme') || isLoggedIn()) return;
+  if (!navSections || !document.body.classList.contains('secur-financial-theme') || isLoggedIn()) return;
   [...navSections.querySelectorAll(':scope .default-content-wrapper > ul > li')].slice(4)
     .forEach((li) => li.classList.add('nav-auth-hidden'));
 }

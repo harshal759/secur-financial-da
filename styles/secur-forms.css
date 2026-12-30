@@ -2687,7 +2687,7 @@ main .transfer-funds select {
 }
 
 /* ===== Secur forms: the wizard and single step forms use the theme accent instead of the stylesheet teal ===== */
-body.securfinancial-theme {
+body.secur-financial-theme {
   --new-account-teal: var(--main-accent-color);
   --new-account-teal-hover: var(--main-accent-hover, var(--link-hover-color));
   --loan-preapproval-teal: var(--main-accent-color);
@@ -2842,9 +2842,10 @@ main .section:has(.form.block:is([data-secur-form='create-account'])) > .default
   padding: 60px 40px 0;
 }
 
-/* create-account has no top spacing: the card starts 128px down, under the fixed header, as on the UE site */
+/* create-account has no top spacing: the card starts 204px down, clear of the fixed header with its top ribbon,
+   like the sign-in card */
 main .section.section-horizontal-widths:has(.form.block:is([data-secur-form='create-account'])) > .default-content-wrapper > h2 {
-  margin-top: 128px;
+  margin-top: 204px;
 }
 
 /* ===== Secur form titles: colour, weight and line height as on the deployed site ===== */

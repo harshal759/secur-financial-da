@@ -1,7 +1,7 @@
 """Post-merge DA content migration for the SecurFinancial feedback.
 
 Run only after fix/secur-client-feedback is merged to main (main code must know
-securfinancial-theme and the product `image` field).
+secur-financial-theme and the product `image` field).
 
   T=<DA token> python -I postmerge.py            # dry run: writes changed files to out/, prints a summary
   T=<DA token> python -I postmerge.py --apply    # PUT to DA and preview each changed document
@@ -63,7 +63,7 @@ changes = {}
 for p in pages('/en') + ['/index.html']:
     s = get(p)
     if 'securbank-theme' in s:
-        changes[p] = s.replace('securbank-theme', 'securfinancial-theme')
+        changes[p] = s.replace('securbank-theme', 'secur-financial-theme')
 
 # 2. product schema: damImageURL -> image, required
 SCHEMA = '/.da/forms/schemas/secur-product-schema.html'
