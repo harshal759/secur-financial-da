@@ -16,9 +16,13 @@ Branch: `fix/luma-client-feedback` (rename to `fix/secur-client-feedback` before
 
 ## Progress
 - Done and verified locally: C1 (section flash), C2 (language option), C3 (date fields),
-  C5 (image field read).
-- Next: C4 (form spacing), C6 (theme name), C7 (decisioning container, after the client answers).
-  Content steps follow once the code is merged.
+  C4 (form spacing), C5 (image field read), C6 (theme name, with alias).
+- C4 result at 1280px:
+  - All form cards sit at 128px and titles 32–33px under the card edge, the same as the UE site.
+  - Credit Card Application stays at 218px until its empty first section is deleted in DA (content step 5).
+  - At 375px the title gap matches. The card sits at 80px vs 128px on the UE site (unchanged by this branch). Confirm whether the client wants the extra mobile space.
+- Open: C7 (decisioning container), which waits for the client's answer.
+- Content steps follow once the code is merged.
 
 ## Summary
 
