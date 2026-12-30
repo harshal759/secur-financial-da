@@ -1459,6 +1459,13 @@ body.securfinancial-theme header .TopRibbon p {
   text-align: center;
 }
 
+body.securfinancial-theme header .TopRibbon img {
+  display: block;
+  width: 30px;
+  height: 25px;
+  object-fit: cover;
+}
+
 body.securfinancial-theme header nav .nav-brand img {
   width: auto;
   height: 36.5px;
@@ -1785,38 +1792,15 @@ main .section.wemadeit-section.section-horizontal-widths > .cards-wrapper:last-c
   text-align: center;
 }
 
-/* desktop: the 5.17% card takes the image card's height, so both cards share top and bottom edges */
-@media (width >= 900px) {
-  main .section.wemadeit-section.section-horizontal-widths {
-    align-items: stretch !important;
-  }
-
-  main .section.wemadeit-section.section-horizontal-widths > .cards-wrapper:last-child {
-    display: flex;
-    align-self: stretch;
-  }
-
-  main .section.wemadeit-section.section-horizontal-widths > .cards-wrapper:last-child .cards,
-  main .section.wemadeit-section.section-horizontal-widths > .cards-wrapper:last-child .cards > ul {
-    display: flex;
-    flex: 1;
-    align-items: stretch;
-  }
-
-  main .section.wemadeit-section.section-horizontal-widths > .cards-wrapper:last-child .cards > ul > li.teaser-overlay {
-    height: auto;
-  }
-
-  main .section.wemadeit-section.section-horizontal-widths > .cards-wrapper:last-child .cards > ul > li.teaser-overlay .cards-card-image {
-    min-height: 0;
-    height: auto;
-  }
-}
-
 main .section.home-getoffer-container .form {
   --form-button-background-color: #cbe6f0;
   --form-button-background-hover-color: #b6d8e5;
   --form-button-color: #1a232f;
+}
+
+/* the form loads inside the link's button paragraph; its margin pushed the Get offer row 19px down */
+main .section.home-getoffer-container .form p.button-container:has(form) {
+  margin: 0;
 }
 
 /* the form block sets its submit colour with !important, so the Get offer button needs it too */
