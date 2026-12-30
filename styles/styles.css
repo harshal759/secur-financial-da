@@ -1243,10 +1243,6 @@ body.securbank-theme .get-offer-wrapper > .get-offer-form {
     background-color: unset;
   }
 
-  body.securbank-theme header nav[aria-expanded='true'] .nav-tools .lang-switcher {
-    display: none !important;
-  }
-
   body.securbank-theme footer .footer .default-content-wrapper {
     display: none;
   }
@@ -1427,7 +1423,7 @@ body.securbank-theme main .hero-container > .hero-wrapper {
   transform: unset;
 }
 
-/* ---- Secur header: white bar, top ribbon, links, Sign in pill and language pill, as on the live site ---- */
+/* ---- Secur header: white bar, top ribbon, links, Sign in pill, as on the live site ---- */
 body.securbank-theme header .nav-wrapper {
   background-color: #fff;
   color: #000;
@@ -1504,28 +1500,17 @@ body.securbank-theme header nav .nav-tools .sign-in-btn::after {
   content: none;
 }
 
-body.securbank-theme header nav .nav-tools .lang-switcher .lang-button {
-  background: transparent;
-  color: #000;
-  border: 1px solid rgb(0 0 0 / 40%);
-  border-radius: 4px;
-  padding: 4px 8px;
-  font-size: 12px;
-  cursor: default;
-}
-
 body.securbank-theme header nav .nav-search .nav-search-toggle {
   filter: none;
 }
 
 @media (width < 900px) {
-  body.securbank-theme header nav .nav-tools .lang-switcher,
   body.securbank-theme header nav .nav-tools .sign-in-btn {
     display: none;
   }
 }
 
-/* search icon, Sign in and language pills sit in one row */
+/* search icon and Sign in pill sit in one row */
 body.securbank-theme header nav .nav-tools {
   display: flex;
   flex-direction: row;
