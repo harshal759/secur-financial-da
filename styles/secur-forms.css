@@ -123,9 +123,14 @@ main .sign-in input::placeholder {
   font-size: 14px;
 }
 
-/* Submit button */
-main .sign-in .submit-wrapper {
+/* Submit button: 24px under the password field, as on the reference site */
+main .form.block[data-secur-form="sign-in"] form .field-wrapper.field-submitbutton {
   margin-top: 24px;
+}
+
+/* the card ends 69px under Create an account, as on the reference site */
+main .form.block[data-secur-form="sign-in"] form .field-wrapper.sign-in-links {
+  margin-bottom: 9px;
 }
 
 main .sign-in .submit-wrapper button {
@@ -171,7 +176,8 @@ main .sign-in .sign-in-links {
 /* Divider */
 main .sign-in .sign-in-divider {
   position: relative;
-  margin: 24px 0 16px;
+  margin: 44px 0 16px;
+  line-height: 29px;
   text-align: center;
 }
 
@@ -199,7 +205,7 @@ main .sign-in .sign-in-divider span {
 
 /* Create account link */
 main .sign-in .create-account-link {
-  display: inline-block;
+  display: block;
   width: 100%;
   padding: 14px 32px;
   border: 2px solid #2874F0;
@@ -2825,7 +2831,7 @@ main .section:has(.form.block:is([data-secur-form='sign-in'], [data-secur-form='
 main .section:has(.form.block:is([data-secur-form='sign-in'])) > .default-content-wrapper > h2 {
   width: min(480px, 100%);
   justify-self: center;
-  margin-top: 44px;
+  margin-top: 60px;
 }
 
 main .section:has(.form.block:is([data-secur-form='sign-in'])) .form.block:is([data-secur-form='sign-in']) {
