@@ -14,6 +14,12 @@ were worked out from the live sites, so their scope should be confirmed with the
 
 Branch: `fix/luma-client-feedback` (rename to `fix/secur-client-feedback` before the PR).
 
+## Progress
+- Done and verified locally: C1 (section flash), C2 (language option), C3 (date fields),
+  C5 (image field read).
+- Next: C4 (form spacing), C6 (theme name), C7 (decisioning container, after the client answers).
+  Content steps follow once the code is merged.
+
 ## Summary
 
 | # | Feedback | Root cause found | Fix type |
