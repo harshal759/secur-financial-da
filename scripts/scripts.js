@@ -353,8 +353,10 @@ function applySectionItemWidths(section) {
     }
   }
 
+  // Never write section.style.display: aem.js hides a section with an inline display:none until its
+  // blocks are decorated; clearing or overwriting it shows raw block content while the page loads.
+  // The flex display comes from the .section-horizontal-widths rule in styles.css.
   const clearSectionFlex = () => {
-    section.style.display = '';
     section.style.flexDirection = '';
     section.style.flexWrap = '';
     section.style.gap = '';
@@ -380,7 +382,6 @@ function applySectionItemWidths(section) {
   if (useSectionLevel) {
     clearInnerFlex();
     section.classList.add('section-horizontal-widths');
-    section.style.display = 'flex';
     section.style.flexDirection = 'row';
     section.style.flexWrap = 'nowrap';
     section.style.gap = '24px';
