@@ -22,7 +22,17 @@ Branch: `fix/luma-client-feedback` (rename to `fix/secur-client-feedback` before
   - Credit Card Application stays at 218px until its empty first section is deleted in DA (content step 5).
   - At 375px the title gap matches. The card sits at 80px vs 128px on the UE site (unchanged by this branch). Confirm whether the client wants the extra mobile space.
 - Open: C7 (decisioning container), which waits for the client's answer.
-- Content steps follow once the code is merged.
+- Content done in DA (2026-12-30), previewed but not published:
+  - Credit Card Application: the empty first section is deleted, so the card is at 128px.
+  - Car Loan and Home Loan had the same ids as the Gold and Premium cards. They are now `5XEkBD9Tx` and `gsGhneBlw`.
+- Content after merge: run `docs/secur-postmerge-content.py`. A dry run first, then `--apply`.
+  It updates the theme on 40 pages and renames the schema field to a required `image`.
+  It also updates the 13 products. Publish after checking.
+- Blocked on assets:
+  - The three account products have no image anywhere: not in DA, the UE site or the reference demo.
+  - The home-loan originals are only 290x167 and 310x706.
+  - Sharper files need the AEM author, which is hibernated, or the client.
+- Found, not in the feedback: `/en/registration` uses `citi-signal-theme`, is linked from nowhere and does not exist on the UE site. It could be deleted or re-themed.
 
 ## Summary
 
