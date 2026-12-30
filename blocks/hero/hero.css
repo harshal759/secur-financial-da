@@ -16,7 +16,7 @@
     overflow: hidden;
 }
 
-body.securbank-theme .hero {
+body.securfinancial-theme .hero {
   min-height: 400px;
 }
 
@@ -42,20 +42,20 @@ body.securbank-theme .hero {
   font-family: var(--black-font-family);
   padding:0;
 }
-body.securbank-theme .hero h1{
+body.securfinancial-theme .hero h1{
     font-size: 48px !important;
     line-height: 1.5 !important;
     font-family:var(--heading-font-family ) !important;
 }
-body.securbank-theme .hero h2{
+body.securfinancial-theme .hero h2{
     font-size: 39px !important;
     line-height: 1.5 !important;
 }
 
-body.securbank-theme .hero.image-background-text-left > div{
+body.securfinancial-theme .hero.image-background-text-left > div{
   max-width: 800px;
 }
-body.securbank-theme .hero h6, body.securbank-theme .hero p strong {
+body.securfinancial-theme .hero h6, body.securfinancial-theme .hero p strong {
     font-size: 48px !important;
     line-height: 1.5 !important;
     font-weight: 800 !important;

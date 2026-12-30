@@ -15,15 +15,15 @@ footer .footer > div {
   padding: 40px 24px 24px;
 }
 
-body.securbank-theme footer .footer > div {
+body.securfinancial-theme footer .footer > div {
    max-width: 1260px;
 }
 
-body.securbank-theme footer .footer .section-horizontal-widths > .default-content-wrapper {
+body.securfinancial-theme footer .footer .section-horizontal-widths > .default-content-wrapper {
   text-align: right;
 }
 
-body.securbank-theme footer .footer .section-horizontal-widths > .default-content-wrapper p strong {
+body.securfinancial-theme footer .footer .section-horizontal-widths > .default-content-wrapper p strong {
   display: flex;
   justify-content: flex-end;
   gap: 16px;

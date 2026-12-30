@@ -2681,7 +2681,7 @@ main .transfer-funds select {
 }
 
 /* ===== Secur forms: the wizard and single step forms use the theme accent instead of the stylesheet teal ===== */
-body.securbank-theme {
+body.securfinancial-theme {
   --new-account-teal: var(--main-accent-color);
   --new-account-teal-hover: var(--main-accent-hover, var(--link-hover-color));
   --loan-preapproval-teal: var(--main-accent-color);

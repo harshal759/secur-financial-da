@@ -507,6 +507,8 @@ async function renderWBDataLayer() {
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
   decorateTemplateAndTheme();
+  // ponytail: old theme name still in page metadata; drop once every page says securfinancial-theme
+  document.body.classList.replace('securbank-theme', 'securfinancial-theme');
   renderWBDataLayer();
   const main = doc.querySelector('main');
   if (main) {
