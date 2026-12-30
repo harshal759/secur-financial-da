@@ -786,6 +786,12 @@ main .section[data-sec-spacing="section-huge"] {
   padding-top: var(--spacing-huge);
 }
 
+/* the page's first hero starts 128px down at every width, as on the reference site:
+   on mobile the header with the top ribbon is 94px, so section-huge (80px) put the hero under it */
+main > .section.hero-container:first-child[data-sec-spacing="section-huge"] {
+  padding-top: 8rem;
+}
+
 main .section[data-sec-spacing="section-xhuge"] {
   padding-top: var(--spacing-xhuge);
 }
