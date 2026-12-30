@@ -60,7 +60,9 @@ export async function fetchProductDocument(path) {
  * @returns {string} Image URL, or an empty string
  */
 export function productImage(product) {
-  const src = product?.damImageURL?.src;
+  // `image` is the schema field; `damImageURL` its old name, read until all products are migrated
+  const field = product?.image ?? product?.damImageURL;
+  const src = typeof field === 'string' ? field : field?.src;
   if (!src) return '';
   return /^https?:/.test(src) ? src : `/${src.replace(/^\.?\/+/, '')}`;
 }
