@@ -2757,7 +2757,7 @@ main .section:has(.form.block:is([data-secur-form='create-account'], [data-secur
 main .section:has(.form.block:is([data-secur-form='sign-in'], [data-secur-form='set-up-auto-save'], [data-secur-form='transfer-funds'])) > .default-content-wrapper:not(:has(picture)) {
   box-sizing: border-box;
   max-width: 480px;
-  margin: 60px auto 0;
+  margin: 0 auto; /* the section's top padding sets the gap under the header */
   padding: 60px 40px 0;
   border-radius: 12px 12px 0 0;
   background: #fff;
@@ -2831,7 +2831,7 @@ main .section:has(.form.block:is([data-secur-form='sign-in'], [data-secur-form='
 main .section:has(.form.block:is([data-secur-form='sign-in'])) > .default-content-wrapper > h2 {
   width: min(480px, 100%);
   justify-self: center;
-  margin-top: 60px;
+  margin-top: 0;
 }
 
 main .section:has(.form.block:is([data-secur-form='sign-in'])) .form.block:is([data-secur-form='sign-in']) {
@@ -2842,10 +2842,9 @@ main .section:has(.form.block:is([data-secur-form='create-account'])) > .default
   padding: 60px 40px 0;
 }
 
-/* create-account has no top spacing: the card starts 204px down, clear of the fixed header with its top ribbon,
-   like the sign-in card */
+/* create-account has no top spacing: the card starts the form gap under the fixed header (styles.css) */
 main .section.section-horizontal-widths:has(.form.block:is([data-secur-form='create-account'])) > .default-content-wrapper > h2 {
-  margin-top: 204px;
+  margin-top: calc(var(--header-height) + var(--form-gap));
 }
 
 /* ===== Secur form titles: colour, weight and line height as on the deployed site ===== */

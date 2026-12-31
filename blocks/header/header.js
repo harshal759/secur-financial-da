@@ -439,6 +439,11 @@ export default async function decorate(block) {
     else ribbon.remove();
   }
   block.append(navWrapper);
+  // form pages keep a set gap under the fixed header, whose height follows the top ribbon's text
+  new ResizeObserver(([entry]) => {
+    if (nav.getAttribute('aria-expanded') === 'true') return; // an open mobile menu is not the header
+    document.documentElement.style.setProperty('--header-height', `${Math.round(entry.borderBoxSize[0].blockSize)}px`);
+  }).observe(navWrapper);
 
   if (getMetadata('breadcrumbs').toLowerCase() === 'true') {
     navWrapper.append(await buildBreadcrumbs());
