@@ -91,6 +91,10 @@
 
   /* nav height */
   --nav-height: 64px;
+
+  /* form pages: the fixed header's height (header.js keeps it current) and the gap under it */
+  --header-height: 94px;
+  --form-gap: 32px;
 }
 
 /* fallback fonts */
@@ -796,20 +800,32 @@ main .section[data-sec-spacing="section-xhuge"] {
   padding-top: var(--spacing-xhuge);
 }
 
-/* every grey form page, as the reference site's credit card application: the form card starts well clear of the
-   fixed header (with its top ribbon: 94px on phones, 81px on tablets, 143px on desktop) and 20px of grey shows
-   under the card before the footer */
-main .section.form-container.bg-light,
-main .section.form-container.bg-light[data-sec-spacing] {
-  padding-top: 154px;
-  padding-bottom: 20px;
+/* every form page: the card starts --form-gap under the fixed header and 20px of grey shows under it.
+   header.js sets --header-height once the header loads; the defaults are its usual height with the
+   top ribbon, so the form does not move when it does */
+@media (width >= 600px) {
+  :root {
+    --header-height: 81px;
+  }
 }
 
 @media (width >= 900px) {
-  main .section.form-container.bg-light,
-  main .section.form-container.bg-light[data-sec-spacing] {
-    padding-top: 234px;
+  :root {
+    --header-height: 143px;
+    --form-gap: 48px;
   }
+}
+
+main .section.form-container.bg-light,
+main .section.form-container.bg-light[data-sec-spacing] {
+  padding-top: calc(var(--header-height) + var(--form-gap));
+  padding-bottom: 20px;
+}
+
+/* white dashboard forms and sign-in: same gap; sign-in's title then needs no margin of its own */
+main .section.form-container:is(.transfer-funds-container, .set-up-auto-save-container, .sign-in-container),
+main .section.form-container.sign-in-container[data-sec-spacing] {
+  padding-top: calc(var(--header-height) + var(--form-gap));
 }
 
 main .section[data-sec-spacing-bottom="section-none"] {
